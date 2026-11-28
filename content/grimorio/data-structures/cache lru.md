@@ -41,7 +41,7 @@ Para lograr accesos y actualizaciones inmediatas, la caché LRU orquesta dos est
 ## 2. Operaciones y complejidad
 ### Operaciones principales
 
-- **`get(clave)`** → Busca un dato. Si la clave existe en el diccionario (_Cache Hit_), la función retorna el valor y mueve el nodo al frente (marcándolo como el más reciente). Si no existe (_Cache Miss_), retorna vacío.
+- **`get(clave)`** → Busca un dato. Si la clave existe en el diccionario (_Cache Hit_), la función retorna el valor y mueve el nodo al frente (marcándolo como el más reciente). Si no existe (_Cache Miss_), retorna `-1`.
 - **`put(clave, valor)`** → Inserta o actualiza un dato.
 	- Si la clave ya existe, actualiza su valor y mueve el nodo al frente de la lista.
 	- Si es un dato nuevo, crea el nodo y lo inserta en el frente.
@@ -89,11 +89,49 @@ Para no romper la estructura, el código debe garantizar estrictamente dos cosas
 2. **Capacidad:** La longitud del diccionario jamás debe ser mayor a la capacidad máxima definida al inicializar la caché.
 
 ### Ejemplo de código
-El siguiente pseudocódigo en Python ilustra la lógica central de las operaciones, delegando el manejo de punteros a funciones auxiliares para mantener la lectura limpia:
+El siguiente código en Python ilustra la lógica central de las operaciones, delegando el manejo de punteros a funciones auxiliares para mantener la lectura limpia:
 
 ```python
+class Nodo:
+    def __init__(self, key, valor):
+        self.key = key
+        self.valor = valor
+        self.prev = None
+        self.next = None
+
+
 class LRUCache:
-    # ... (inicialización de capacidad, diccionario y lista doble) ...
+    def __init__(self, capacidad):
+        if capacidad <= 0:
+            raise ValueError("La capacidad debe ser mayor a 0")
+        self.capacidad = capacidad
+        self.hash_map = {}
+        # Nodos centinela para evitar casos borde al operar en los extremos
+        self.frente = Nodo(None, None)
+        self.final = Nodo(None, None)
+        self.frente.next = self.final
+        self.final.prev = self.frente
+
+    def insertar_al_frente(self, nodo):
+        # Enlaza el nodo justo después de `frente` (más reciente)
+        primero = self.frente.next
+        nodo.prev = self.frente
+        nodo.next = primero
+        self.frente.next = nodo
+        primero.prev = nodo
+
+    def mover_al_frente(self, nodo):
+        # Desconecta el nodo de su posición actual y lo pasa al frente
+        nodo.prev.next = nodo.next
+        nodo.next.prev = nodo.prev
+        self.insertar_al_frente(nodo)
+
+    def eliminar_ultimo(self):
+        # Desconecta y retorna el nodo anterior a `final` (menos usado)
+        ultimo = self.final.prev
+        ultimo.prev.next = self.final
+        self.final.prev = ultimo.prev
+        return ultimo
 
     def get(self, key):
         if key in self.hash_map:
