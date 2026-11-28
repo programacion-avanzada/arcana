@@ -59,7 +59,7 @@ Un montículo binario con $n$ elementos es un árbol binario casi completo, por 
 
 $$h = \lfloor \log_2 n \rfloor$$
 
-- Análisis del descenso (peor caso — $O(\log n)$): extraer la raíz y subir el último elemento toma tiempo constante $O(1)$. Luego, durante `sift-down`, en cada nivel del árbol se realizan a lo sumo $2$ comparaciones (para hallar el mayor de los hijos y compararlo con el nodo) y $1$ intercambio, lo cual cuesta $O(1)$ por nivel. En el peor caso, el elemento que subió a la raíz debe descender desde el nivel $0$ hasta una hoja en el nivel más profundo, recorriendo como máximo $h$ aristas. Por lo tanto, la cantidad de pasos está acotada por la altura del árbol:
+- Análisis del descenso (peor caso — O(log n)): extraer la raíz y subir el último elemento toma tiempo constante $O(1)$. Luego, durante `sift-down`, en cada nivel del árbol se realizan a lo sumo $2$ comparaciones (para hallar el mayor de los hijos y compararlo con el nodo) y $1$ intercambio, lo cual cuesta $O(1)$ por nivel. En el peor caso, el elemento que subió a la raíz debe descender desde el nivel $0$ hasta una hoja en el nivel más profundo, recorriendo como máximo $h$ aristas. Por lo tanto, la cantidad de pasos está acotada por la altura del árbol:
 
   $$T(n) = O(h) = O(\log n)$$
 
@@ -94,7 +94,7 @@ Considerando una colección de $n$ elementos y asumiendo en el segundo caso un a
 
 No, el montículo no sería la mejor estructura si solo se necesita encontrar el máximo una única vez sin insertar ni extraer después.
 
-- Por qué: construir un montículo desde cero (heapify / build-max-heap) toma tiempo $O(n)$ (y si se insertara uno por uno, $O(n \log n)$). Para obtener el máximo una sola vez, bastaría con hacer un único recorrido lineal sobre los datos sin ordenar en tiempo $O(n)$ y con espacio adicional $O(1)$, ahorrándose el trabajo de estructurar todo el montículo.
+- Por qué: construir un montículo desde cero (heapify / build-max-heap) toma tiempo $O(n)$ (y si se insertara uno por uno, O(n log n)). Para obtener el máximo una sola vez, bastaría con hacer un único recorrido lineal sobre los datos sin ordenar en tiempo $O(n)$ y con espacio adicional $O(1)$, ahorrándose el trabajo de estructurar todo el montículo.
 - Cuándo sí conviene el montículo: cuando hay múltiples consultas/extracciones mezcladas con inserciones a lo largo del tiempo, donde mantener un arreglo totalmente ordenado es demasiado caro al insertar y un arreglo sin ordenar es demasiado caro al extraer.
 
 </details>
