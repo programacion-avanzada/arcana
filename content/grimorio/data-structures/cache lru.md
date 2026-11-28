@@ -41,7 +41,7 @@ Para lograr accesos y actualizaciones inmediatas, la caché LRU orquesta dos est
 ## 2. Operaciones y complejidad
 ### Operaciones principales
 
-- **`get(clave)`** → Busca un dato. Si la clave existe en el diccionario (_Cache Hit_), la función retorna el valor y mueve el nodo al frente (marcándolo como el más reciente). Si no existe (_Cache Miss_), retorna vacío.
+- **`get(clave)`** → Busca un dato. Si la clave existe en el diccionario (_Cache Hit_), la función retorna el valor y mueve el nodo al frente (marcándolo como el más reciente). Si no existe (_Cache Miss_), retorna `-1`.
 - **`put(clave, valor)`** → Inserta o actualiza un dato.
 	- Si la clave ya existe, actualiza su valor y mueve el nodo al frente de la lista.
 	- Si es un dato nuevo, crea el nodo y lo inserta en el frente.
