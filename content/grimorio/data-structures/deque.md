@@ -14,7 +14,7 @@ Un deque (pronunciado "deck", acrónimo de Double-Ended Queue) es un tipo especi
 - Generalización de Pila y Cola: Puede comportarse como LIFO o FIFO según la necesidad.
 - Acceso en ambos extremos: Permite insertar y eliminar elementos tanto en el frente (front) como en el final (back).
 - Acceso restringido: Al igual que sus variantes, no permite acceso directo eficiente a elementos intermedios.
-- Invariante clave: Los extremos siempre referencian los elementos más antiguos y más recientes disponibles para su extracción.
+- Invariante clave: Los punteros `front` y `back` señalan, respectivamente, el primer y el último elemento del deque. La estructura no impone un orden cronológico de inserción ni una política FIFO o LIFO; estas dependen de las operaciones que use el programa.
 ### Representación
 Internamente, se organiza como una secuencia de nodos o bloques. A diferencia de una Pila, que tiene un solo "techo", el Deque se visualiza como un tubo abierto en ambos sentidos.
 
@@ -26,7 +26,7 @@ Internamente, se organiza como una secuencia de nodos o bloques. A diferencia de
 - `appendleft(x)`: Añade x al extremo izquierdo del deque.
 - `extend(iterable)`: Añade todos los elementos del iterable al extremo derecho.
 - `extendleft(iterable)`: Añade todos los elementos al extremo izquierdo, pero los elementos se insertan uno a uno, resultando en un orden invertido.
-- `remove(valor)`: Elimina la primera aparición del valor especificado de la deque. Si no se encuentra valor, genera un ErrorValor.
+- `remove(valor)`: Elimina la primera aparición del valor especificado de la deque. Si no se encuentra el valor, genera un `ValueError`.
 - `pop()`: Elimina y devuelve un elemento del extremo derecho.
 - `popleft()`: Elimina y devuelve un elemento del extremo izquierdo.
 - `clear()`: Elimina todos los elementos del deque.
@@ -70,51 +70,58 @@ Se usan dos punteros para los extremos. En una lista doblemente enlazada, son lo
 ### Ejemplo de código
 ```python
 # El atributo `maxLen` no puede ser cambiado posteriormente.
-# Si se le asignó un valor y el objeto alcanzó el límite establecido, se eliminará automáticamente el elemento de la punta contraria; en caso contrario, se insertará normalmente.
+# Si se le asignó un valor y el objeto alcanzó el límite establecido, se eliminará
+# automáticamente el elemento del extremo contrario antes de insertar el nuevo.
+
+
+class Nodo:
+    def __init__(self, dato):
+        self.dato = dato
+        self.nodoIzq = None
+        self.nodoDer = None
 
 
 class Deque:
     def __init__(self, maxLen=None):
-        if self.maxLen < 0:
+        if maxLen is not None and maxLen < 0:
             raise ValueError("maxLen tiene un valor negativo")
         self.maxLen = maxLen
         self.primero = None
         self.ultimo = None
         self.size = 0
-    
+
+    def __len__(self):
+        return self.size
+
     def append(self, item, /):
+        if self.maxLen == 0:
+            return
+        if self.maxLen is not None and self.size == self.maxLen:
+            self.popleft()
+
         nuevoDato = Nodo(item)
-        if self.maxLen == None or self.size < self.maxLen:
-            if self.size == 0:
-                self.primero = nuevoDato
-            else:
-                self.ultimo.nodoDer = nuevoDato
-                nuevoDato.nodoIzq = self.ultimo
-            self.ultimo = nuevoDato
-            self.size += 1
+        if self.size == 0:
+            self.primero = nuevoDato
         else:
-            self.primero = self.primero.nodoDer
-            self.primero.nodoIzq = None
             self.ultimo.nodoDer = nuevoDato
             nuevoDato.nodoIzq = self.ultimo
-            self.ultimo = nuevoDato
-    
+        self.ultimo = nuevoDato
+        self.size += 1
+
     def appendleft(self, item, /):
+        if self.maxLen == 0:
+            return
+        if self.maxLen is not None and self.size == self.maxLen:
+            self.pop()
+
         nuevoDato = Nodo(item)
-        if self.maxLen == None or self.size < self.maxLen:
-            if self.size == 0:
-                self.ultimo = nuevoDato
-            else:
-                nuevoDato.nodoDer = self.primero
-                self.primero.nodoIzq = nuevoDato
-            self.primero = nuevoDato
-            self.size += 1
+        if self.size == 0:
+            self.ultimo = nuevoDato
         else:
-            self.ultimo = self.ultimo.nodoIzq
-            self.ultimo.nodoDer = None
-            self.primero.nodoIzq = nuevoDato
             nuevoDato.nodoDer = self.primero
-            self.primero = nuevoDato
+            self.primero.nodoIzq = nuevoDato
+        self.primero = nuevoDato
+        self.size += 1
 
     def pop(self):
         if self.size == 0:
@@ -144,20 +151,20 @@ class Deque:
 Una palabra es un palíndromo si se lee igual de izquierda a derecha que de derecha a izquierda. El deque permite resolver esto de forma eficiente comparando los extremos simultáneamente.
 
 ```python
-d = deque()
+d = Deque()
 palabra = "neuquen"
 
-for i in palabra:
-    d.append(i)
+for letra in palabra:
+    d.append(letra)
 
 palindromo = True
-
-for i in range(len(d)):
-    if len(d) > 1  and d.popleft() != d.pop():
+while len(d) > 1:
+    if d.popleft() != d.pop():
         palindromo = False
         break
-    
-print("La palabra: "+palabra+" "+ "si es un palindromo"if palindromo else "no es un palindromo")
+
+resultado = "sí es un palíndromo" if palindromo else "no es un palíndromo"
+print(f"La palabra '{palabra}' {resultado}")
 ```
 ## 4. Uso y criterio
 
@@ -179,7 +186,7 @@ print("La palabra: "+palabra+" "+ "si es un palindromo"if palindromo else "no es
 ### Comparaciones
 - **vs Pila**: El deque es una versión más flexible que permite el acceso por ambos extremos, no sólo por el tope.
 - **vs Cola**: El deque permite comportarse como una cola pero añade la posibilidad de insertar elementos al frente si es necesario.
-- **vs Lista**: El deque es más eficiente para inserciones y extracciones en ambos extremos $O(1)$, mientras que la lista es $O(n)$.
+- **vs Lista**: Para inserciones y extracciones el deque ofrece $O(1)$ en ambos extremos. La lista solo lo ofrece (amortizado) en el extremo derecho; en el izquierdo es $O(n)$. A cambio, la lista permite acceso por índice en $O(1)$.
 
 ### Ventajas / desventajas
 | Ventajas | Desventajas |

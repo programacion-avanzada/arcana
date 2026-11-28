@@ -67,129 +67,162 @@ Se implementa un árbol de búsqueda binaria común y se agrega información de 
 - Todos los caminos tienen la misma cantidad de nodos negros.
 - Se mantienen las propiedades del árbol de búsqueda binario.
 - El camino más largo no supera el doble de la longitud del camino más corto.
+
+### Reparación tras la inserción
+Un nodo nuevo `N` se inserta siempre de color **rojo**. Así la altura negra no cambia y lo único que puede romperse es la regla "un nodo rojo no tiene hijos rojos" y solo si su padre `P` también es rojo. En ese caso `P` no puede ser la raíz (la raíz es negra), por lo que existe un abuelo `G` y es negro (si fuera rojo, `P` tendría un padre rojo). Lo que se hace depende del color del tío `U`, el otro hijo de `G`:
+
+| Caso | Situación | Acción | ¿Termina? |
+| --- | --- | --- | --- |
+| 1 | `U` rojo | Pintar `P` y `U` de negro y `G` de rojo | No: se repite desde `G` |
+| 2 | `U` negro y `N` es hijo "interno" de `P` (triángulo) | Rotar en `P`, lo que lleva al caso 3 | No |
+| 3 | `U` negro y `N` es hijo "externo" de `P` (línea) | Pintar `P` de negro y `G` de rojo, y rotar en `G` | Sí |
+
+![Caso 1: tío rojo, se resuelve recoloreando](red-black-tree-insercion-recoloreo.svg)
+
+*Caso 1: no hay rotaciones. La altura negra no cambia, pero `G` pasó a rojo y puede quedar con un padre rojo, por lo que la revisión continúa desde `G`.*
+
+![Casos 2 y 3: tío negro, una o dos rotaciones](red-black-tree-insercion-rotaciones.svg)
+
+*Casos 2 y 3 (aquí con `P` como hijo izquierdo, el otro caso es simétrico). La rotación en `P` pasa del triángulo a la línea (el subárbol T2 cambia de padre). La rotación en `G` termina la reparación (T3 cambia de padre). La raíz del subárbol queda negra, igual que `G` antes, por lo que la altura negra se conserva.*
+
+Esto explica las cotas de la inserción. El caso 1 solo recolorea, y puede repetirse subiendo por el árbol hasta la raíz: son a lo sumo O(log n) recoloreos. Los casos 2 y 3 terminan la reparación, y entre ambos hacen como máximo **dos rotaciones** (una en `P` y otra en `G`). Al final, `reparar_insercion` pinta la raíz de negro por si el caso 1 llegó hasta ella.
+
+En el código, cada caso aparece en `reparar_insercion`: `tio.color == 'rojo'` es el caso 1, el `if` interno, que reasigna `nuevo_nodo` al padre y rota en él, es el caso 2 y las últimas tres líneas del `else` son el caso 3. Con el ejemplo de la sección siguiente, al insertar 30 ocurre el caso 3 y al insertar 15 el caso 1. El caso 2 aparece, por ejemplo, al insertar 7 en un árbol con `[20, 10, 30, 5]`.
+
 ### Ejemplo de código
 ```python
 class NodoRB:
-    def __init__(self, valor, color='rojo'):
-        self.valor = valor
-        self.color = color
-        self.izquierdo = None
-        self.derecho = None
-        self.padre = None
-        
-    def abuelo(self):
-        if self.padre is None:
-            return None
-        return self.padre.padre
-  
-    def hermano(self):
-        if self.padre is None:
-            return None
-        if self == self.padre.izquierdo:
-            return self.padre.derecho
-        return self.padre.izquierdo
+    def __init__(self, valor, color='rojo'):
+        self.valor = valor
+        self.color = color
+        self.izquierdo = None
+        self.derecho = None
+        self.padre = None
 
-    def tio(self):
-        if self.padre is None:
-            return None
-        return self.padre.hermano()
+    def abuelo(self):
+        if self.padre is None:
+            return None
+        return self.padre.padre
+
+    def hermano(self):
+        if self.padre is None:
+            return None
+        if self == self.padre.izquierdo:
+            return self.padre.derecho
+        return self.padre.izquierdo
+
+    def tio(self):
+        if self.padre is None:
+            return None
+        return self.padre.hermano()
 
 class ArbolRojoNegro:
-    def __init__(self):
-        self.raiz = None
+    def __init__(self):
+        self.raiz = None
 
-    def reparar_insercion(self, nuevo_nodo):
-        while nuevo_nodo.padre and nuevo_nodo.padre.color == 'rojo':
-            if nuevo_nodo.padre == nuevo_nodo.abuelo().izquierdo:
-                tio = nuevo_nodo.tio()
-                if tio and tio.color == 'rojo':
-                    nuevo_nodo.padre.color = 'negro'
-                    tio.color = 'negro'
-                    nuevo_nodo.abuelo().color = 'rojo'
-                    nuevo_nodo = nuevo_nodo.abuelo()
-                else:
-                    if nuevo_nodo == nuevo_nodo.padre.derecho:
-                        nuevo_nodo = nuevo_nodo.padre
-                        self.rotar_izquierda(nuevo_nodo)
-                    nuevo_nodo.padre.color = 'negro'
-                    nuevo_nodo.abuelo().color = 'rojo'
-                    self.rotar_derecha(nuevo_nodo.abuelo())
-            else:
-                tio = nuevo_nodo.tio()
-                if tio and tio.color == 'rojo':
-                    nuevo_nodo.padre.color = 'negro'
-                    tio.color = 'negro'
-                    nuevo_nodo.abuelo().color = 'rojo'
-                    nuevo_nodo = nuevo_nodo.abuelo()
-                else:
-                    if nuevo_nodo == nuevo_nodo.padre.izquierdo:
-                        nuevo_nodo = nuevo_nodo.padre
-                        self.rotar_derecha(nuevo_nodo)
-                    nuevo_nodo.padre.color = 'negro'
-                    nuevo_nodo.abuelo().color = 'rojo'
-                    self.rotar_izquierda(nuevo_nodo.abuelo())
-        self.raiz.color = 'negro'
+    def reparar_insercion(self, nuevo_nodo):
+        while nuevo_nodo.padre and nuevo_nodo.padre.color == 'rojo':
+            if nuevo_nodo.padre == nuevo_nodo.abuelo().izquierdo:
+                tio = nuevo_nodo.tio()
+                if tio and tio.color == 'rojo':
+                    nuevo_nodo.padre.color = 'negro'
+                    tio.color = 'negro'
+                    nuevo_nodo.abuelo().color = 'rojo'
+                    nuevo_nodo = nuevo_nodo.abuelo()
+                else:
+                    if nuevo_nodo == nuevo_nodo.padre.derecho:
+                        nuevo_nodo = nuevo_nodo.padre
+                        self.rotar_izquierda(nuevo_nodo)
+                    nuevo_nodo.padre.color = 'negro'
+                    nuevo_nodo.abuelo().color = 'rojo'
+                    self.rotar_derecha(nuevo_nodo.abuelo())
+            else:
+                tio = nuevo_nodo.tio()
+                if tio and tio.color == 'rojo':
+                    nuevo_nodo.padre.color = 'negro'
+                    tio.color = 'negro'
+                    nuevo_nodo.abuelo().color = 'rojo'
+                    nuevo_nodo = nuevo_nodo.abuelo()
+                else:
+                    if nuevo_nodo == nuevo_nodo.padre.izquierdo:
+                        nuevo_nodo = nuevo_nodo.padre
+                        self.rotar_derecha(nuevo_nodo)
+                    nuevo_nodo.padre.color = 'negro'
+                    nuevo_nodo.abuelo().color = 'rojo'
+                    self.rotar_izquierda(nuevo_nodo.abuelo())
+        self.raiz.color = 'negro'
 
-    def insertar(self, valor):
-        nuevo_nodo = NodoRB(valor)
-        if self.raiz is None:
-            self.raiz = nuevo_nodo
-        else:
-            nodo_actual = self.raiz
-            while True:
-                if valor < nodo_actual.valor:
-                    if nodo_actual.izquierdo is None:
-                        nodo_actual.izquierdo = nuevo_nodo
-                        nuevo_nodo.padre = nodo_actual
-                        break
-                    else:
-                        nodo_actual = nodo_actual.izquierdo
-                elif valor > nodo_actual.valor:
-                    if nodo_actual.derecho is None:
-                        nodo_actual.derecho = nuevo_nodo
-                        nuevo_nodo.padre = nodo_actual
-                        break
-                    else:
-                        nodo_actual = nodo_actual.derecho
-                else:
-	                return
-        self.reparar_insercion(nuevo_nodo)
-  
-    def rotar_izquierda(self, nodo):
-        hijo_derecho = nodo.derecho
-        nodo.derecho = hijo_derecho.izquierdo
+    def buscar(self, valor):
+        nodo = self.raiz
+        while nodo is not None:
+            if valor < nodo.valor:
+                nodo = nodo.izquierdo
+            elif valor > nodo.valor:
+                nodo = nodo.derecho
+            else:
+                return nodo
+        return None
 
-        if hijo_derecho.izquierdo is not None:
-            hijo_derecho.izquierdo.padre = nodo
+    def insertar(self, valor):
+        nuevo_nodo = NodoRB(valor)
+        if self.raiz is None:
+            self.raiz = nuevo_nodo
+        else:
+            nodo_actual = self.raiz
+            while True:
+                if valor < nodo_actual.valor:
+                    if nodo_actual.izquierdo is None:
+                        nodo_actual.izquierdo = nuevo_nodo
+                        nuevo_nodo.padre = nodo_actual
+                        break
+                    else:
+                        nodo_actual = nodo_actual.izquierdo
+                elif valor > nodo_actual.valor:
+                    if nodo_actual.derecho is None:
+                        nodo_actual.derecho = nuevo_nodo
+                        nuevo_nodo.padre = nodo_actual
+                        break
+                    else:
+                        nodo_actual = nodo_actual.derecho
+                else:
+                    return
+        self.reparar_insercion(nuevo_nodo)
 
-        hijo_derecho.padre = nodo.padre
-  
-        if nodo.padre is None:
-            self.raiz = hijo_derecho
-        elif nodo == nodo.padre.izquierdo:
-            nodo.padre.izquierdo = hijo_derecho
-        else:
-            nodo.padre.derecho = hijo_derecho
+    def rotar_izquierda(self, nodo):
+        hijo_derecho = nodo.derecho
+        nodo.derecho = hijo_derecho.izquierdo
 
-        hijo_derecho.izquierdo = nodo
-        nodo.padre = hijo_derecho
+        if hijo_derecho.izquierdo is not None:
+            hijo_derecho.izquierdo.padre = nodo
 
-    def rotar_derecha(self, nodo):
-        hijo_izquierdo = nodo.izquierdo
-        nodo.izquierdo = hijo_izquierdo.derecho
-  
-        if hijo_izquierdo.derecho is not None:
-            hijo_izquierdo.derecho.padre = nodo
-        hijo_izquierdo.padre = nodo.padre
+        hijo_derecho.padre = nodo.padre
 
-        if nodo.padre is None:
-            self.raiz = hijo_izquierdo
-        elif nodo == nodo.padre.derecho:
-            nodo.padre.derecho = hijo_izquierdo
-        else:
-            nodo.padre.izquierdo = hijo_izquierdo
-        hijo_izquierdo.derecho = nodo
-        nodo.padre = hijo_izquierdo
+        if nodo.padre is None:
+            self.raiz = hijo_derecho
+        elif nodo == nodo.padre.izquierdo:
+            nodo.padre.izquierdo = hijo_derecho
+        else:
+            nodo.padre.derecho = hijo_derecho
+
+        hijo_derecho.izquierdo = nodo
+        nodo.padre = hijo_derecho
+
+    def rotar_derecha(self, nodo):
+        hijo_izquierdo = nodo.izquierdo
+        nodo.izquierdo = hijo_izquierdo.derecho
+
+        if hijo_izquierdo.derecho is not None:
+            hijo_izquierdo.derecho.padre = nodo
+        hijo_izquierdo.padre = nodo.padre
+
+        if nodo.padre is None:
+            self.raiz = hijo_izquierdo
+        elif nodo == nodo.padre.derecho:
+            nodo.padre.derecho = hijo_izquierdo
+        else:
+            nodo.padre.izquierdo = hijo_izquierdo
+        hijo_izquierdo.derecho = nodo
+        nodo.padre = hijo_izquierdo
   ```
 
 ### Ejemplo de uso típico
@@ -197,17 +230,20 @@ class ArbolRojoNegro:
 arbol = ArbolRojoNegro()
 
 for x in [10, 20, 30, 15, 25, 5]:
-    arbol.insertar(x)
+    arbol.insertar(x)
 
 print(f"Raiz: {arbol.raiz.valor} (Color: {arbol.raiz.color})")
-  
+
 def imprimir(nodo):
-    if nodo:
-        imprimir(nodo.izquierdo)
-        print(f"Valor: {nodo.valor} | Color: {nodo.color}")
-        imprimir(nodo.derecho)
+    if nodo:
+        imprimir(nodo.izquierdo)
+        print(f"Valor: {nodo.valor} | Color: {nodo.color}")
+        imprimir(nodo.derecho)
 
 imprimir(arbol.raiz)
+
+print(arbol.buscar(15).color)  # rojo
+print(arbol.buscar(99))        # None
 
 """
 Salida
