@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union-Find · Unión por rango</title>
+<style>
+:root{
+  --bg:#f1f5f9; --panel:#fff; --ink:#0f172a; --muted:#475569; --soft:#64748b; --line:#dbe3ee;
+  --b50:#eff6ff; --b100:#dbeafe; --b200:#bfdbfe; --b300:#93c5fd; --b600:#2563eb; --b700:#1d4ed8; --b900:#1e3a8a;
+  --read:#ea580c; --read-bg:#fff1e6; --read-ink:#9a3412;
+  --write:#16a34a; --write-bg:#e7f7ec; --write-ink:#166534;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px clamp(12px,3vw,32px) 0}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b300);outline-offset:2px}
+
+/* Encabezado */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em;color:var(--b900)}
+.top p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.scenario{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
+select{font-size:15px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer}
+
+/* Secuencia de operaciones */
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:0;list-style:none}
+.chip{font:500 13px/1 var(--mono);padding:7px 11px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:var(--soft);cursor:pointer}
+.chip.done{background:var(--b50);border-color:var(--b200);color:var(--b900)}
+.chip.current{background:var(--b700);border-color:var(--b700);color:#fff}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.panel-title{margin:0 0 10px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--soft)}
+
+/* Explicación del paso */
+.step-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.op{font:700 clamp(20px,2.4vw,26px)/1.2 var(--mono);color:var(--b900)}
+.counter{font-size:13px;color:var(--soft);white-space:nowrap}
+.step h2{margin:8px 0 2px;font-size:18px;font-weight:650}
+.step p{margin:0;color:var(--muted);max-width:80ch;min-height:3em}
+.detail{min-height:42px;margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:600 16px var(--mono)}
+.tok{padding:5px 10px;border-radius:7px;border:1.5px solid #cbd5e1;background:#fff}
+.tok-path{border-color:#fdba74;background:var(--read-bg);color:var(--read-ink)}
+.tok-read{border-color:var(--read);background:var(--read-bg);color:var(--read-ink)}
+.tok-cur{border-color:var(--read);background:#fed7aa;color:var(--read-ink)}
+.tok-write{border-color:var(--write);background:var(--write-bg);color:var(--write-ink)}
+.tok-focus{border-color:var(--b700);background:var(--b700);color:#fff}
+.sep{color:var(--soft);font-weight:400}
+.sym{font-size:22px;color:var(--ink);padding:0 2px}
+.lbl{font:500 13px system-ui,sans-serif;color:var(--soft);margin-left:4px}
+
+/* Arreglos */
+.arrays-card{margin-top:16px}
+.arrays{display:grid;grid-template-columns:104px repeat(8,minmax(0,1fr));gap:8px;align-items:center}
+.arr-label{font:700 17px var(--mono);color:var(--b900)}
+.arr-label.idx-label{font:500 13px system-ui,sans-serif;color:var(--soft)}
+.idx{text-align:center;font:600 15px var(--mono);color:var(--soft)}
+.cell{position:relative;height:70px;display:grid;place-items:center;border:2px solid #cbd5e1;border-radius:10px;background:#fff;
+  font:700 clamp(20px,2.7vw,32px) var(--mono);transition:background-color .2s,border-color .2s,color .2s}
+.cell.root{background:var(--b100);border-color:var(--b300);color:var(--b900)}
+.cell.stale{background:#f8fafc;border-style:dashed;color:#94a3b8}
+.cell.read{background:var(--read-bg);border-color:var(--read);color:var(--read-ink);border-style:solid}
+.cell.write{background:var(--write-bg);border-color:var(--write);color:var(--write-ink);border-style:solid}
+.was{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:500 11px var(--mono);color:var(--write-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border:2px solid;border-radius:4px;margin-right:6px;vertical-align:-2px}
+
+/* Bosque y pseudocódigo */
+.lower{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:16px;margin-top:16px}
+.forest svg{display:block;width:100%;height:auto}
+.forest text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.check{margin:8px 0 0;font-size:13px;color:var(--soft)}
+.check.ok b{color:var(--write)} .check.pending b{color:var(--read)} .check.error{color:#b91c1c}
+.code{margin:0;font:14px/1.75 var(--mono)}
+.ln{display:grid;grid-template-columns:2em 1fr;padding-left:6px;border-left:3px solid transparent;border-radius:0 6px 6px 0;white-space:pre}
+.ln .no{color:#94a3b8;user-select:none}
+.ln.blank{height:.8em}
+.ln.on{background:var(--b50);border-left-color:var(--b600)}
+.ln.on.read{background:var(--read-bg);border-left-color:var(--read)}
+.ln.on.write{background:var(--write-bg);border-left-color:var(--write)}
+.kw{color:var(--b700);font-weight:700}
+.fn{color:var(--b900);font-weight:700}
+
+/* Controles */
+.controls{position:sticky;bottom:0;margin-top:16px;padding:14px 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(to top,var(--bg) 78%,rgba(241,245,249,0))}
+.btn{font-weight:600;font-size:15px;padding:10px 18px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--b300)}
+.btn.primary{background:var(--b700);border-color:var(--b700);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.progress{flex:1;min-width:120px;height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--b600);transition:width .25s}
+.keys{width:100%;font-size:12.5px;color:var(--soft);margin:-4px 0 0}
+kbd{font:600 12px var(--mono);padding:1px 6px;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;background:#fff}
+
+@media (max-width:900px){.lower{grid-template-columns:1fr}}
+@media (max-width:600px){
+  main{padding-top:14px}
+  .card{padding:14px}
+  .arrays{grid-template-columns:62px repeat(8,minmax(0,1fr));gap:4px}
+  .arr-label{font-size:13px}
+  .cell{height:52px;border-radius:7px}
+  .was{font-size:9px;bottom:1px}
+  .step p{min-height:4.5em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Union-Find · unión por rango</h1>
+      <p>Sin compresión de caminos. Avanzá paso a paso y observá cómo cambian <code>padre[]</code>, <code>rango[]</code> y el bosque.</p>
+    </div>
+    <label class="scenario">Ejemplo
+      <select id="scenario"></select>
+    </label>
+  </header>
+
+  <ol id="timeline" class="timeline" aria-label="Secuencia de operaciones"></ol>
+
+  <section class="card step" aria-live="polite">
+    <div class="step-head"><span id="op" class="op"></span><span id="counter" class="counter"></span></div>
+    <h2 id="title"></h2>
+    <p id="desc"></p>
+    <div id="detail" class="detail"></div>
+  </section>
+
+  <section class="card arrays-card" aria-label="Arreglos padre y rango">
+    <div id="arrays" class="arrays"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--read-bg);border-color:var(--read)"></i>Consultada</span>
+      <span><i class="sw" style="background:var(--write-bg);border-color:var(--write)"></i>Modificada</span>
+      <span><i class="sw" style="background:var(--b100);border-color:var(--b300)"></i>Raíz: padre[i] = i</span>
+      <span><i class="sw" style="background:#f8fafc;border-color:#94a3b8;border-style:dashed"></i>Rango de una no-raíz: se conserva, pero ya no se consulta</span>
+    </div>
+  </section>
+
+  <div class="lower">
+    <section class="card forest">
+      <h3 class="panel-title">Bosque · las flechas apuntan al padre; doble borde = raíz</h3>
+      <svg id="forest" viewBox="0 0 760 336" role="img"></svg>
+      <p id="check" class="check"></p>
+    </section>
+    <section class="card">
+      <h3 class="panel-title">Pseudocódigo</h3>
+      <div id="code" class="code"></div>
+    </section>
+  </div>
+
+  <nav class="controls" aria-label="Navegación">
+    <button class="btn" id="reset">Reiniciar</button>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <button class="btn" id="prev">← Anterior</button>
+    <button class="btn primary" id="next">Siguiente →</button>
+    <p class="keys">Teclado: <kbd>←</kbd> <kbd>→</kbd> retroceder / avanzar · <kbd>Inicio</kbd> reiniciar · <kbd>Fin</kbd> último paso</p>
+  </nav>
+</main>
+
+<script>
+'use strict';
+/* ==================== ALGORITMO ==================== */
+/* Misma lógica que el original: union(a,b) busca x = find(a), y = find(b);
+   si rango[x] >= rango[y] la raíz es x (el empate favorece a x), si no, y.
+   Ante empate se incrementa el rango de la raíz. find NO comprime caminos. */
+const N = 8;
+const SCENARIOS = [
+  {name: 'Traza base · ocho elementos',
+   ops: [['union',0,1],['union',2,3],['union',0,2],['union',4,5],['union',6,7],['union',4,6],['union',0,4],['find',7]]},
+  {name: 'Rangos distintos y casos especiales',
+   ops: [['union',0,1],['union',2,0],['union',0,3],['union',4,5],['union',4,0],['find',5],['union',1,5]]}
+];
+const opLabel = ([k, a, b]) => k === 'union' ? `union(${a}, ${b})` : `find(${a})`;
+
+/* Analiza un estado: estructura del bosque e invariantes de la unión por rango
+   (sin compresión de caminos):
+   1) padre[] define un bosque (sin ciclos);
+   2) rango[i] = altura del subárbol de i;
+   3) rango[i] < rango[padre[i]] para toda no-raíz;
+   4) tamaño(raíz) >= 2^rango(raíz) y altura <= floor(log2 n). */
+function analyze(p, r) {
+  const n = p.length, errors = [], children = Array.from({length: n}, () => []);
+  for (let i = 0; i < n; i++) {
+    if (!Number.isInteger(p[i]) || p[i] < 0 || p[i] >= n) return {errors: [{kind: 'range', i}]};
+    if (p[i] !== i) children[p[i]].push(i);
+  }
+  for (let i = 0; i < n; i++) {
+    let x = i, s = 0;
+    while (p[x] !== x) { x = p[x]; if (++s > n) return {errors: [{kind: 'cycle', i}]}; }
+  }
+  const height = Array(n), size = Array(n);
+  const calc = i => { let h = 0, s = 1; for (const c of children[i]) { calc(c); h = Math.max(h, height[c] + 1); s += size[c]; } height[i] = h; size[i] = s; };
+  const roots = [];
+  for (let i = 0; i < n; i++) if (p[i] === i) { roots.push(i); calc(i); }
+  for (let i = 0; i < n; i++) {
+    if (p[i] !== i && !(r[i] < r[p[i]])) errors.push({kind: 'order', i, parent: p[i]});
+    if (r[i] !== height[i]) errors.push({kind: 'height', i});
+  }
+  for (const i of roots) {
+    if (size[i] < 2 ** r[i]) errors.push({kind: 'size', i});
+    if (height[i] > Math.floor(Math.log2(n))) errors.push({kind: 'log', i});
+  }
+  return {errors, children, roots, height, size};
+}
+
+function generate(sequence) {
+  const p = Array.from({length: N}, (_, i) => i), r = Array(N).fill(0), frames = [];
+  let op = 'Estado inicial', opIndex = -1;
+  const snap = o => frames.push(Object.assign(
+    {op, opIndex, p: [...p], r: [...r], read: [], write: [], nodes: {}, edges: {}, lines: [], detail: null, pending: null}, o));
+
+  snap({title: 'Ocho conjuntos unitarios', desc: 'Al inicio cada elemento es su propia raíz: padre[i] = i y rango[i] = 0.'});
+
+  function find(x, ctx) {
+    const start = x, path = [x];
+    const marks = cur => { const m = Object.assign({}, ctx.keep); for (const v of path) m[v] = 'path'; m[cur] = 'current'; return m; };
+    const trail = () => { const e = {}; for (let k = 0; k < path.length - 1; k++) e[path[k]] = 'read'; return e; };
+    while (p[x] !== x) {
+      const y = p[x]; path.push(y);
+      snap({title: `find(${start}): padre[${x}] = ${y}`, desc: `${x} no es raíz, así que subimos a su padre, ${y}.`,
+        read: [['p', x]], nodes: marks(x), edges: trail(), lines: [...ctx.lines, 'f1', 'f2'],
+        detail: {type: 'path', path: [...path], cur: x}});
+      x = y;
+    }
+    const hops = path.length - 1;
+    let desc = start === x ? `padre[${x}] = ${x}: ${x} ya es raíz.`
+                           : `padre[${x}] = ${x}: llegamos a la raíz tras ${hops} ${hops === 1 ? 'salto' : 'saltos'}.`;
+    if (ctx.standalone) desc += ' find solo lee padre[]; sin compresión de caminos, el bosque no cambia.';
+    snap({title: `find(${start}) = ${x}`, desc, read: [['p', x]], nodes: marks(x), edges: trail(),
+      lines: [...ctx.lines, 'f1', 'f3'], detail: {type: 'path', path: [...path], cur: x}});
+    return x;
+  }
+
+  sequence.forEach(([kind, a, b], k) => {
+    op = opLabel([kind, a, b]); opIndex = k;
+    if (kind === 'find') {
+      snap({title: 'Buscar el representante', desc: `Subimos por los padres desde ${a} hasta llegar a una raíz.`,
+        nodes: {[a]: 'current'}, lines: ['f0']});
+      find(a, {keep: {}, lines: [], standalone: true});
+      return;
+    }
+    snap({title: 'Buscar los representantes', desc: `Antes de unir, hallamos con find las raíces de ${a} y de ${b}.`,
+      nodes: {[a]: 'path', [b]: 'path'}, lines: ['u1']});
+    const x = find(a, {keep: {}, lines: ['u1']});
+    const y = find(b, {keep: {[x]: 'focus'}, lines: ['u1']});
+    if (x === y) {
+      snap({title: 'Ya están en el mismo conjunto', desc: `find(${a}) = find(${b}) = ${x}. La unión termina sin modificar los arreglos.`,
+        nodes: {[x]: 'focus'}, lines: ['u2']});
+      return;
+    }
+    const rx = r[x], ry = r[y], eq = rx === ry;
+    const root = rx >= ry ? x : y, child = root === x ? y : x;
+    snap({title: `Comparar rango[${x}] con rango[${y}]`,
+      desc: eq ? `Empate: se conserva como raíz ${x}, la del primer argumento, y su rango deberá aumentar.`
+               : `La raíz de menor rango, ${child}, se colgará de ${root}; así la altura del árbol no crece.`,
+      read: [['r', x], ['r', y]], nodes: {[x]: 'path', [y]: 'path'},
+      lines: rx >= ry ? ['u3c', 'u3'] : ['u3c', 'u4'], detail: {type: 'cmp', x, y, rx, ry, root}});
+
+    const old = p[child];
+    p[child] = root;
+    snap({title: `padre[${child}] ← ${root}`,
+      desc: eq ? `El árbol de ${child} pasa a ser subárbol de ${root}. Con rangos iguales la altura aumenta en uno: falta actualizar rango[${root}].`
+               : `El árbol de ${child} pasa a ser subárbol de ${root}. Como rango[${child}] < rango[${root}], la altura no aumenta y rango[${root}] se mantiene.`,
+      write: [['p', child, old]], nodes: {[child]: 'write', [root]: 'focus'}, edges: {[child]: 'write'},
+      lines: ['u5'], pending: eq ? root : null, detail: {type: 'assign', items: [[`padre[${child}]`, old, root]]}});
+
+    if (eq) {
+      r[root]++;
+      snap({title: `rango[${root}] ← ${r[root]}`, desc: `Ahora rango[${root}] vuelve a coincidir con la altura de su árbol.`,
+        write: [['r', root, r[root] - 1]], nodes: {[root]: 'write'}, lines: ['u6'],
+        detail: {type: 'assign', items: [[`rango[${root}]`, r[root] - 1, r[root]]]}});
+    }
+    const info = analyze(p, r);
+    snap({title: 'Unión completada', desc: `${root} representa al conjunto fusionado: ${info.size[root]} elementos, altura ${info.height[root]}.`,
+      nodes: {[root]: 'focus'}});
+  });
+
+  op = 'Fin de la secuencia'; opIndex = sequence.length;
+  const info = analyze(p, r), hmax = Math.max(...info.roots.map(i => info.height[i])), bound = Math.floor(Math.log2(N));
+  snap({title: 'Árboles de altura logarítmica',
+    desc: `Altura máxima alcanzada: ${hmax}. La unión por rango garantiza altura ≤ ⌊log₂ ${N}⌋ = ${bound}, por lo que find y union cuestan O(log n) en el peor caso.`});
+  return frames;
+}
+
+/* Verifica la coherencia matemática de cada estado y de cada transición. */
+function validate(frames) {
+  frames.forEach((f, k) => {
+    const a = analyze(f.p, f.r);
+    f.info = a;
+    if (f.pending !== null) {
+      const R = f.pending;
+      const expected = a.errors.length > 0 && a.errors.every(e => (e.kind === 'height' && e.i === R) || (e.kind === 'order' && e.parent === R));
+      f.status = expected ? 'pending' : 'error';
+    } else f.status = a.errors.length ? 'error' : 'ok';
+    if (k > 0) {
+      const prev = frames[k - 1], diff = [];
+      for (const key of ['p', 'r']) for (let i = 0; i < N; i++) if (prev[key][i] !== f[key][i]) diff.push(key + i);
+      const declared = f.write.map(([key, i]) => key + i);
+      const oldOk = f.write.every(([key, i, old]) => prev[key][i] === old);
+      if (diff.length !== declared.length || diff.some(d => !declared.includes(d)) || !oldOk) f.status = 'error';
+    }
+    if (f.status === 'error') console.error('Inconsistencia en el paso', k + 1, f);
+  });
+  return frames.every(f => f.status !== 'error');
+}
+/* ==================== VISUALIZACIÓN ==================== */
+if (typeof document !== 'undefined') {
+const $ = id => document.getElementById(id);
+let sc = 0, frames = [], pos = 0, chipFrame = [], cells = {p: [], r: []}, codeLines = [];
+
+/* --- Arreglos --- */
+function buildArrays() {
+  const g = $('arrays');
+  const mk = (cls, txt) => { const d = document.createElement('div'); d.className = cls; if (txt !== undefined) d.textContent = txt; g.append(d); return d; };
+  mk('arr-label idx-label', 'índice');
+  for (let i = 0; i < N; i++) mk('idx', i);
+  for (const [key, label] of [['p', 'padre[]'], ['r', 'rango[]']]) {
+    mk('arr-label', label);
+    for (let i = 0; i < N; i++) {
+      const c = mk('cell'); c.innerHTML = '<span class="v"></span><span class="was"></span>';
+      cells[key].push(c);
+    }
+  }
+}
+function renderArrays(f) {
+  for (const key of ['p', 'r']) for (let i = 0; i < N; i++) {
+    const c = cells[key][i], isRoot = f.p[i] === i;
+    const w = f.write.find(([k, j]) => k === key && j === i), rd = f.read.some(([k, j]) => k === key && j === i);
+    let cls = 'cell';
+    if (w) cls += ' write'; else if (rd) cls += ' read';
+    else if (key === 'p' && isRoot) cls += ' root';
+    else if (key === 'r' && !isRoot) cls += ' stale';
+    c.className = cls;
+    c.firstChild.textContent = f[key][i];
+    c.lastChild.textContent = w ? `antes ${w[2]}` : '';
+    c.setAttribute('aria-label', `${key === 'p' ? 'padre' : 'rango'}[${i}] = ${f[key][i]}`);
+  }
+}
+
+/* --- Pseudocódigo --- */
+const CODE = [
+  ['f0', 'find(x):', 0], ['f1', 'mientras padre[x] ≠ x:', 1], ['f2', 'x ← padre[x]', 2], ['f3', 'devolver x', 1],
+  ['', '', 0],
+  ['u0', 'union(a, b):', 0], ['u1', 'x ← find(a);  y ← find(b)', 1], ['u2', 'si x = y: terminar', 1],
+  ['u3c', 'si rango[x] ≥ rango[y]:', 1], ['u3', 'raíz ← x;  hijo ← y', 2],
+  ['u4', 'sino:', 1], ['u4', 'raíz ← y;  hijo ← x', 2],
+  ['u5', 'padre[hijo] ← raíz', 1],
+  ['u6', 'si rango[x] = rango[y]:', 1], ['u6', 'rango[raíz] ← rango[raíz] + 1', 2]
+];
+function buildCode() {
+  let n = 0;
+  const box = $('code');
+  for (const [id, text, ind] of CODE) {
+    const d = document.createElement('div');
+    if (!text) { d.className = 'ln blank'; box.append(d); codeLines.push([id, d]); continue; }
+    d.className = 'ln';
+    const html = text.replace(/^(find|union)/, '<span class="fn">$1</span>')
+                     .replace(/\b(mientras|devolver|sino|si|terminar)\b/g, '<span class="kw">$1</span>');
+    d.innerHTML = `<span class="no">${++n}</span><span style="padding-left:${ind * 1.6}em">${html}</span>`;
+    box.append(d); codeLines.push([id, d]);
+  }
+}
+function renderCode(f) {
+  const tone = f.write.length ? ' write' : f.read.length ? ' read' : '';
+  for (const [id, d] of codeLines) if (id) d.className = 'ln' + (f.lines.includes(id) ? ' on' + tone : '');
+}
+
+/* --- Bosque --- */
+const W = 760, Y0 = 44, DY = 84, R = 21, LEFT = 92, RIGHT = 28;
+const COLORS = {normal: '#94a3b8', read: '#ea580c', write: '#16a34a'};
+const NODE = {
+  normal:  {fill: '#eff6ff', stroke: '#60a5fa', sw: 2,   text: '#0f172a'},
+  path:    {fill: '#fff1e6', stroke: '#ea580c', sw: 2.5, text: '#9a3412'},
+  current: {fill: '#fed7aa', stroke: '#c2410c', sw: 3.5, text: '#7c2d12'},
+  write:   {fill: '#dcfce7', stroke: '#16a34a', sw: 3.5, text: '#14532d'},
+  focus:   {fill: '#1d4ed8', stroke: '#1e3a8a', sw: 2.5, text: '#ffffff'}
+};
+function layout(p) {
+  const ch = Array.from({length: N}, () => []), roots = [];
+  for (let i = 0; i < N; i++) p[i] === i ? roots.push(i) : ch[p[i]].push(i);
+  const ux = [], dep = []; let cur = 0;
+  const place = (i, d) => {
+    dep[i] = d;
+    if (!ch[i].length) { ux[i] = cur++; return; }
+    ch[i].forEach(c => place(c, d + 1));
+    ux[i] = (ux[ch[i][0]] + ux[ch[i][ch[i].length - 1]]) / 2;
+  };
+  roots.forEach((rt, k) => { if (k) cur += 0.6; place(rt, 0); });
+  const units = Math.max(cur - 1, 0), avail = W - LEFT - RIGHT;
+  const unit = Math.min(92, units ? avail / units : avail), off = LEFT + (avail - units * unit) / 2;
+  return Array.from({length: N}, (_, i) => [off + ux[i] * unit, Y0 + dep[i] * DY]);
+}
+function paint(f, P) {
+  let s = '<defs>';
+  for (const [k, c] of Object.entries(COLORS))
+    s += `<marker id="m-${k}" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  s += '</defs>';
+  for (let d = 0; d <= Math.floor(Math.log2(N)); d++) {
+    const y = Y0 + d * DY;
+    s += `<line x1="56" x2="${W - 8}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 5"/>`;
+    s += `<text x="6" y="${y + 4}" font-size="12" fill="#94a3b8">prof. ${d}</text>`;
+  }
+  for (let i = 0; i < N; i++) {
+    const q = f.p[i]; if (q === i) continue;
+    const [x1, y1] = P[i], [x2, y2] = P[q], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+    const st = f.edges[i] || 'normal', endGap = (f.p[q] === q ? R + 5 : R) + 12;
+    s += `<line x1="${x1 + dx / L * R}" y1="${y1 + dy / L * R}" x2="${x2 - dx / L * endGap}" y2="${y2 - dy / L * endGap}" stroke="${COLORS[st]}" stroke-width="${st === 'normal' ? 2 : 3}" marker-end="url(#m-${st})"/>`;
+  }
+  for (let i = 0; i < N; i++) {
+    const [x, y] = P[i], n = NODE[f.nodes[i] || 'normal'];
+    if (f.p[i] === i) s += `<circle cx="${x}" cy="${y}" r="${R + 5}" fill="none" stroke="#2563eb" stroke-width="1.5"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="${R}" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${n.sw}"/>`;
+    s += `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="${n.text}">${i}</text>`;
+  }
+  const svg = $('forest');
+  svg.innerHTML = s;
+  svg.setAttribute('aria-label', `Bosque. Raíces: ${f.info.roots.join(', ')}. padre = [${f.p.join(', ')}]`);
+}
+let shown = null, anim = 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function drawForest(f) {
+  const target = layout(f.p);
+  cancelAnimationFrame(anim);
+  const from = shown || target;
+  const moved = from.some((q, i) => q[0] !== target[i][0] || q[1] !== target[i][1]);
+  if (reduceMotion.matches || !moved) { shown = target; paint(f, target); return; }
+  const t0 = performance.now(), D = 420;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
+    shown = from.map((q, i) => [q[0] + (target[i][0] - q[0]) * e, q[1] + (target[i][1] - q[1]) * e]);
+    paint(f, shown);
+    if (t < 1) anim = requestAnimationFrame(step);
+  };
+  step(t0);
+}
+
+/* --- Detalle formal del paso --- */
+function detailHTML(f) {
+  const d = f.detail; if (!d) return '';
+  if (d.type === 'path')
+    return '<span class="lbl">camino</span>' + d.path.map(v => `<span class="tok ${v === d.cur ? 'tok-cur' : 'tok-path'}">${v}</span>`).join('<span class="sep">→</span>');
+  if (d.type === 'cmp') {
+    const sym = d.rx > d.ry ? '&gt;' : d.rx < d.ry ? '&lt;' : '=';
+    return `<span class="tok tok-read">rango[${d.x}] = ${d.rx}</span><span class="sym">${sym}</span><span class="tok tok-read">rango[${d.y}] = ${d.ry}</span>` +
+           `<span class="sep">⇒</span><span class="lbl">raíz:</span><span class="tok tok-focus">${d.root}</span>`;
+  }
+  if (d.type === 'assign')
+    return d.items.map(([n, a, b]) => `<span class="lbl">${n}</span><span class="tok">${a}</span><span class="sep">→</span><span class="tok tok-write">${b}</span>`).join('');
+  return '';
+}
+function checkHTML(f) {
+  if (f.status === 'ok')
+    return ['ok', '<b>✓</b> Estado coherente: rango[i] = altura del subárbol de i · rango[hijo] &lt; rango[padre] · tamaño ≥ 2<sup>rango</sup>'];
+  if (f.status === 'pending') {
+    const R0 = f.pending;
+    return ['pending', `<b>◐</b> Estado transitorio: el árbol de ${R0} tiene altura ${f.info.height[R0]}, pero rango[${R0}] = ${f.r[R0]}. El paso siguiente lo corrige.`];
+  }
+  return ['error', '✗ Inconsistencia detectada en este estado (ver consola).'];
+}
+
+/* --- Secuencia y navegación --- */
+function buildTimeline() {
+  const labels = ['inicio', ...SCENARIOS[sc].ops.map(opLabel), 'fin'];
+  chipFrame = labels.map((_, k) => frames.findIndex(f => f.opIndex === k - 1));
+  $('timeline').replaceChildren(...labels.map((l, k) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.className = 'chip'; b.textContent = l; b.onclick = () => go(chipFrame[k]);
+    li.append(b); return li;
+  }));
+}
+function render() {
+  const f = frames[pos];
+  $('op').textContent = f.op;
+  $('counter').textContent = `Paso ${pos + 1} de ${frames.length}`;
+  $('title').textContent = f.title;
+  $('desc').textContent = f.desc;
+  $('detail').innerHTML = detailHTML(f);
+  renderArrays(f); renderCode(f); drawForest(f);
+  const [cls, html] = checkHTML(f); $('check').className = 'check ' + cls; $('check').innerHTML = html;
+  const ci = f.opIndex + 1;
+  [...$('timeline').querySelectorAll('.chip')].forEach((b, k) => {
+    b.className = 'chip' + (k < ci ? ' done' : k === ci ? ' current' : '');
+    if (k === ci) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  $('prev').disabled = $('reset').disabled = pos === 0;
+  $('next').disabled = pos === frames.length - 1;
+  $('bar').style.width = `${frames.length > 1 ? pos / (frames.length - 1) * 100 : 100}%`;
+}
+function go(n) { pos = Math.max(0, Math.min(frames.length - 1, n)); render(); }
+function load(i) { sc = i; frames = generate(SCENARIOS[i].ops); validate(frames); buildTimeline(); shown = null; go(0); }
+
+SCENARIOS.forEach((s, i) => $('scenario').add(new Option(s.name, i)));
+$('scenario').onchange = e => load(Number(e.target.value));
+$('next').onclick = () => go(pos + 1);
+$('prev').onclick = () => go(pos - 1);
+$('reset').onclick = () => go(0);
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const act = {ArrowRight: pos + 1, ArrowLeft: pos - 1, Home: 0, End: frames.length - 1}[e.key];
+  if (act !== undefined) { e.preventDefault(); go(act); }
+});
+buildArrays(); buildCode(); load(0);
+}
+</script>
+</body>
+</html>
