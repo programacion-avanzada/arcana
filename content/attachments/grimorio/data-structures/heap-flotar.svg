@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-label="Inserción del 6 en un montículo de mínimo, flotando dos niveles">
+  <style>
+    text { font-family: 'Courier New', Courier, monospace; }
+    .frame, .cell { fill: #f5f7fa; stroke: #9baec8; stroke-width: 1.5; }
+    .val-sm       { font-size: 15px; font-weight: 700; fill: #1a1a2e; text-anchor: middle; }
+    .idx          { font-size: 12px; fill: #777777; text-anchor: middle; }
+    .link         { stroke: #9baec8; stroke-width: 1.8; fill: none; }
+    .op           { font-size: 13px; font-weight: 700; fill: #777777; text-anchor: middle; }
+    .accent-label { font-size: 13px; font-weight: 700; fill: #c0742a; text-anchor: middle; }
+    .accent-arrow { stroke: #c0742a; stroke-width: 1.8; fill: none; }
+    .accent-arrow-fill { fill: #c0742a; }
+    .query        { fill: #f5f7fa; stroke: #c0742a; stroke-width: 1.8; }
+    @media (prefers-color-scheme: dark) {
+      .frame, .cell { fill: #1e2330; stroke: #4a6fa5; }
+      .val-sm       { fill: #e2e8f0; }
+      .idx          { fill: #8899aa; }
+      .link         { stroke: #4a6fa5; }
+      .op           { fill: #8899aa; }
+      .accent-label { fill: #d4884a; }
+      .accent-arrow { stroke: #d4884a; }
+      .accent-arrow-fill { fill: #d4884a; }
+      .query        { fill: #1e2330; stroke: #d4884a; }
+    }
+  </style>
+
+  <!-- 1. entra al final (posición 7) -->
+  <text x="160" y="24" class="op">1. entra al final (posición 7)</text>
+  <line x1="160" y1="78" x2="122" y2="138" class="link"/>
+  <line x1="160" y1="78" x2="198" y2="138" class="link"/>
+  <line x1="122" y1="138" x2="103" y2="198" class="link"/>
+  <line x1="122" y1="138" x2="141" y2="198" class="link"/>
+  <line x1="198" y1="138" x2="179" y2="198" class="link"/>
+  <line x1="198" y1="138" x2="217" y2="198" class="link"/>
+  <line x1="103" y1="198" x2="93.5" y2="258" class="link"/>
+  <circle cx="160" cy="78" r="17" class="frame"/><text x="160" y="83" class="val-sm">5</text>
+  <circle cx="122" cy="138" r="17" class="frame"/><text x="122" y="143" class="val-sm">7</text>
+  <circle cx="198" cy="138" r="17" class="frame"/><text x="198" y="143" class="val-sm">15</text>
+  <circle cx="103" cy="198" r="17" class="frame"/><text x="103" y="203" class="val-sm">14</text>
+  <circle cx="141" cy="198" r="17" class="frame"/><text x="141" y="203" class="val-sm">9</text>
+  <circle cx="179" cy="198" r="17" class="frame"/><text x="179" y="203" class="val-sm">18</text>
+  <circle cx="217" cy="198" r="17" class="frame"/><text x="217" y="203" class="val-sm">20</text>
+  <circle cx="93.5" cy="258" r="17" class="query"/><text x="93.5" y="263" class="val-sm">6</text>
+  <line x1="109.6" y1="239.3" x2="112.6" y2="220.8" class="accent-arrow"/>
+  <path d="M115.7,229.4 L112.6,220.8 L107,228 Z" class="accent-arrow-fill"/>
+  <text x="36" y="222" class="accent-label">6 &lt; 14</text>
+  <rect x="24" y="300" width="34" height="34" class="cell"/><text x="41" y="322" class="val-sm">5</text><text x="41" y="350" class="idx">0</text>
+  <rect x="58" y="300" width="34" height="34" class="cell"/><text x="75" y="322" class="val-sm">7</text><text x="75" y="350" class="idx">1</text>
+  <rect x="92" y="300" width="34" height="34" class="cell"/><text x="109" y="322" class="val-sm">15</text><text x="109" y="350" class="idx">2</text>
+  <rect x="126" y="300" width="34" height="34" class="cell"/><text x="143" y="322" class="val-sm">14</text><text x="143" y="350" class="idx">3</text>
+  <rect x="160" y="300" width="34" height="34" class="cell"/><text x="177" y="322" class="val-sm">9</text><text x="177" y="350" class="idx">4</text>
+  <rect x="194" y="300" width="34" height="34" class="cell"/><text x="211" y="322" class="val-sm">18</text><text x="211" y="350" class="idx">5</text>
+  <rect x="228" y="300" width="34" height="34" class="cell"/><text x="245" y="322" class="val-sm">20</text><text x="245" y="350" class="idx">6</text>
+  <rect x="262" y="300" width="34" height="34" class="query"/><text x="279" y="322" class="val-sm">6</text><text x="279" y="350" class="idx">7</text>
+  <!-- 2. intercambia con el 14 -->
+  <text x="480" y="24" class="op">2. intercambia con el 14</text>
+  <line x1="480" y1="78" x2="442" y2="138" class="link"/>
+  <line x1="480" y1="78" x2="518" y2="138" class="link"/>
+  <line x1="442" y1="138" x2="423" y2="198" class="link"/>
+  <line x1="442" y1="138" x2="461" y2="198" class="link"/>
+  <line x1="518" y1="138" x2="499" y2="198" class="link"/>
+  <line x1="518" y1="138" x2="537" y2="198" class="link"/>
+  <line x1="423" y1="198" x2="413.5" y2="258" class="link"/>
+  <circle cx="480" cy="78" r="17" class="frame"/><text x="480" y="83" class="val-sm">5</text>
+  <circle cx="442" cy="138" r="17" class="frame"/><text x="442" y="143" class="val-sm">7</text>
+  <circle cx="518" cy="138" r="17" class="frame"/><text x="518" y="143" class="val-sm">15</text>
+  <circle cx="423" cy="198" r="17" class="query"/><text x="423" y="203" class="val-sm">6</text>
+  <circle cx="461" cy="198" r="17" class="frame"/><text x="461" y="203" class="val-sm">9</text>
+  <circle cx="499" cy="198" r="17" class="frame"/><text x="499" y="203" class="val-sm">18</text>
+  <circle cx="537" cy="198" r="17" class="frame"/><text x="537" y="203" class="val-sm">20</text>
+  <circle cx="413.5" cy="258" r="17" class="frame"/><text x="413.5" y="263" class="val-sm">14</text>
+  <line x1="416.9" y1="174.1" x2="423.3" y2="154.1" class="accent-arrow"/>
+  <path d="M425,163.1 L423.3,154.1 L416.7,160.4 Z" class="accent-arrow-fill"/>
+  <text x="372" y="150" class="accent-label">6 &lt; 7</text>
+  <rect x="344" y="300" width="34" height="34" class="cell"/><text x="361" y="322" class="val-sm">5</text><text x="361" y="350" class="idx">0</text>
+  <rect x="378" y="300" width="34" height="34" class="cell"/><text x="395" y="322" class="val-sm">7</text><text x="395" y="350" class="idx">1</text>
+  <rect x="412" y="300" width="34" height="34" class="cell"/><text x="429" y="322" class="val-sm">15</text><text x="429" y="350" class="idx">2</text>
+  <rect x="446" y="300" width="34" height="34" class="query"/><text x="463" y="322" class="val-sm">6</text><text x="463" y="350" class="idx">3</text>
+  <rect x="480" y="300" width="34" height="34" class="cell"/><text x="497" y="322" class="val-sm">9</text><text x="497" y="350" class="idx">4</text>
+  <rect x="514" y="300" width="34" height="34" class="cell"/><text x="531" y="322" class="val-sm">18</text><text x="531" y="350" class="idx">5</text>
+  <rect x="548" y="300" width="34" height="34" class="cell"/><text x="565" y="322" class="val-sm">20</text><text x="565" y="350" class="idx">6</text>
+  <rect x="582" y="300" width="34" height="34" class="cell"/><text x="599" y="322" class="val-sm">14</text><text x="599" y="350" class="idx">7</text>
+  <!-- 3. intercambia con el 7 -->
+  <text x="800" y="24" class="op">3. intercambia con el 7</text>
+  <line x1="800" y1="78" x2="762" y2="138" class="link"/>
+  <line x1="800" y1="78" x2="838" y2="138" class="link"/>
+  <line x1="762" y1="138" x2="743" y2="198" class="link"/>
+  <line x1="762" y1="138" x2="781" y2="198" class="link"/>
+  <line x1="838" y1="138" x2="819" y2="198" class="link"/>
+  <line x1="838" y1="138" x2="857" y2="198" class="link"/>
+  <line x1="743" y1="198" x2="733.5" y2="258" class="link"/>
+  <circle cx="800" cy="78" r="17" class="frame"/><text x="800" y="83" class="val-sm">5</text>
+  <circle cx="762" cy="138" r="17" class="query"/><text x="762" y="143" class="val-sm">6</text>
+  <circle cx="838" cy="138" r="17" class="frame"/><text x="838" y="143" class="val-sm">15</text>
+  <circle cx="743" cy="198" r="17" class="frame"/><text x="743" y="203" class="val-sm">7</text>
+  <circle cx="781" cy="198" r="17" class="frame"/><text x="781" y="203" class="val-sm">9</text>
+  <circle cx="819" cy="198" r="17" class="frame"/><text x="819" y="203" class="val-sm">18</text>
+  <circle cx="857" cy="198" r="17" class="frame"/><text x="857" y="203" class="val-sm">20</text>
+  <circle cx="733.5" cy="258" r="17" class="frame"/><text x="733.5" y="263" class="val-sm">14</text>
+  <text x="845" y="260" class="accent-label">5 ≤ 6: se detiene</text>
+  <rect x="664" y="300" width="34" height="34" class="cell"/><text x="681" y="322" class="val-sm">5</text><text x="681" y="350" class="idx">0</text>
+  <rect x="698" y="300" width="34" height="34" class="query"/><text x="715" y="322" class="val-sm">6</text><text x="715" y="350" class="idx">1</text>
+  <rect x="732" y="300" width="34" height="34" class="cell"/><text x="749" y="322" class="val-sm">15</text><text x="749" y="350" class="idx">2</text>
+  <rect x="766" y="300" width="34" height="34" class="cell"/><text x="783" y="322" class="val-sm">7</text><text x="783" y="350" class="idx">3</text>
+  <rect x="800" y="300" width="34" height="34" class="cell"/><text x="817" y="322" class="val-sm">9</text><text x="817" y="350" class="idx">4</text>
+  <rect x="834" y="300" width="34" height="34" class="cell"/><text x="851" y="322" class="val-sm">18</text><text x="851" y="350" class="idx">5</text>
+  <rect x="868" y="300" width="34" height="34" class="cell"/><text x="885" y="322" class="val-sm">20</text><text x="885" y="350" class="idx">6</text>
+  <rect x="902" y="300" width="34" height="34" class="cell"/><text x="919" y="322" class="val-sm">14</text><text x="919" y="350" class="idx">7</text>
+  <line x1="320" y1="40" x2="320" y2="350" class="link" stroke-dasharray="3,5"/>
+  <line x1="640" y1="40" x2="640" y2="350" class="link" stroke-dasharray="3,5"/>
+</svg>
