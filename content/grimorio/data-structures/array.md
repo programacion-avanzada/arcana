@@ -49,12 +49,32 @@ Se observa una estructura lineal donde cada elemento es accesible directamente m
 - Acceso y actualización por índice: $O(1)$ (tiempo constante)
 - Búsqueda por valor: $O(n)$ en el peor caso (debe recorrer el array).
 - Búsqueda en arrays ordenados: la búsqueda desciende a $O(\log n)$ si se utilizan algoritmos como **búsqueda binaria**.
+- Inserción y eliminación al inicio o en el medio: $O(n)$ en el peor caso, porque hay que desplazar elementos (ver "Inserción y eliminación").
 
 Es requerido que el array respete estas complejidades debido a su representación contigua en memoria.
 
+### Inserción y eliminación
+
+Un array de tamaño fijo no tiene inserción ni eliminación nativas, porque su tamaño no puede cambiar. Lo que sí puede hacerse es simularlas sobre un array con lugar libre, y eso obliga a **desplazar elementos** para mantener la contigüidad.
+
+Por ejemplo, para insertar el 15 en el índice 1 de `[10, 20, 30, _]` (capacidad 4, con un lugar libre al final), hay que correr primero el 30 al índice 3, después el 20 al índice 2, y recién ahí escribir el 15:
+
+```text
+[10, 20, 30, _]    estado inicial
+[10, 20, 30, 30]   el 30 pasa del índice 2 al 3
+[10, 20, 20, 30]   el 20 pasa del índice 1 al 2
+[10, 15, 20, 30]   se escribe el 15 en el índice 1
+```
+
+![Insertar el 15 en el índice 1 de un array: se desplazan el 30 y el 20 antes de escribirlo|560](array-insercion.svg)
+
+La eliminación es simétrica: al quitar el 15 del índice 1, el 20 y el 30 se corren un lugar hacia la izquierda para cerrar el hueco.
+
+En el peor caso (insertar o eliminar al inicio) se desplazan los $n$ elementos, por eso el costo es $O(n)$. Al final del array no hace falta desplazar nada, así que insertar o eliminar ahí cuesta $O(1)$ siempre que haya lugar libre.
+
 ### Detalles operativos
 
-Como se detalló anteriormente, modificar la estructura interna es costoso debido a la naturaleza contigua de elementos en memoria.
+Como se detalló en la sección anterior, modificar la estructura interna es costoso debido a la naturaleza contigua de elementos en memoria.
 
 En implementaciones estáticas de arrays, hay que cuidar el acceso fuera de rango, porque puede producir errores o dar lugar a vulnerabilidades como suele suceder con los arrays en lenguaje de programación C (out of range).
 
@@ -77,18 +97,21 @@ Por otra parte, si la implementación es dinámica, el cambio es notorio ya que 
 
 ### Ejemplo de código
 
+Los ejemplos en Python usan la lista y el módulo `array`, que son **arreglos dinámicos**: se redimensionan solos, por lo que `insert`, `append` y `pop` cambian la cantidad de elementos. Un array de tamaño fijo, como el descripto en esta página, no ofrece esas operaciones de forma nativa. Cada vez que se inserta o elimina en el medio o al inicio, hay que desplazar los elementos siguientes (ver "Inserción y eliminación").
+
 ```python
 # Crear un arreglo en Python usando lista
+# (una lista de Python es un arreglo dinámico: crece y se achica sola)
 
 arr = [10, 20, 30]
 
 # Acceso
 print(arr[1])  # 20
 
-# Inserción
+# Inserción (desplaza los elementos siguientes: O(n))
 arr.insert(1, 15)  # [10, 15, 20, 30]
 
-# Eliminación
+# Eliminación (desplaza los elementos siguientes: O(n))
 arr.pop(2)  # [10, 15, 30]
 ```
 
@@ -100,14 +123,15 @@ from array import array
 a = array('i', [10, 20, 30])  # 'i' = signed int
 print(a[1])  # 20
 
-a.insert(1, 15)  # array('i', [10, 15, 20, 30])
-a.append(40)
+a.insert(1, 15)  # array('i', [10, 15, 20, 30]): el array crece
+a.append(40)     # agrega al final: el array crece de nuevo
 removed = a.pop(2)  # devuelve 20
 
 print(a, removed)
 
-# Nota: `array` solo admite tipos numéricos (integer) y usa un typecode fijo,
-# por lo que es más compacto que una lista para datos homogéneos.
+# Nota: `array` solo admite tipos básicos de C (enteros, como 'i', y decimales,
+# como 'f' y 'd') y usa un typecode fijo, por lo que es más compacto que una
+# lista para datos homogéneos.
 ```
 
 ```python
@@ -157,8 +181,8 @@ Además, las listas enlazadas utilizan memoria dinámica, lo que les permite aju
 
 | Ventajas | Desventajas |
 | ----- | ----- |
-| **Acceso rápido:** Podes acceder a cualquier elemento instantáneamente si conoces su índice (Complejidad $O(1)$). | **Tamaño fijo:** Una vez definido el tamaño, no se puede cambiar. Tienes que crear uno nuevo y copiar los datos. |
-| **Eficiencia de memoria:** No desperdician espacio en punteros o metadatos adicionales (como las listas enlazadas). | **Costo de inserción/borrado:** Para insertar un elemento al inicio, es inevitable "empujar" todos los demás hacia adelante (Complejidad $O(n)$). |
+| **Acceso rápido:** Podes acceder a cualquier elemento instantáneamente si conoces su índice (Complejidad $O(1)$ ). | **Tamaño fijo:** Una vez definido el tamaño, no se puede cambiar. Tienes que crear uno nuevo y copiar los datos. |
+| **Eficiencia de memoria:** No desperdician espacio en punteros o metadatos adicionales (como las listas enlazadas). | **Costo de inserción/borrado:** Para insertar un elemento al inicio, es inevitable "empujar" todos los demás hacia adelante (Complejidad $O(n)$ ). |
 | **Simplicidad:** Son fáciles de entender y están disponibles en prácticamente todos los lenguajes de programación. | **Memoria contigua:** Requieren un bloque de memoria ininterrumpido; si la memoria está muy fragmentada, es posible que la creación del array falle. |
 
 ### Señales de reconocimiento
@@ -192,4 +216,3 @@ En arquitecturas modernas, el array se beneficia enormemente del caché de la CP
 
 - [[COR2011]] - Chapter 10.
 - [[LAF2002]] - Chapter 2.
-
