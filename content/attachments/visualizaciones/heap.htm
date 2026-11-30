@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heap · Montículo binario paso a paso</title>
+<meta name="description" content="Animación de un montículo binario de mínimo: insertar (flotar), extraer (hundir) y construir con Floyd, mostrando el árbol y el vector a la vez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Schibsted+Grotesk:wght@500;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  // Mismo tema que el resto de Arcana: Quartz guarda la preferencia en localStorage("theme").
+  try {
+    var tema = localStorage.getItem("theme");
+    if (tema) document.documentElement.setAttribute("saved-theme", tema);
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --light: #faf8f8;
+    --lightgray: #e5e5e5;
+    --gray: #b8b8b8;
+    --darkgray: #4e4e4e;
+    --dark: #2b2b2b;
+    --secondary: #284b63;
+    --tertiary: #84a59d;
+    --highlight: rgba(143, 159, 169, 0.15);
+    --acento: #c0742a;
+    --acento-bg: #fbe9d7;
+    --compara-bg: #d3e0ea;
+    --listo-bg: #dce9e5;
+    --nodo-bg: #ffffff;
+    --on-secondary: #ffffff;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([saved-theme="light"]) {
+      --light: #161618;
+      --lightgray: #393639;
+      --gray: #646464;
+      --darkgray: #d4d4d4;
+      --dark: #ebebec;
+      --secondary: #7b97aa;
+      --tertiary: #84a59d;
+      --acento: #d4884a;
+      --acento-bg: #3b2a1a;
+      --compara-bg: #233340;
+      --listo-bg: #1f2f2a;
+      --nodo-bg: #1e1e21;
+      --on-secondary: #161618;
+      color-scheme: dark;
+    }
+  }
+  :root[saved-theme="dark"] {
+    --light: #161618;
+    --lightgray: #393639;
+    --gray: #646464;
+    --darkgray: #d4d4d4;
+    --dark: #ebebec;
+    --secondary: #7b97aa;
+    --tertiary: #84a59d;
+    --acento: #d4884a;
+    --acento-bg: #3b2a1a;
+    --compara-bg: #233340;
+    --listo-bg: #1f2f2a;
+    --nodo-bg: #1e1e21;
+    --on-secondary: #161618;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--light);
+    color: var(--darkgray);
+    font-family: "Source Sans Pro", -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: "Schibsted Grotesk", "Segoe UI", sans-serif; color: var(--dark); margin: 0; }
+  h1 { font-size: 1.7rem; line-height: 1.2; }
+  h2 { font-size: 1.2rem; }
+  h3 { font-size: 1rem; margin-bottom: 0.6rem; }
+  code, .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  a { color: var(--secondary); }
+  .pagina { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  .cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .subtitulo { margin: 0.3rem 0 0; }
+  .volver { font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+  .volver:hover { text-decoration: underline; }
+
+  .escenarios { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 1rem; }
+  .escenarios button[aria-pressed="true"] { background: var(--secondary); color: var(--on-secondary); border-color: var(--secondary); }
+
+  .grilla { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .columna { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  @media (max-width: 920px) { .grilla { grid-template-columns: minmax(0, 1fr); } }
+
+  .tarjeta {
+    background: var(--light);
+    border: 1px solid var(--lightgray);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    min-width: 0;
+  }
+
+  /* --- montículo --- */
+  #heap { width: 100%; height: auto; display: block; }
+  #heap text { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .arista { stroke: var(--gray); stroke-width: 1.8; }
+  .elem { transition: transform 0.55s ease-in-out, opacity 0.35s; }
+  .elem circle, .elem rect { fill: var(--nodo-bg); stroke: var(--gray); stroke-width: 2; transition: fill 0.25s, stroke 0.25s; }
+  .elem text { font-size: 17px; font-weight: 600; fill: var(--dark); text-anchor: middle; dominant-baseline: central; }
+  .elem.compara circle, .elem.compara rect { stroke: var(--secondary); fill: var(--compara-bg); stroke-width: 2.5; }
+  .elem.foco circle, .elem.foco rect { stroke: var(--acento); fill: var(--acento-bg); stroke-width: 3.2; }
+  .elem.listo circle, .elem.listo rect { stroke: var(--tertiary); fill: var(--listo-bg); }
+  .elem.sale { opacity: 0; }
+  .indice { font-size: 11px; fill: var(--darkgray); opacity: 0.75; text-anchor: middle; }
+  .rotulo { font-size: 12px; font-weight: 600; fill: var(--darkgray); opacity: 0.8; }
+  .hueco { fill: none; stroke: var(--lightgray); stroke-width: 1.2; stroke-dasharray: 3 3; }
+
+  .leyenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; margin-top: 0.5rem; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .muestra { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gray); display: inline-block; background: var(--nodo-bg); }
+  .muestra.foco { border-color: var(--acento); background: var(--acento-bg); }
+  .muestra.compara { border-color: var(--secondary); background: var(--compara-bg); }
+  .muestra.listo { border-color: var(--tertiary); background: var(--listo-bg); }
+
+  /* --- relato y controles --- */
+  .relato { min-height: 9.5rem; }
+  .contador { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.25rem; }
+  .relato p { margin: 0.5rem 0 0; }
+  .controles { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  button {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid var(--gray);
+    background: var(--light);
+    color: var(--dark);
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--secondary); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+  .btn-principal { background: var(--secondary); color: var(--on-secondary); border-color: var(--secondary); }
+  .barra { flex: 1 1 140px; accent-color: var(--secondary); }
+  .opciones { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; margin-top: 0.6rem; }
+  .opciones label { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+  .opciones input { accent-color: var(--secondary); }
+  .atajos { font-size: 0.8rem; opacity: 0.8; margin-top: 0.4rem; }
+  kbd {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    border: 1px solid var(--gray);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 0.3rem;
+  }
+
+  /* --- pseudocódigo y estado --- */
+  .pseudo { margin: 0; padding: 0; list-style: none; font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; line-height: 1.5; }
+  .pseudo li { padding: 0.12rem 0.4rem; border-radius: 4px; white-space: pre; overflow-x: auto; }
+  .pseudo li .n { display: inline-block; width: 1.4rem; opacity: 0.55; }
+  .pseudo li.activa { background: var(--acento-bg); color: var(--dark); box-shadow: inset 3px 0 0 var(--acento); }
+  .metricas { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.8rem; font-size: 0.95rem; }
+  .metricas .rot { font-weight: 600; color: var(--dark); }
+  .libre { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .libre input[type="number"] {
+    font: inherit; width: 5.5rem; padding: 0.35rem 0.5rem; border-radius: 6px;
+    border: 1px solid var(--gray); background: var(--light); color: var(--dark);
+  }
+  .ayuda { font-size: 0.85rem; opacity: 0.85; margin: 0.5rem 0 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Al llegar desde un link del sitio, Quartz deja cargado su index.css.
+     Estas reglas anulan lo que ese archivo cambia en esta página. */
+  .pagina .cabecera { margin: 0; }
+  .pagina p { line-height: 1.55; }
+  .pagina li { line-height: inherit; }
+  .pagina a { font-weight: 400; }
+  .opciones label input[type="checkbox"] { all: revert; accent-color: var(--secondary); }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="cabecera">
+    <div>
+      <h1>Heap · Montículo binario paso a paso</h1>
+      <p class="subtitulo">Un montículo binario de mínimo visto como árbol y como vector a la vez: cada intercambio mueve el mismo elemento en los dos dibujos.</p>
+    </div>
+    <a class="volver" href="../../grimorio/data-structures/heap">← Volver a Heap</a>
+  </header>
+
+  <div class="escenarios" role="group" aria-label="Escenario">
+    <button type="button" data-escenario="insertar" aria-pressed="true">Insertar 6 (flotar)</button>
+    <button type="button" data-escenario="extraer" aria-pressed="false">Extraer el mínimo (hundir)</button>
+    <button type="button" data-escenario="floyd" aria-pressed="false">Construir con Floyd</button>
+  </div>
+
+  <div class="grilla">
+    <div class="columna">
+      <section class="tarjeta">
+        <svg id="heap" viewBox="0 0 640 410" role="img" aria-labelledby="heap-titulo">
+          <title id="heap-titulo">Montículo binario de mínimo dibujado como árbol y como vector, con el estado del paso actual</title>
+          <g id="capa-aristas"></g>
+          <g id="capa-huecos"></g>
+          <g id="capa-elems"></g>
+        </svg>
+        <div class="leyenda" aria-hidden="true">
+          <span><i class="muestra foco"></i> elemento que se mueve</span>
+          <span><i class="muestra compara"></i> con quién se compara</span>
+          <span><i class="muestra listo"></i> ya cumple la propiedad</span>
+        </div>
+      </section>
+
+      <section class="tarjeta relato" aria-live="polite">
+        <div class="contador" id="contador"></div>
+        <h2 id="paso-titulo"></h2>
+        <div id="paso-texto"></div>
+      </section>
+
+      <section class="tarjeta">
+        <div class="controles">
+          <button type="button" id="btn-inicio" aria-label="Primer paso">⏮</button>
+          <button type="button" id="btn-ant">◀ Anterior</button>
+          <button type="button" id="btn-play" class="btn-principal">▶ Reproducir</button>
+          <button type="button" id="btn-sig">Siguiente ▶</button>
+          <button type="button" id="btn-fin" aria-label="Último paso">⏭</button>
+          <label class="sr-only" for="barra">Ir al paso</label>
+          <input type="range" id="barra" class="barra" min="0" value="0">
+        </div>
+        <div class="opciones">
+          <label><input type="checkbox" id="opt-bucle" checked> Repetir en bucle</label>
+          <label>Velocidad <input type="range" id="opt-vel" min="1" max="5" value="3"></label>
+        </div>
+        <div class="atajos"><kbd>←</kbd> <kbd>→</kbd> avanzar o retroceder · <kbd>Espacio</kbd> reproducir o pausar · <kbd>Inicio</kbd> <kbd>Fin</kbd></div>
+      </section>
+    </div>
+
+    <div class="columna">
+      <section class="tarjeta">
+        <h3 id="pseudo-titulo">Pseudocódigo</h3>
+        <ol class="pseudo" id="pseudo"></ol>
+      </section>
+
+      <section class="tarjeta">
+        <h3>Contadores</h3>
+        <div class="metricas">
+          <span class="rot">Comparaciones</span><span class="mono" id="m-comp">0</span>
+          <span class="rot">Intercambios</span><span class="mono" id="m-swap">0</span>
+          <span class="rot">Extraídos</span><span class="mono" id="m-out">—</span>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h3>Probá vos</h3>
+        <div class="libre">
+          <label class="sr-only" for="libre-valor">Valor a insertar</label>
+          <input type="number" id="libre-valor" value="3" min="-99" max="99" step="1">
+          <button type="button" id="libre-push">Insertar</button>
+          <button type="button" id="libre-pop">Extraer mínimo</button>
+          <button type="button" id="libre-nuevo">Heap vacío</button>
+        </div>
+        <p class="ayuda" id="libre-ayuda">Parte del estado del último paso. El dibujo admite hasta 15 elementos (4 niveles).</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script id="script-animacion">
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  var MAX = 15;
+  var AYUDA = "Parte del estado del último paso. El dibujo admite hasta 15 elementos (4 niveles).";
+  var R = 21;
+  var CELDA = 40, VX = 20, VY = 330;
+
+  var CODIGO = {
+    push: {
+      titulo: "push(x): insertar y flotar",
+      lineas: [
+        "def push(x):",
+        "    datos.append(x)",
+        "    i = len(datos) - 1",
+        "    while i > 0 and datos[i] < datos[padre(i)]:",
+        "        intercambiar(i, padre(i))",
+        "        i = padre(i)"
+      ]
+    },
+    pop: {
+      titulo: "pop(): extraer y hundir",
+      lineas: [
+        "def pop():",
+        "    minimo = datos[0]",
+        "    ultimo = datos.pop()",
+        "    if datos:",
+        "        datos[0] = ultimo   # última hoja a la raíz",
+        "        i = 0",
+        "        while i tiene un hijo menor que datos[i]:",
+        "            m = el menor de sus hijos",
+        "            intercambiar(i, m); i = m",
+        "    return minimo"
+      ]
+    },
+    floyd: {
+      titulo: "heapify(datos): construcción de Floyd",
+      lineas: [
+        "def heapify(datos):",
+        "    for k in range(len(datos) // 2 - 1, -1, -1):",
+        "        i = k",
+        "        while i tiene un hijo menor que datos[i]:",
+        "            m = el menor de sus hijos",
+        "            intercambiar(i, m); i = m"
+      ]
+    }
+  };
+
+  // ------------------------------------------------------------------ geometría
+  function posArbol(i) {
+    var nivel = Math.floor(Math.log2(i + 1));
+    var k = i - (Math.pow(2, nivel) - 1);
+    var ancho = 640 / Math.pow(2, nivel);
+    return { x: ancho * (k + 0.5), y: 40 + nivel * 72 };
+  }
+  function posVector(i) { return { x: VX + CELDA * i + CELDA / 2, y: VY + CELDA / 2 }; }
+  function padre(i) { return Math.floor((i - 1) / 2); }
+
+  // ------------------------------------------------------------------ generación de pasos
+  var siguienteId = 1;
+  function elem(v) { return { id: siguienteId++, v: v }; }
+  function copiar(a) { return a.map(function (e) { return { id: e.id, v: e.v }; }); }
+
+  function Grabador(inicial, comp, swap, salidos) {
+    this.pasos = [];
+    this.arr = copiar(inicial);
+    this.comp = comp || 0;
+    this.swap = swap || 0;
+    this.salidos = (salidos || []).slice();
+  }
+  Grabador.prototype.paso = function (o) {
+    this.pasos.push({
+      arr: copiar(this.arr),
+      foco: o.foco || [], compara: o.compara || [], listo: o.listo || [], sale: o.sale || null,
+      codigo: o.codigo, linea: o.linea, titulo: o.titulo, texto: o.texto,
+      comp: this.comp, swap: this.swap, salidos: this.salidos.slice()
+    });
+  };
+  Grabador.prototype.intercambiar = function (i, j) {
+    var t = this.arr[i]; this.arr[i] = this.arr[j]; this.arr[j] = t;
+    this.swap++;
+  };
+
+  function grabarPush(g, x) {
+    if (g.arr.length >= MAX) return;
+    g.arr.push(elem(x));
+    var i = g.arr.length - 1, subidos = 0;
+    g.paso({ codigo: "push", linea: 1, foco: [i], titulo: "Entra el " + x + " al final",
+      texto: "Se coloca en la posición <span class=\"mono\">" + i + "</span>, el primer hueco libre. Así el árbol sigue siendo <strong>completo</strong> (condición de forma), aunque todavía puede romper la condición de orden." });
+    while (i > 0) {
+      var p = padre(i);
+      g.comp++;
+      var v = g.arr[i].v, vp = g.arr[p].v;
+      if (v < vp) {
+        g.paso({ codigo: "push", linea: 3, foco: [i], compara: [p], titulo: v + " < " + vp + ": tiene que subir",
+          texto: "Su padre está en <span class=\"mono\">(" + i + " - 1) // 2 = " + p + "</span>. Como " + v + " es menor que " + vp + ", la propiedad de heap está rota entre ellos." });
+        g.intercambiar(i, p);
+        g.paso({ codigo: "push", linea: 4, foco: [p], compara: [i], titulo: "Intercambia con el " + vp,
+          texto: "Ahora el " + v + " ocupa la posición <span class=\"mono\">" + p + "</span>. El " + vp + " bajó, y como era menor o igual que todo su subárbol, ese subárbol sigue siendo válido." });
+        i = p;
+        subidos++;
+      } else {
+        g.paso({ codigo: "push", linea: 3, foco: [i], compara: [p], titulo: vp + " ≤ " + v + ": se detiene",
+          texto: "El padre ya es menor o igual, así que el orden se cumple en todo el árbol. Subió " + subidos + (subidos === 1 ? " nivel." : " niveles.") });
+        break;
+      }
+    }
+    if (i === 0 && subidos > 0) {
+      g.paso({ codigo: "push", linea: 3, foco: [0], titulo: "Llegó a la raíz: subió " + subidos + (subidos === 1 ? " nivel" : " niveles"),
+        texto: "Es el nuevo mínimo, así que no tiene padre con quién compararse. Este es el peor caso de la inserción: recorrió toda la altura del árbol." });
+    }
+    var todos = g.arr.map(function (_, k) { return k; });
+    g.paso({ codigo: "push", linea: 0, listo: todos, titulo: "Listo: vuelve a ser un heap",
+      texto: "Costo: a lo sumo un intercambio por nivel, o sea <strong>O(log n)</strong>. El mínimo está en la raíz: <span class=\"mono\">" + g.arr[0].v + "</span>." });
+  }
+
+  function hundir(g, i, codigo, base) {
+    var n = g.arr.length;
+    while (true) {
+      var izq = 2 * i + 1, der = 2 * i + 2, hijos = [];
+      if (izq < n) hijos.push(izq);
+      if (der < n) hijos.push(der);
+      if (!hijos.length) {
+        g.paso({ codigo: codigo, linea: base, foco: [i], titulo: "El " + g.arr[i].v + " es hoja: se detiene",
+          texto: "No tiene hijos con quién compararse, así que ya está en su lugar." });
+        return;
+      }
+      var m = hijos[0];
+      g.comp++;
+      if (hijos.length === 2) { g.comp++; if (g.arr[der].v < g.arr[izq].v) m = der; }
+      var v = g.arr[i].v, vm = g.arr[m].v;
+      var nombres = hijos.map(function (h) { return g.arr[h].v; }).join(" y ");
+      if (vm < v) {
+        g.paso({ codigo: codigo, linea: base + 1, foco: [i], compara: hijos,
+          titulo: hijos.length === 2 ? "Hijos " + nombres + ": el menor es " + vm : "Único hijo: " + vm,
+          texto: hijos.length === 2
+            ? (g.arr[izq].v === g.arr[der].v
+              ? "Los dos hijos valen " + vm + ": da igual con cuál baje, se elige el izquierdo."
+              : "Hay que intercambiar con el <strong>menor</strong> de los hijos. Si bajara con el otro, ese otro quedaría como padre de " + vm + " y la propiedad se rompería.")
+            : "Su único hijo es menor, así que hay que intercambiarlos." });
+        g.intercambiar(i, m);
+        g.paso({ codigo: codigo, linea: base + 2, foco: [m], compara: [i], titulo: "Intercambia con el " + vm,
+          texto: "El " + v + " baja a la posición <span class=\"mono\">" + m + "</span> y sigue comparando desde ahí." });
+        i = m;
+      } else {
+        g.paso({ codigo: codigo, linea: base, foco: [i], compara: hijos, titulo: v + " ≤ " + nombres + ": se detiene",
+          texto: "Es menor o igual que sus hijos, así que el subárbol que empieza en <span class=\"mono\">" + i + "</span> ya es un heap." });
+        return;
+      }
+    }
+  }
+
+  function grabarPop(g) {
+    if (!g.arr.length) return;
+    var min = g.arr[0].v;
+    g.paso({ codigo: "pop", linea: 1, foco: [0], titulo: "Sale el mínimo: " + min,
+      texto: "Por la propiedad de heap, el mínimo está siempre en la raíz. Lo guardamos para devolverlo." });
+    g.salidos.push(min);
+    if (g.arr.length === 1) {
+      g.arr.pop();
+      g.paso({ codigo: "pop", linea: 9, titulo: "El heap quedó vacío", texto: "Era el único elemento: <span class=\"mono\">datos</span> queda vacío y se devuelve " + min + "." });
+      return;
+    }
+    var ultimo = g.arr.pop();
+    var ultIdx = g.arr.length;
+    g.arr[0] = ultimo;
+    g.paso({ codigo: "pop", linea: 4, foco: [0], sale: min, titulo: "La última hoja (" + ultimo.v + ") pasa a la raíz",
+      texto: "Es la única hoja que se puede sacar sin dejar un hueco (la de la posición <span class=\"mono\">" + ultIdx + "</span>). La forma se mantiene, pero el orden puede haberse roto en la raíz." });
+    hundir(g, 0, "pop", 6);
+    var todos = g.arr.map(function (_, k) { return k; });
+    g.paso({ codigo: "pop", linea: 9, listo: todos, titulo: "Listo: se devuelve " + min,
+      texto: "Un camino de la raíz a una hoja: <strong>O(log n)</strong>. El nuevo mínimo es <span class=\"mono\">" + g.arr[0].v + "</span>." });
+  }
+
+  function grabarFloyd(g) {
+    var n = g.arr.length;
+    var hojas = [];
+    for (var h = Math.floor(n / 2); h < n; h++) hojas.push(h);
+    g.paso({ codigo: "floyd", linea: 0, listo: hojas, titulo: "Partimos del vector tal como viene",
+      texto: "Todavía no es un heap. Pero las hojas (posiciones <span class=\"mono\">" + hojas[0] + ".." + (n - 1) + "</span>) ya son heaps de un solo elemento: no hace falta tocarlas." });
+    for (var k = Math.floor(n / 2) - 1; k >= 0; k--) {
+      g.paso({ codigo: "floyd", linea: 1, foco: [k], titulo: "Hundir desde la posición " + k,
+        texto: "Sus subárboles ya son heaps válidos, así que alcanza con hundir el " + g.arr[k].v + " para que el subárbol de <span class=\"mono\">" + k + "</span> también lo sea." });
+      hundir(g, k, "floyd", 3);
+    }
+    var todos = g.arr.map(function (_, i) { return i; });
+    g.paso({ codigo: "floyd", linea: 0, listo: todos, titulo: "Heap construido con " + g.swap + " intercambio(s)",
+      texto: "Insertar uno por uno costaría O(n log n). Floyd es <strong>O(n)</strong>: la mayoría de los nodos está cerca de las hojas y casi no baja." });
+  }
+
+  // ------------------------------------------------------------------ escenarios
+  function heapCatedra() { return [5, 7, 15, 14, 9, 18, 20].map(elem); }
+  var ESCENARIOS = {
+    insertar: function () { var g = new Grabador(heapCatedra()); inicio(g, "push", "Heap de partida", "El min-heap <span class=\"mono\">[5, 7, 15, 14, 9, 18, 20]</span>. Vamos a insertar el 6."); grabarPush(g, 6); return g.pasos; },
+    extraer: function () { var g = new Grabador(heapCatedra()); inicio(g, "pop", "Heap de partida", "El mismo min-heap <span class=\"mono\">[5, 7, 15, 14, 9, 18, 20]</span>. Vamos a extraer el mínimo."); grabarPop(g); return g.pasos; },
+    floyd: function () { var g = new Grabador([9, 4, 7, 1, 8, 2].map(elem)); grabarFloyd(g); return g.pasos; }
+  };
+  function inicio(g, codigo, titulo, texto) { g.paso({ codigo: codigo, linea: 0, titulo: titulo, texto: texto }); }
+
+  // ------------------------------------------------------------------ dibujo
+  var nodos = {}; // id -> { arbol: g, vector: g }
+  function crear(tag, attrs, padreEl) {
+    var el = document.createElementNS(NS, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (padreEl) padreEl.appendChild(el);
+    return el;
+  }
+
+  function dibujarFijos() {
+    var huecos = $("capa-huecos");
+    crear("text", { x: VX, y: VY - 12, "class": "rotulo" }, huecos).textContent = "vector";
+    for (var i = 0; i < MAX; i++) {
+      var p = posVector(i);
+      crear("rect", { x: p.x - CELDA / 2, y: VY, width: CELDA, height: CELDA, "class": "hueco" }, huecos);
+      crear("text", { x: p.x, y: VY + CELDA + 15, "class": "indice" }, huecos).textContent = i;
+    }
+  }
+
+  function dibujar(paso) {
+    var arr = paso.arr;
+    var aristas = $("capa-aristas");
+    while (aristas.firstChild) aristas.removeChild(aristas.firstChild);
+    for (var i = 1; i < arr.length; i++) {
+      var a = posArbol(padre(i)), b = posArbol(i);
+      crear("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "class": "arista" }, aristas);
+    }
+    var capa = $("capa-elems");
+    var vivos = {};
+    arr.forEach(function (e, idx) {
+      vivos[e.id] = true;
+      var n = nodos[e.id];
+      if (!n) {
+        n = nodos[e.id] = {
+          arbol: crear("g", { "class": "elem" }, capa),
+          vector: crear("g", { "class": "elem" }, capa)
+        };
+        crear("circle", { r: R }, n.arbol);
+        crear("text", {}, n.arbol);
+        crear("rect", { x: -CELDA / 2, y: -CELDA / 2, width: CELDA, height: CELDA }, n.vector);
+        crear("text", {}, n.vector);
+        var pa = posArbol(idx), pv = posVector(idx);
+        [n.arbol, n.vector].forEach(function (el, j) {
+          var p = j ? pv : pa;
+          el.style.transition = "none";
+          el.style.transform = "translate(" + p.x + "px," + (p.y + 18) + "px)";
+          el.style.opacity = "0";
+        });
+        n.arbol.getBoundingClientRect(); // fuerza el estilo inicial antes de animar la entrada
+      }
+      n.arbol.lastChild.textContent = e.v;
+      n.vector.lastChild.textContent = e.v;
+      var pa2 = posArbol(idx), pv2 = posVector(idx);
+      var clase = "elem" + (paso.foco.indexOf(idx) >= 0 ? " foco" : paso.compara.indexOf(idx) >= 0 ? " compara" : paso.listo.indexOf(idx) >= 0 ? " listo" : "");
+      [[n.arbol, pa2], [n.vector, pv2]].forEach(function (par) {
+        par[0].style.transition = "";
+        par[0].style.opacity = "1";
+        par[0].style.transform = "translate(" + par[1].x + "px," + par[1].y + "px)";
+        par[0].setAttribute("class", clase);
+      });
+    });
+    Object.keys(nodos).forEach(function (id) {
+      if (!vivos[id]) {
+        var n = nodos[id];
+        n.arbol.remove(); n.vector.remove();
+        delete nodos[id];
+      }
+    });
+  }
+
+  function dibujarCodigo(paso) {
+    var c = CODIGO[paso.codigo];
+    $("pseudo-titulo").textContent = c.titulo;
+    var ol = $("pseudo");
+    ol.innerHTML = "";
+    c.lineas.forEach(function (l, i) {
+      var li = document.createElement("li");
+      if (i === paso.linea) li.className = "activa";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+      li.appendChild(n);
+      li.appendChild(document.createTextNode(l));
+      ol.appendChild(li);
+    });
+  }
+
+  // ------------------------------------------------------------------ reproducción
+  var pasos = [], actual = 0, timer = null, escenario = "insertar";
+  var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function mostrar(i) {
+    actual = Math.max(0, Math.min(pasos.length - 1, i));
+    var p = pasos[actual];
+    dibujar(p);
+    dibujarCodigo(p);
+    $("contador").textContent = "Paso " + (actual + 1) + " de " + pasos.length;
+    $("paso-titulo").textContent = p.titulo;
+    $("paso-texto").innerHTML = "<p>" + p.texto + "</p>";
+    $("m-comp").textContent = p.comp;
+    $("m-swap").textContent = p.swap;
+    $("m-out").textContent = p.salidos.length ? p.salidos.join(", ") : "—";
+    $("barra").max = pasos.length - 1;
+    $("barra").value = actual;
+    $("btn-inicio").disabled = $("btn-ant").disabled = actual === 0;
+    $("btn-fin").disabled = $("btn-sig").disabled = actual === pasos.length - 1;
+    var final = pasos[pasos.length - 1].arr.length;
+    $("libre-push").disabled = final >= MAX;
+    $("libre-pop").disabled = final === 0;
+  }
+
+  function demora() { return [3400, 2600, 1900, 1300, 800][Number($("opt-vel").value) - 1]; }
+  function tic() {
+    if (actual < pasos.length - 1) { mostrar(actual + 1); programar(); return; }
+    if ($("opt-bucle").checked && escenario !== "libre") { reiniciar(); programar(); return; }
+    pausar();
+  }
+  function programar() { clearTimeout(timer); timer = setTimeout(tic, demora()); }
+  function reproducir() {
+    if (actual === pasos.length - 1) mostrar(0);
+    $("btn-play").textContent = "⏸ Pausar";
+    programar();
+  }
+  function pausar() { clearTimeout(timer); timer = null; $("btn-play").textContent = "▶ Reproducir"; }
+  function alternar() { if (timer) pausar(); else reproducir(); }
+
+  function reiniciar() {
+    // vuelve a generar el escenario para que los elementos entren animados desde cero
+    Object.keys(nodos).forEach(function (id) { nodos[id].arbol.remove(); nodos[id].vector.remove(); });
+    nodos = {};
+    pasos = ESCENARIOS[escenario]();
+    mostrar(0);
+  }
+
+  function elegir(nombre) {
+    escenario = nombre;
+    document.querySelectorAll("[data-escenario]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-escenario") === nombre));
+    });
+    pausar();
+    reiniciar();
+    if (!reducido) reproducir();
+  }
+
+  function libre(accion) {
+    // siempre parte del último paso: en uno intermedio el vector todavía no es un heap
+    var ultimo = pasos.length - 1;
+    var p = pasos[ultimo];
+    var g = new Grabador(p.arr, p.comp, p.swap, p.salidos);
+    if (accion === "push") {
+      var crudo = $("libre-valor").value.trim();
+      var v = Number(crudo);
+      if (crudo === "" || !Number.isInteger(v) || v < -99 || v > 99) {
+        $("libre-ayuda").textContent = "Ingresá un número entero entre -99 y 99.";
+        return;
+      }
+      $("libre-ayuda").textContent = AYUDA;
+      grabarPush(g, v);
+    } else if (accion === "pop") {
+      $("libre-ayuda").textContent = AYUDA;
+      grabarPop(g);
+    } else {
+      $("libre-ayuda").textContent = AYUDA;
+      g.arr = [];
+      g.comp = g.swap = 0;
+      g.salidos = [];
+      inicio(g, "push", "Heap vacío", "Insertá valores con el botón <strong>Insertar</strong> y mirá cómo flotan.");
+    }
+    if (!g.pasos.length) return;
+    escenario = "libre";
+    document.querySelectorAll("[data-escenario]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    pausar();
+    if (accion === "nuevo") { pasos = g.pasos; mostrar(0); return; }
+    pasos = pasos.concat(g.pasos);
+    mostrar(ultimo + 1);
+    if (!reducido) reproducir();
+  }
+
+  // ------------------------------------------------------------------ eventos
+  document.querySelectorAll("[data-escenario]").forEach(function (b) {
+    b.addEventListener("click", function () { elegir(b.getAttribute("data-escenario")); });
+  });
+  $("btn-inicio").addEventListener("click", function () { pausar(); mostrar(0); });
+  $("btn-ant").addEventListener("click", function () { pausar(); mostrar(actual - 1); });
+  $("btn-sig").addEventListener("click", function () { pausar(); mostrar(actual + 1); });
+  $("btn-fin").addEventListener("click", function () { pausar(); mostrar(pasos.length - 1); });
+  $("btn-play").addEventListener("click", alternar);
+  $("barra").addEventListener("input", function (e) { pausar(); mostrar(Number(e.target.value)); });
+  $("opt-vel").addEventListener("input", function () { if (timer) programar(); });
+  $("libre-push").addEventListener("click", function () { libre("push"); });
+  $("libre-pop").addEventListener("click", function () { libre("pop"); });
+  $("libre-nuevo").addEventListener("click", function () { libre("nuevo"); });
+  $("libre-valor").addEventListener("keydown", function (e) { if (e.key === "Enter") libre("push"); });
+
+  function alTeclear(e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight") { pausar(); mostrar(actual + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { pausar(); mostrar(actual - 1); e.preventDefault(); }
+    else if (e.key === " " && tag !== "BUTTON") { alternar(); e.preventDefault(); }
+    else if (e.key === "Home") { pausar(); mostrar(0); e.preventDefault(); }
+    else if (e.key === "End") { pausar(); mostrar(pasos.length - 1); e.preventDefault(); }
+  }
+  document.addEventListener("keydown", alTeclear);
+
+  // Si se cambia el tema en otra pestaña de Arcana, se sincroniza acá.
+  function alCambiarTema(e) {
+    if (e.key === "theme" && e.newValue) document.documentElement.setAttribute("saved-theme", e.newValue);
+  }
+  window.addEventListener("storage", alCambiarTema);
+
+  // Si se llegó desde un link del sitio, Quartz mantiene el mismo documento:
+  // al salir de esta página hay que frenar la animación y soltar los listeners.
+  if (typeof window.addCleanup === "function") {
+    window.addCleanup(function () {
+      pausar();
+      document.removeEventListener("keydown", alTeclear);
+      window.removeEventListener("storage", alCambiarTema);
+    });
+  }
+
+  dibujarFijos();
+  elegir("insertar");
+})();
+</script>
+<!--
+  Arranque de respaldo. Al hacer clic en un link del sitio, el router de Quartz
+  (navegación SPA) inserta esta página sin ejecutar sus <script>, así que la
+  animación quedaría vacía. Los atributos de evento sí se ejecutan: si al
+  cargar esta imagen vacía todavía no hay nada dibujado, se corre el script de
+  arriba. Abriendo el archivo directamente, el script ya corrió y esto no hace nada.
+-->
+<img src="data:," alt="" hidden onerror="if (!document.querySelector('#capa-elems g')) new Function(document.getElementById('script-animacion').textContent)();">
+</body>
+</html>
