@@ -94,6 +94,30 @@ while not s.is_empty():
     print(s.pop())  # 3, 2, 1
 ```
 
+#### Ejemplo: paréntesis balanceados
+
+Verificar si una expresión tiene los paréntesis, corchetes y llaves bien cerrados. Cada cierre tiene que corresponder a la **última apertura que todavía no se cerró**, que es justamente lo que deja en el tope una pila.
+
+```python
+def esta_balanceada(expresion):
+    pares = {")": "(", "]": "[", "}": "{"}
+    s = Stack()
+    for c in expresion:
+        if c in "([{":
+            s.push(c)
+        elif c in pares:
+            if s.is_empty() or s.pop() != pares[c]:
+                return False
+    return s.is_empty()
+
+esta_balanceada("{[a + b] * (c - d)}")  # True
+esta_balanceada("([)]")                 # False: el orden con el que cierran y abren tiene que coincidir
+esta_balanceada("((a + b)")             # False: queda una apertura sin cerrar
+esta_balanceada("a + b)")               # False: cierre con la pila vacía
+```
+
+Recorre la expresión una sola vez, así que es $O(n)$ en tiempo, y $O(n)$ en espacio en el peor caso (por ejemplo, una expresión que solo tiene aperturas). Hay que revisar que la pila quede vacía al final: si no, quedaron aperturas sin cerrar.
+
 ## 4. Uso y criterio
 
 ### Casos de uso
@@ -117,7 +141,7 @@ while not s.is_empty():
 Ventajas:
 
 - Simplicidad extrema
-- Operaciones $O(1)$ garantizadas
+- Operaciones $O(1)$ (en el peor caso con lista enlazada o array de capacidad fija; amortizado con arreglo dinámico)
 - Modelo mental claro
 
 Desventajas:
