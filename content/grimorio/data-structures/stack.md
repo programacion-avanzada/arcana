@@ -32,14 +32,15 @@ Puede implementarse sobre [[array]], [[linked list]] o [[doubly linked list]]. L
 - `isEmpty()` verifica si está vacía
 
 ### Complejidad
-- `push`: $O(1)$
-- `pop`: $O(1)$
-- `peek`: $O(1)$
-- Espacio: $O(n)$
 
-La pila debe respetar estas complejidades en sus operaciones elementales.
+Las operaciones son $O(1)$ en cualquier implementación razonable, pero lo que cambia es qué garantiza ese $O(1)$ y cuánta memoria se usa:
 
-> **Nota:** La complejidad será de $O(1)$ amortizado si está implementada con arreglo dinámico.
+| Operación | Array de capacidad fija | Arreglo dinámico | Linked list (tope = `head`) |
+| :-------- | :---------------------- | :--------------- | :-------------------------- |
+| `push`    | $O(1)$; overflow si está lleno | $O(1)$ amortizado; $O(n)$ cuando redimensiona | $O(1)$ |
+| `pop`     | $O(1)$ | $O(1)$ | $O(1)$ |
+| `peek`    | $O(1)$ | $O(1)$ | $O(1)$ |
+| Espacio   | Capacidad fija, aunque esté vacía | $O(n)$ más capacidad reservada de sobra | $O(n)$ más un puntero por nodo |
 
 ### Detalles operativos
 - Puede haber overflow (si hay límite de tamaño)
@@ -94,6 +95,30 @@ while not s.is_empty():
     print(s.pop())  # 3, 2, 1
 ```
 
+#### Ejemplo: paréntesis balanceados
+
+Verificar si una expresión tiene los paréntesis, corchetes y llaves bien cerrados. Cada cierre tiene que corresponder a la **última apertura que todavía no se cerró**, que es justamente lo que deja en el tope una pila.
+
+```python
+def esta_balanceada(expresion):
+    pares = {")": "(", "]": "[", "}": "{"}
+    s = Stack()
+    for c in expresion:
+        if c in "([{":
+            s.push(c)
+        elif c in pares:
+            if s.is_empty() or s.pop() != pares[c]:
+                return False
+    return s.is_empty()
+
+esta_balanceada("{[a + b] * (c - d)}")  # True
+esta_balanceada("([)]")                 # False: el orden con el que cierran y abren tiene que coincidir
+esta_balanceada("((a + b)")             # False: queda una apertura sin cerrar
+esta_balanceada("a + b)")               # False: cierre con la pila vacía
+```
+
+Recorre la expresión una sola vez, así que es $O(n)$ en tiempo, y $O(n)$ en espacio en el peor caso (por ejemplo, una expresión que solo tiene aperturas). Hay que revisar que la pila quede vacía al final: si no, quedaron aperturas sin cerrar.
+
 ## 4. Uso y criterio
 
 ### Casos de uso
@@ -109,7 +134,7 @@ while not s.is_empty():
 
 ### Comparaciones
 - **vs [[queue]].** orden opuesto: la queue procesa en FIFO, mientras la pila procesa en LIFO. Elegí queue cuando el orden de llegada debe preservarse; elegí pila cuando necesitás invertirlo o deshacerlo.
-- **vs [[linked list]].** la pila es una linked list con acceso restringido al tope. Esa restricción es una ventaja de diseño: garantiza el contrato LIFO e impide operaciones que romperían la semántica. Usá linked list cuando necesitás acceso o modificación en posiciones arbitrarias.
+- **vs [[linked list]].** la pila define qué operaciones se permiten, y la linked list es una de las formas de implementarla: una pila sobre linked list es una linked list a la que solo se le permite operar en el `head`. Esa restricción es una ventaja de diseño: garantiza el contrato LIFO e impide operaciones que romperían la semántica. Usá linked list cuando necesitás acceso o modificación en posiciones arbitrarias.
 - **vs [[deque]].** el deque es una generalización que incluye a la pila: permite insertar y eliminar en ambos extremos. Usar un deque como pila es válido, pero expone operaciones innecesarias que rompen la restricción LIFO. Preferí la pila cuando querés que la estructura garantice ese contrato por diseño.
 
 ### Ventajas / desventajas
