@@ -1,0 +1,91 @@
+<svg width="760" height="330" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">Red de caminos de La Sombra del Anillo</title>
+  <desc id="d">Grafo dirigido con cinco lugares, de Escaleras de Cirith Ungol (0) a Torre de Cirith Ungol (4). Aristas: 0 a 1 peso 4, 0 a 3 peso 10, 1 a 2 peso -3, 2 a 1 peso -2, 1 a 3 peso 6, 3 a 4 peso 3.</desc>
+  <style>
+    text { font-family: 'Courier New', Courier, monospace; }
+    .frame        { fill: #f5f7fa; stroke: #9baec8; stroke-width: 1.5; }
+    .val          { font-size: 20px; font-weight: 700; fill: #1a1a2e; text-anchor: middle; }
+    .link         { stroke: #9baec8; stroke-width: 1.8; fill: none; }
+    .link-fill    { fill: #9baec8; }
+    .op           { font-size: 13px; font-weight: 700; fill: #777777; text-anchor: middle; }
+    .query        { fill: #f5f7fa; stroke: #c0742a; stroke-width: 1.8; }
+    .accent-label { font-size: 13px; font-weight: 700; fill: #c0742a; text-anchor: middle; }
+    .peso-bg      { fill: #ffffff; stroke: #9baec8; stroke-width: 1; }
+    .peso         { font-size: 14px; font-weight: 700; fill: #1a1a2e; text-anchor: middle; }
+    .peso-neg-bg  { fill: #fff4e6; stroke: #c0742a; stroke-width: 1.2; }
+    .peso-neg     { font-size: 14px; font-weight: 700; fill: #a0522d; text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      .frame        { fill: #1e2330; stroke: #4a6fa5; }
+      .val          { fill: #e2e8f0; }
+      .link         { stroke: #4a6fa5; }
+      .link-fill    { fill: #4a6fa5; }
+      .op           { fill: #8899aa; }
+      .query        { fill: #1e2330; stroke: #d4884a; }
+      .accent-label { fill: #d4884a; }
+      .peso-bg      { fill: #161618; stroke: #4a6fa5; }
+      .peso         { fill: #e2e8f0; }
+      .peso-neg-bg  { fill: #2a1f10; stroke: #d4884a; }
+      .peso-neg     { fill: #d4884a; }
+    }
+  </style>
+
+  <!-- 0 -> 1 (peso 4) -->
+  <line x1="125.3" y1="237.2" x2="266.3" y2="148.2" class="link"/>
+  <path d="M274.7,142.8 L269.0,152.4 L263.6,144.0 Z" class="link-fill"/>
+  <circle cx="200.0" cy="190.0" r="12" class="peso-bg"/>
+  <text x="200.0" y="195.0" class="peso">4</text>
+
+  <!-- 0 -> 3 (peso 10) -->
+  <line x1="129.0" y1="250.0" x2="461.0" y2="250.0" class="link"/>
+  <path d="M471.0,250.0 L461.0,255.0 L461.0,245.0 Z" class="link-fill"/>
+  <circle cx="300.0" cy="250.0" r="13" class="peso-bg"/>
+  <text x="300.0" y="255.0" class="peso">10</text>
+
+  <!-- 1 -> 3 (peso 6) -->
+  <line x1="315.6" y1="142.3" x2="465.8" y2="232.5" class="link"/>
+  <path d="M474.4,237.7 L463.2,236.8 L468.4,228.2 Z" class="link-fill"/>
+  <circle cx="395.0" cy="190.0" r="12" class="peso-bg"/>
+  <text x="395.0" y="195.0" class="peso">6</text>
+
+  <!-- 3 -> 4 (peso 3) -->
+  <line x1="519.0" y1="250.0" x2="631.0" y2="250.0" class="link"/>
+  <path d="M641.0,250.0 L631.0,255.0 L631.0,245.0 Z" class="link-fill"/>
+  <circle cx="580.0" cy="250.0" r="12" class="peso-bg"/>
+  <text x="580.0" y="255.0" class="peso">3</text>
+
+  <!-- 1 -> 2 (peso -3) -->
+  <path d="M313.9,115.2 Q400.0,52.0 491.3,65.3" class="link"/>
+  <path d="M501.2,66.7 L490.6,70.2 L492.0,60.4 Z" class="link-fill"/>
+  <circle cx="401.3" cy="71.1" r="13" class="peso-neg-bg"/>
+  <text x="401.3" y="76.1" class="peso-neg">-3</text>
+
+  <!-- 2 -> 1 (peso -2) -->
+  <path d="M505.3,83.8 Q420.0,140.0 328.9,132.9" class="link"/>
+  <path d="M318.9,132.1 L329.3,127.9 L328.5,137.9 Z" class="link-fill"/>
+  <circle cx="418.6" cy="124.2" r="13" class="peso-neg-bg"/>
+  <text x="418.6" y="129.2" class="peso-neg">-2</text>
+
+  <!-- Nodos -->
+  <circle cx="105" cy="250" r="24" class="query"/>
+  <text x="105" y="257" class="val">0</text>
+  <text x="105" y="294" class="accent-label">Escaleras de</text>
+  <text x="105" y="310" class="accent-label">Cirith Ungol (origen)</text>
+
+  <circle cx="295" cy="130" r="24" class="frame"/>
+  <text x="295" y="137" class="val">1</text>
+  <text x="280" y="74" class="op">Túnel de</text>
+  <text x="280" y="90" class="op">Ella-Laraña</text>
+
+  <circle cx="525" cy="70" r="24" class="frame"/>
+  <text x="525" y="77" class="val">2</text>
+  <text x="525" y="32" class="op">Atajo de Gollum</text>
+
+  <circle cx="495" cy="250" r="24" class="frame"/>
+  <text x="495" y="257" class="val">3</text>
+  <text x="495" y="294" class="op">Paso de los Espías</text>
+
+  <circle cx="665" cy="250" r="24" class="frame"/>
+  <text x="665" y="257" class="val">4</text>
+  <text x="665" y="294" class="op">Torre de</text>
+  <text x="665" y="310" class="op">Cirith Ungol</text>
+</svg>
