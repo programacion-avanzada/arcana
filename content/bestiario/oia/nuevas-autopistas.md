@@ -47,7 +47,7 @@ Para cada valor $F \in \{F_1, F_2, F_3\}$, en orden:
 ## Ejemplo concreto
 
 
-![[GrafoEjemploAutopistas.svg]]
+![Grafo del ejemplo de autopistas](nuevas-autopistas-ejemplo-grafo.svg)
 
 ### Entrada
 ```text

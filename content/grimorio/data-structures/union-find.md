@@ -231,10 +231,10 @@ Union-Find mantiene las componentes del bosque de aristas aceptadas, no las del 
 
 #### Aplicación en ejercicios
 
-En [[oia2018_emporio|Creando un emporio]], las dos soluciones usan Union-Find con fines distintos:
+En [[creando-un-emporio|Creando un emporio]], las dos soluciones usan Union-Find con fines distintos:
 
-- [[oia2018_emporio-fuerza-bruta|Fuerza bruta]]: verifica si cada subconjunto de rutas deja conectado el grafo.
-- [[oia2018_emporio-greedy|Greedy]]: adapta Kruskal y acepta rutas rentables aunque formen ciclos; Union-Find detecta el ciclo, pero la decisión depende del problema.
+- [[creando-un-emporio-fuerza-bruta|Fuerza bruta]]: verifica si cada subconjunto de rutas deja conectado el grafo.
+- [[creando-un-emporio-greedy|Greedy]]: adapta Kruskal y acepta rutas rentables aunque formen ciclos; Union-Find detecta el ciclo, pero la decisión depende del problema.
 
 ### Cuándo NO usarlo
 

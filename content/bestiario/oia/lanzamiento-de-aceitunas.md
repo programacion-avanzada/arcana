@@ -79,7 +79,7 @@ Este aro produce la siguiente salida.
 6 90
 ```
 
-![Plano de los diez tiros del ejemplo. El aro de salida tiene radios √6 y √90, con tres tiros del Oli y uno del rival en la región sombreada.](aceitunas-ejemplo.png)
+![Plano de los diez tiros del ejemplo. El aro de salida tiene radios √6 y √90, con tres tiros del Oli y uno del rival en la región sombreada.](lanzamiento-de-aceitunas-ejemplo.png)
 
 ## Por dónde empezar
 
