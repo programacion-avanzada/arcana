@@ -28,7 +28,7 @@ Un aprendiz se ofreció a contar los caminos de cada losa a mano, uno por uno. I
 Se busca la fila $n$ del triángulo (numerando filas y posiciones desde $0$), es decir, los valores $P[n][0], P[n][1], \dots, P[n][n]$.
 
 1. **El conteo del aprendiz.** Plantear una función recursiva que calcule $P[i][j]$ directamente a partir de la regla del mosaico, sin guardar nada. Mostrar con el cálculo de $P[4][2]$ qué subproblemas se recalculan. ¿Qué complejidad tiene obtener toda la fila $n$ de esta forma?
-2. **El subproblema.** Explicar por qué este problema cumple las dos condiciones de la programación dinámica (subestructura óptima y subproblemas superpuestos). Escribir la recurrencia de $P[i][j]$ con sus casos base.
+2. **El subproblema.** Explicar por qué se puede resolver con programación dinámica: cómo se descompone en subproblemas más chicos y por qué esos subproblemas se superponen. Como no se busca un óptimo sino un conteo, no corresponde hablar de subestructura óptima. Escribir la recurrencia de $P[i][j]$ con sus casos base.
 3. **Bottom-up.** Explicar en forma textual cómo obtener la fila $n$ completando una tabla fila por fila, y escribir un fragmento de pseudocódigo ilustrativo.
 4. **Una sola fila.** Ilvar tiene un solo pergamino, en el que entra una única fila. Modificar el pseudocódigo para usar un solo arreglo de tamaño $n+1$, que se actualiza en el lugar. Trazar a mano el paso de la fila $5$ a la fila $6$, mostrando el arreglo después de cada actualización.
 5. **Complejidad.** Determinar la complejidad temporal y espacial de la versión con tabla y de la versión con una sola fila.
@@ -75,7 +75,7 @@ $$
 
 ### 2. Subproblema y recurrencia
 
-- **Subestructura óptima:** la cantidad de caminos hasta una losa se obtiene a partir de las cantidades de caminos hasta las dos losas de arriba. Todo camino que llega a $(i, j)$ pasa por $(i-1, j-1)$ o por $(i-1, j)$, nunca por las dos, así que los caminos se suman sin contar ninguno dos veces.
+- **Descomposición en subproblemas:** la cantidad de caminos hasta una losa se obtiene a partir de las cantidades de caminos hasta las dos losas de arriba. Todo camino que llega a $(i, j)$ pasa por $(i-1, j-1)$ o por $(i-1, j)$, nunca por las dos, así que los caminos se suman sin contar ninguno dos veces. Cumple el mismo papel que la subestructura óptima en un problema de optimización: la respuesta se arma a partir de las respuestas de subproblemas más chicos.
 - **Subproblemas superpuestos:** cada losa $(i-1, j)$ es usada por dos losas de la fila de abajo, $(i, j)$ y $(i, j+1)$. Como se vio en el punto 1, sin guardar resultados se recalculan una y otra vez.
 
 $$

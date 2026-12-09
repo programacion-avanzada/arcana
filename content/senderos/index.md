@@ -14,6 +14,11 @@ Elegí un sendero si necesitás guía. Abandonalo si encontrás algo más intere
 
 ## Los Senderos
 
-1. [[complejidad]]
-2. [[la grieta de vaelthorn]]
-3. [[el martillo y la trampa]]
+1. **Complejidad:** [[complejidad]]
+2. **Recursividad:** [[la grieta de vaelthorn]]
+3. **División y conquista:** [[el martillo y la trampa]]
+4. **Greedy:** [[el sendero de la codicia]]
+5. **Programación dinámica:** [[el sendero de la memoria]]
+6. **Heaps y colas de prioridad:** [[la torre sin sueño]]
+7. **Recorridos de grafos:** [[la anomalia en la matrix]]
+8. **Caminos mínimos:** [[el camino más corto a mordor]]
