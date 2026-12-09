@@ -3,12 +3,14 @@ title: Los Cinco Oráculos y el Cómputo de las Sombras
 tags:
   - heaps
   - desafio
+  - resuelto
 ---
-**Dificultad:** ★★★★☆
+
+### Dificultad: ★★★★☆
 
 Cinco oráculos ciegos susurran presagios sin parar, cada uno en su propio orden creciente de espanto, cada uno ajeno a los demás. La Orden necesita una única secuencia que combine las cinco, sin detener a ningún oráculo y sin volver a ordenar lo que ya venía ordenado. El desorden total sería intolerable; pero reordenar todo desde cero, una herejía innecesaria.
 
-**Enunciado**
+### Enunciado
 
 Hay `k` secuencias, cada una ya ordenada de forma creciente, con `n` elementos en total entre todas.
 
@@ -32,7 +34,7 @@ Hay `k` secuencias, cada una ya ordenada de forma creciente, con `n` elementos e
 
 ### 1. Método ingenuo y su complejidad
 Concatenar todas las secuencias y volverlas a ordenar no es la mejor estrategia, debido
-a que la menor complejidad que podemos obtener ordenando es O(n log n). Además, 
+a que la menor complejidad que podemos obtener ordenando es O(n log n). Además,
 con este método estaríamos desaprovechando el hecho de que todas las secuencias vengan
 ordenadas de por sí, porque no se diferencia en nada a ordenar secuencias desordenadas. Al concatenarlas todas, se pierde el orden. Por lo tanto, la complejidad computacional de este algoritmo resulta en:
 **O(n log n)**
@@ -166,7 +168,7 @@ def ordenar_secuencias(secuencias : list[list[int]]) -> list[int]:
 
 ### 3. Informacion almacenada en la cola de prioridad
 
-En la cola de prioridad deberíamos almacenar el valor del presagio, el número de 
+En la cola de prioridad deberíamos almacenar el valor del presagio, el número de
 secuencia y el índice del presagio dentro de dicha secuencia. De esta forma, al extraer la raíz de la cola, podremos saber de qué secuencia vino e incrementar en 1 su índice para
 obtener el siguiente elemento. Como estructura, podemos plantear una clase ColaElemento que posea 3 atributos: elemento, secuencia e índice. También podría implementarse como una tupla, pero para el código propuesto es más conveniente realizar una clase y codificar
 sus métodos de comparación, para no tener que modificar el código del heap.
@@ -183,7 +185,7 @@ prioridad posee una complejidad de O(log k), la CC total del algoritmo nos queda
 
 A diferencia del otro método, en este el logaritmo será menor debido a que está en función de las k secuencias. Mientras menor cantidad de secuencias hayan y mayor sea
 la longitud de las mismas, mejor será este nuevo algoritmo en comparación con el anterior, debido a que insertará mucho más rápido en el heap al tener este una longitud
-de k. Si utilizáramos heapsort para ordenar todas las secuencias, el montículo usado en 
+de k. Si utilizáramos heapsort para ordenar todas las secuencias, el montículo usado en
 este método de ordenamiento sería de n elementos, porque tendríamos que construirlo con
 todos los elementos en total.
 

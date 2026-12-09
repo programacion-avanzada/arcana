@@ -6,11 +6,11 @@ tags:
   - resuelto
 ---
 
-**Dificultad:** ★★★☆☆
+### Dificultad: ★★★☆☆
 
 Un sótano olvidado de la Torre entregó un cofre con cientos de presagios nunca catalogados, todos mezclados sin ningún orden. Un aprendiz impaciente propuso insertarlos uno por uno, tal como se enseña siempre; pero el Archivista Insomne, que ha visto cofres como este durante siglos, sonrió con algo parecido a la lástima. Hay una forma más rápida, y nadie que la aprende vuelve a mirar una inserción repetida de la misma manera.
 
-**Enunciado**
+### Enunciado
 
 1. **Método ingenuo:** insertar los `n` presagios uno por uno en un montículo inicialmente vacío, como en el Ejercicio 1. ¿Cuál es la complejidad total en el peor caso? Justificar.
 2. **Método "desde abajo":** en lugar de insertar de a uno, aplicar `sift-down` empezando por el último nodo interno del arreglo (el último nodo que tiene al menos un hijo) y retrocediendo hasta la raíz. Describir el algoritmo en palabras. ¿Por qué alcanza con arrancar en el último nodo interno, sin procesar las hojas?

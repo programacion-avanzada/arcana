@@ -6,7 +6,7 @@ tags:
 ---
 
 ## Técnicas utilizadas
-Búsqueda por [[fuerza bruta]] con fórmula cerrada (cuadrática): en lugar de sumar los números uno a uno, se usa la [[fórmula de Gauss]] para calcular sumas de series consecutivas en $O(1)$. Esto permite evaluar cada candidato `(h, N)` de forma directa y eficiente.
+Búsqueda por fuerza bruta con fórmula cerrada (cuadrática): en lugar de sumar los números uno a uno, se usa la fórmula de Gauss para calcular sumas de series consecutivas en $O(1)$. Esto permite evaluar cada candidato `(h, N)` de forma directa y eficiente.
 
 ## Idea de la solución
 La suma de los números a la izquierda de h es la suma de 1 hasta h−1, y la suma a la derecha es la suma de h+1 hasta N. Ambas se calculan con la fórmula de Gauss:
@@ -78,7 +78,7 @@ $O(1)$ auxiliar (más $O(10)$ para guardar los resultados), ya que no se almacen
 - El espacio de búsqueda es pequeño o las soluciones aparecen pronto.
 
 ### Limitaciones
-- No escala bien si se piden muchas soluciones: los valores de h y N crecen rápidamente (siguiendo una recurrencia ligada a [[ecuaciones de Pell]]), y el bucle externo debe avanzar hasta N muy grandes.
+- No escala bien si se piden muchas soluciones: los valores de h y N crecen rápidamente (siguiendo una recurrencia ligada a ecuaciones de Pell), y el bucle externo debe avanzar hasta N muy grandes.
 - Comparado con una solución basada en la recurrencia matemática, esta versión hace trabajo redundante: evalúa muchos pares (h, N) que no son solución.
 
 ## Comparación con la solución recursiva

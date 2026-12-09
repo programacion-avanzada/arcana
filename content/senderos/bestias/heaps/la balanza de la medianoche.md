@@ -4,11 +4,12 @@ tags:
   - heaps
   - desafio
 ---
-**Dificultad:** ★★★★★
+
+### Dificultad: ★★★★★
 
 En el centro de la Torre cuelga una balanza que nadie recuerda haber construido. No pesa objetos: pesa presagios, y siempre debe señalar cuál es el nivel de amenaza que divide exactamente a la mitad todo lo registrado hasta el momento (ni más liviano, ni más pesado). Los presagios no dejan de llegar, y la balanza no puede detenerse jamás a reordenar el archivo completo para responder.
 
-**Enunciado**
+### Enunciado
 
 El objetivo es mantener la **mediana** de un flujo de valores que van llegando de a uno, pudiendo consultarla en cualquier momento sin volver a ordenar todo lo recibido hasta ahí.
 

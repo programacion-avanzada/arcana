@@ -4,11 +4,12 @@ tags:
   - heaps
   - desafio
 ---
-**Dificultad:** ★☆☆☆☆
+
+### Dificultad: ★☆☆☆☆
 
 Cada vez que una nueva pesadilla toca las puertas de la Torre, un aprendiz debe anotar su nivel de amenaza y ubicarla en el Registro de las Profundidades sin desordenar lo ya construido. La regla es simple y absoluta: lo más terrible siempre tiene que poder alcanzarse en un instante, sin recorrer el registro entero. Esta noche llegaron cinco presagios, uno detrás del otro, y te toca a vos acomodarlos.
 
-**Enunciado**
+### Enunciado
 
 El Registro es un montículo binario de máximos (*max-heap*), representado como un arreglo.
 
