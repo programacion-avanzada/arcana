@@ -96,9 +96,9 @@ $$
 | 6 | −7 | 1 | $\max(8, 11-7) = 8$ | 11 |
 | 7 | 4 | 5 | $\max(1, 8+4) = 12$ | **12** |
 
-Resultado: **12**, con R2-D2 borrando el día 6: `[5, -2, -1, 6, ~~-7~~, 4]`. Notar que la mejor racha con borrado (días 2 a 7) **contiene** a la racha de 8 (días 2 a 5), pero no sale de borrar algo dentro de ella: borrar su peor día (el −2) da solo $10$. El $12$ sale de **extenderla** más allá del −7, un día que sin borrado no convenía cruzar. Por eso hacía falta un segundo estado, y no alcanzaba con "borrar el peor día de la racha de 8".
+Resultado: **12**, con R2-D2 borrando el día 6: [5, −2, −1, 6, ~~−7~~, 4]. Notar que la mejor racha con borrado (días 2 a 7) **contiene** a la racha de 8 (días 2 a 5), pero no sale de borrar algo dentro de ella: borrar su peor día (el −2) da solo $10$. El $12$ sale de **extenderla** más allá del −7, un día que sin borrado no convenía cruzar. Por eso hacía falta un segundo estado, y no alcanzaba con "borrar el peor día de la racha de 8".
 
-Incluso puede pasar que las dos rachas no tengan ningún día en común. En `[9, -50, -50, 5, -20, 5]`, sin borrado la mejor racha es `[9]`, y con borrado es `[5, ~~-20~~, 5]` $= 10$, totalmente separada de ella.
+Incluso puede pasar que las dos rachas no tengan ningún día en común. En `[9, -50, -50, 5, -20, 5]`, sin borrado la mejor racha es `[9]`, y con borrado es [5, ~~−20~~, 5] $= 10$, totalmente separada de ella.
 
 ### 5. Complejidad
 
