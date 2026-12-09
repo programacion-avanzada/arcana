@@ -24,12 +24,12 @@ Es la evolución natural del [[binary-search-tree]]
 
 ### Representación
 
-![Esquema de un k-d tree con K = 2 y el eje de corte de cada nivel](../../attachments/grimorio/data-structures/kd-tree.svg)
+![Esquema de un k-d tree con K = 2 y el eje de corte de cada nivel](kd-tree.svg)
 
 Estructura resultante después de realizar las divisiones. Los puntos quedan organizados en distintos niveles (Nivel 0, Nivel 1, Nivel 2) según las particiones realizadas, usando K=2.
 
 ---
-![Puntos de ejemplo en el plano X-Y con sus cortes y el árbol resultante](../../attachments/grimorio/data-structures/kd-tree-plano.svg)
+![Puntos de ejemplo en el plano X-Y con sus cortes y el árbol resultante](kd-tree-plano.svg)
 Distribución de los puntos en el plano X-Y. Cada punto corta su región por el eje de su nivel: X en los niveles pares, Y en los impares.
 
 ## 2. Operaciones y complejidad
@@ -71,9 +71,9 @@ Distribución de los puntos en el plano X-Y. Cada punto corta su región por el 
 El paso 3 es la **poda**. Es importante entender qué es y qué no:
 
 - **No modifica el árbol**: ningún nodo se elimina. Los subárboles podados solo se saltean *en esa búsqueda*; en otra consulta pueden visitarse.
-- **No cambia el resultado**: sin poda se obtiene el mismo punto, pero recorriendo todos los nodos (O(n)). Con poda, en promedio solo se visita una pequeña parte (O(log n)).
+- **No cambia el resultado**: sin poda se obtiene el mismo punto, pero recorriendo todos los nodos ($O(n)$). Con poda, en promedio solo se visita una pequeña parte ($O(\log n)$).
 
-![Poda en la búsqueda del vecino más cercano](../../attachments/grimorio/data-structures/kd-tree-nearest.svg)
+![Poda en la búsqueda del vecino más cercano](kd-tree-nearest.svg)
 
 En el caso A el círculo no cruza ningún corte, así que se descartan 4 de los 7 puntos. En el caso B cruza el corte `x = 11`, por lo que hay que mirar el otro lado, y ahí está el vecino más cercano, `(9, 4)`.
 

@@ -3,6 +3,7 @@ title: La Sombra del Anillo
 tags:
   - dijkstra
   - desafio
+  - resuelto
 ---
 
 ### Dificultad: ★★★☆☆

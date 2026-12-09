@@ -103,7 +103,7 @@ ALGORITMO Sandias(T, D, x, p, ubicaciones)
     RETORNAR M[N][T]
 ```
 
-Primero se calcula `prev` con un índice que solo avanza, después se llena la tabla `M` y al final se reconstruye la cosecha. `x` y `p` se indexan desde 1. `prev` es un [[array|arreglo]] de enteros, `M` una matriz de enteros y `elegidas` un [[dynamic array|arreglo dinámico]] que se recorre al revés para dejar `ubicaciones` en orden creciente. Si no se puede cosechar nada, $M[N][T] = 0$ y `ubicaciones` queda vacío.
+Primero se calcula `prev` con un índice que solo avanza, después se llena la tabla `M` y al final se reconstruye la cosecha. `x` y `p` se indexan desde 1. `prev` es un arreglo ([[array]]) de enteros, `M` una matriz de enteros y `elegidas` un arreglo dinámico ([[dynamic array]]) que se recorre al revés para dejar `ubicaciones` en orden creciente. Si no se puede cosechar nada, $M[N][T] = 0$ y `ubicaciones` queda vacío.
 
 ## Traza de ejemplo
 
@@ -184,7 +184,7 @@ En la mochila 0/1 clásica, si solo interesa el peso máximo, alcanza con una so
 
 ### Comparación con fuerza bruta
 
-La [[cosechando-sandias-fuerza-bruta|solución por fuerza bruta]] toma la misma decisión (cosechar o dejar la sandía $i$), pero recorre uno por uno los $2^N$ caminos del árbol de decisiones, y muchos repiten la misma pregunta. En el ejemplo, "¿cuánto peso se puede juntar solo con la sandía en 1?" aparece al cosechar la sandía en 15, la de 16 y la de 20, porque las tres tienen $\text{prev} = 1$. La fuerza bruta la responde en cada rama y la programación dinámica una sola vez, en la fila 1 de la tabla. Como cada pregunta queda identificada por el par $(i, t)$, el trabajo pasa de exponencial en $N$ a proporcional a $N \cdot T$.
+La solución por fuerza bruta ([[cosechando-sandias-fuerza-bruta]]) toma la misma decisión (cosechar o dejar la sandía $i$), pero recorre uno por uno los $2^N$ caminos del árbol de decisiones, y muchos repiten la misma pregunta. En el ejemplo, "¿cuánto peso se puede juntar solo con la sandía en 1?" aparece al cosechar la sandía en 15, la de 16 y la de 20, porque las tres tienen $\text{prev} = 1$. La fuerza bruta la responde en cada rama y la programación dinámica una sola vez, en la fila 1 de la tabla. Como cada pregunta queda identificada por el par $(i, t)$, el trabajo pasa de exponencial en $N$ a proporcional a $N \cdot T$.
 
 | Criterio | Fuerza bruta | Programación dinámica |
 |----------|--------------|-----------------------|

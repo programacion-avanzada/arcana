@@ -56,7 +56,7 @@ $$\sum_{i \in S} p_i \le T \qquad \text{y} \qquad x_j - x_i \ge D \ \text{ para 
 
 Como las ubicaciones están ordenadas, alcanza con exigir la distancia entre sandías cosechadas **consecutivas**. Si cada par consecutivo está a $D$ metros o más, cualquier otro par está todavía más lejos.
 
-**Función a implementar.** `Sandias(T, D, x, p, ubicaciones)`, donde `x` y `p` son [[array|arreglos]] de $N$ enteros y `ubicaciones` es el arreglo en el que se cargan, en orden creciente, las ubicaciones de las sandías elegidas. La función retorna el peso máximo $W$.
+**Función a implementar.** `Sandias(T, D, x, p, ubicaciones)`, donde `x` y `p` son arreglos ([[array]]) de $N$ enteros y `ubicaciones` es el arreglo en el que se cargan, en orden creciente, las ubicaciones de las sandías elegidas. La función retorna el peso máximo $W$.
 
 - Si hay varios conjuntos que logran el peso máximo, se acepta cualquiera.
 - Si no se puede cosechar ninguna sandía (por ejemplo, con $T = 0$), la función retorna $0$ y `ubicaciones` queda vacío.

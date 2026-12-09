@@ -1,5 +1,5 @@
 ---
-title: 'OIA 2011 - Armando Móviles - Fuerza Bruta'
+title: 'OIA2011 - Armando móviles - Fuerza Bruta'
 tags:
   - oia
   - solucion
@@ -15,7 +15,7 @@ Búsqueda por fuerza bruta exhaustiva sobre dos decisiones: el **lado del que cu
 
 3. **Enumerar candidatos.** Para cada $k$:
    - `lado_cuelgue`: una tupla de $k - 1$ bits (`itertools.product([0, 1], repeat=k - 1)`) que indica, para cada varilla $i \in \{1, \dots, k - 1\}$, **de qué extremo cuelga la varilla de abajo**: `0` si cuelga del extremo de semilargo $l1_i$, `1` si cuelga del extremo de semilargo $l2_i$. El colgante $p_{c_i}$ va siempre en el extremo opuesto. La última varilla no necesita bit propio, ya que, de ambos extremos cuelgan colgantes, y las permutaciones ya prueban ambos órdenes.
-   - `permutacion`: una permutación de $k + 1$ índices de colgantes (`itertools.permutations(range(c), k + 1)`). 
+   - `permutacion`: una permutación de $k + 1$ índices de colgantes (`itertools.permutations(range(c), k + 1)`).
 
 1. **Verificar de abajo hacia arriba.** Con la última varilla $(a, b)$ y colgantes $p_a$, $p_b$ se exige $a \cdot p_a = b \cdot p_b$ y se parte de $W = p_a + p_b$. Luego, para $i = k - 2, \dots, 0$, con la varilla $(l1, l2)$ y el colgante $p$:
    - si `lado_cuelgue[i] == 0` (la subcadena cuelga del extremo $l1$, el colgante del $l2$): $W \cdot l1 = p \cdot l2$
@@ -118,7 +118,7 @@ $O(C)$ auxiliar. `itertools.product` y `itertools.permutations` son iteradores: 
 ### Limitaciones
 - No escala: el crecimiento factorial en $C$ y exponencial en $k$ lo hace inutilizable con los límites del enunciado.
 - Hace trabajo redundante: `permutations(range(c), ...)` trabaja sobre índices, así que si hay pesos repetidos prueba permutaciones equivalentes una y otra vez.
-- No aprovecha que, fijado el peso acumulado $W$ y el lado de cuelgue, el colgante necesario queda determinado por $p = \frac{W \cdot a}{b}$ 
+- No aprovecha que, fijado el peso acumulado $W$ y el lado de cuelgue, el colgante necesario queda determinado por $p = \frac{W \cdot a}{b}$
 
 ## Comparación con la solución por backtracking
 El backtracking([[armando-moviles-backtracking]]) elige solo el par de colgantes de la última varilla y luego sube nivel a nivel: para cada uno de los 2 lados de cuelgue calcula el colgante necesario $p = \frac{W \cdot a}{b}$, y poda si no es entero o no está disponible. Esto reduce el espacio de búsqueda a como mucho unos pocos cientos de pares iniciales por $2^{k-1}$ ramas con poda inmediata. La fuerza bruta es más fácil de escribir y verificar, pero inviable para $V$ y $C$ grandes.

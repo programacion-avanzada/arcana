@@ -3,6 +3,7 @@ title: Caradhras o Moria
 tags:
   - dijkstra
   - desafio
+  - resuelto
 ---
 
 ### Dificultad: ★★☆☆☆
@@ -31,7 +32,7 @@ Se modela la ruta como un grafo dirigido $G=(V, E)$, donde cada vértice es un p
 3. Lothlórien recibe una distancia tentativa muy temprano en la traza, que varias iteraciones después termina mejorándose. Explicar, apoyándose en la propiedad vista en el Bloque 3 ($d[u] \geq d[w]$), por qué Dijkstra puede dejarlo sin cerrar durante todo ese tiempo, y qué hubiera pasado si se lo hubiera cerrado apenas recibió esa primera distancia.
 4. Si un explorador élfico les avisara de un sendero directo entre Puertas de Moria y Lothlórien, ¿en qué cambiaría la traza? (No hace falta rehacerla completa: alcanza con explicar qué pasos se verían afectados).
 
-[[caradhras-o-moria.htm|Ver la resolución paso a paso]]
+Ver la resolución paso a paso ([[caradhras-o-moria.htm]])
 
 ---
 

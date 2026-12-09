@@ -1,5 +1,5 @@
 ---
-title: LeetCode0010 - Regular Expression Matching - PD Buttom-Up
+title: LeetCode0010 - Regular Expression Matching - Programación Dinámica - Bottom-up
 tags:
   - leetcode
   - solucion

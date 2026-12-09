@@ -1,5 +1,8 @@
 ---
-title: "Armando Móviles - Backtracking"
+title: 'OIA2011 - Armando móviles - Backtracking'
+tags:
+  - oia
+  - solucion
 ---
 
 ## Técnicas utilizadas
@@ -99,11 +102,11 @@ En el preprocesamiento, $v_4$ choca con $v_3$ ($\max(2, 5) = 5 \ge 3 + 2$), por 
 
 | Paso | Nivel / Varilla     | Orientación $(a, b)$ | Peso subcadena |             Peso requerido | Acción / Resultado                               |
 | ---- | ------------------- | -------------------: | -------------: | -------------------------: | ------------------------------------------------ |
-| 1    | Base $v_3 = (3, 2)$ |             $(3, 2)$ |              — | $p_a = 4 \implies p_b = 6$ | ✓ disponibles, $W_3 = 10$, rest $\{4, 7, 7, 9\}$ |
+| 1    | Base $v_3 = (3, 2)$ |             $(3, 2)$ |              N/A | $p_a = 4 \implies p_b = 6$ | ✓ disponibles, $W_3 = 10$, rest $\{4, 7, 7, 9\}$ |
 | 2    | `subir(v2, 10)`     |             $(2, 5)$ |           $10$ |  $p = 10 \times 2 / 5 = 4$ | ✓ disponible, $W_2 = 14$, rest $\{7, 7, 9\}$     |
 | 3    | `subir(v1, 14)`     |             $(4, 2)$ |           $14$ | $p = 14 \times 4 / 2 = 28$ | ✗ **poda** (`28` no está en `freq`)              |
 | 4    | `subir(v1, 14)`     |             $(2, 4)$ |           $14$ |  $p = 14 \times 2 / 4 = 7$ | ✓ disponible, $W_1 = 21$, rest $\{7, 9\}$        |
-| 5    | `subir(-1, 21)`     |                    — |           $21$ |                          — | Caso base: retorna `(4, 21)`                     |
+| 5    | `subir(-1, 21)`     |                    N/A |           $21$ |                          N/A | Caso base: retorna `(4, 21)`                     |
 
 ![Árbol de llamadas y podas de backtracking para k igual a 3](armando-moviles-backtracking-arbol.svg)
 

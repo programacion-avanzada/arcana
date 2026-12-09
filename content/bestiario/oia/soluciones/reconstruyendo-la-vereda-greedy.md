@@ -1,6 +1,11 @@
-# Reconstruyendo la vereda - Greedy (óptima)
+---
+title: 'OIA2017 - Reconstruyendo la vereda - Greedy'
+tags:
+  - oia
+  - solucion
+---
 
-<- Volver a la [descripción del problema](../reconstruyendo-la-vereda.md)
+Volver a [[reconstruyendo-la-vereda]].
 
 ## Técnicas utilizadas
 
@@ -68,11 +73,11 @@ Relleno: `BNBGNG`. Resultado: `BG` + `BNBGNG` + `BNGB` = `BGBNBGNGBNGB`. No hay 
 
 ## Complejidad
 
-- **Tiempo:** `O(n)`. Una pasada para ubicar el hueco y luego `k` pasos de trabajo constante (a lo sumo 3 candidatos). Como `k ≤ n`, el total es lineal.
-- **Espacio:** `O(n)` por la lista de salida, la memoria auxiliar adicional es `O(1)`, ya que solo se guardan los contadores y los dos vecinos.
+- **Tiempo:** $O(n)$. Una pasada para ubicar el hueco y luego `k` pasos de trabajo constante (a lo sumo 3 candidatos). Como $k \le n$, el total es lineal.
+- **Espacio:** $O(n)$ por la lista de salida, la memoria auxiliar adicional es $O(1)$, ya que solo se guardan los contadores y los dos vecinos.
 
 ## Cuándo usar esta técnica
 
 - **Favorable:** cuando hay una regla local simple que no compromete el resto y `n` es grande. Es la única de las tres soluciones que entra en tiempo con 2.000.000 de baldosas.
 - **Limitaciones:** su corrección depende del criterio de desempate y requiere justificación o validación; un criterio distinto puede fallar en los bordes. Si el problema se complicara (varios tramos relacionados, restricciones nuevas), podría dejar de ser correcto.
-- **Comparación:** frente a la [fuerza bruta](reconstruyendo-la-vereda-fuerza-bruta.md) pasa de `O(k · 3^k)` a `O(k)`, y frente al [backtracking](reconstruyendo-la-vereda-backtracking.md) (`O(2^k)` en el peor caso) elimina la exploración y la vuelta atrás. A cambio, no ofrece la garantía "evidente" de las otras dos.
+- **Comparación:** frente a [[reconstruyendo-la-vereda-fuerza-bruta]] pasa de $O(k \cdot 3^k)$ a $O(k)$, y frente a [[reconstruyendo-la-vereda-backtracking]] ($O(2^k)$ en el peor caso) elimina la exploración y la vuelta atrás. A cambio, no ofrece la garantía "evidente" de las otras dos.

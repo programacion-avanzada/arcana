@@ -1,5 +1,5 @@
 ---
-title: LeetCode0010 - Regular Expression Matching - PD Top-Down
+title: LeetCode0010 - Regular Expression Matching - Programación Dinámica - Top-down
 tags:
   - leetcode
   - solucion

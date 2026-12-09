@@ -1,5 +1,5 @@
 ---
-title: Cableando por la ruta - Fuerza bruta
+title: 'OIA2017 - Cableando por la ruta - Fuerza Bruta'
 tags:
   - oia
   - solucion
@@ -20,7 +20,7 @@ En este problema, se generan todas las formas de cablear la ruta: cada combinaci
 
   
 
-Primero se ordenan los kilómetros de los pueblitos y se calculan los $N-1$ tramos entre vecinos, guardados en una [[dynamic array|lista]]. Solo esos tramos pueden llevar cable: un cable más largo, que pasa por encima de otro pueblito, puede reemplazarse por dos tramos vecinos que miden lo mismo y además conectan a ese pueblito.
+Primero se ordenan los kilómetros de los pueblitos y se calculan los $N-1$ tramos entre vecinos, guardados en una lista ([[dynamic array]]). Solo esos tramos pueden llevar cable: un cable más largo, que pasa por encima de otro pueblito, puede reemplazarse por dos tramos vecinos que miden lo mismo y además conectan a ese pueblito.
 
   
 
@@ -103,11 +103,11 @@ Se recorren las $2^3 = 8$ combinaciones (✓ = con cable, ✗ = sin cable):
 | ✓ | ✓ | ✓ | 1 | SÍ | 20 | 20 |
 | ✓ | ✓ | ✗ | 2 | SÍ | 13 | 13 |
 | ✓ | ✗ | ✓ | 2 | SÍ | **10** | **10** |
-| ✓ | ✗ | ✗ | 3 | NO | — | 10 |
+| ✓ | ✗ | ✗ | 3 | NO | N/A | 10 |
 | ✗ | ✓ | ✓ | 2 | SÍ | 17 | 10 |
-| ✗ | ✓ | ✗ | 3 | NO | — | 10 |
-| ✗ | ✗ | ✓ | 3 | NO | — | 10 |
-| ✗ | ✗ | ✗ | 4 | NO | — | 10 |
+| ✗ | ✓ | ✗ | 3 | NO | N/A | 10 |
+| ✗ | ✗ | ✓ | 3 | NO | N/A | 10 |
+| ✗ | ✗ | ✗ | 4 | NO | N/A | 10 |
 
 
   
@@ -171,7 +171,7 @@ $O(N)$: la lista de kilómetros ordenados, la de tramos y la combinación que se
 
   
 
-Frente al [[cableando-por-la-ruta-greedy|algoritmo greedy]], la fuerza bruta no aprovecha ninguna propiedad del problema: prueba todas las formas de cablear. La solución greedy usa una observación clave: como cada tramo sin cable agrega exactamente un componente, siempre conviene que esos tramos sean los más largos. Con eso deja de explorar combinaciones y baja la complejidad de $O(2^{N-1} \cdot N)$ a $O(N \log N)$.
+Frente al algoritmo greedy ([[cableando-por-la-ruta-greedy]]), la fuerza bruta no aprovecha ninguna propiedad del problema: prueba todas las formas de cablear. La solución greedy usa una observación clave: como cada tramo sin cable agrega exactamente un componente, siempre conviene que esos tramos sean los más largos. Con eso deja de explorar combinaciones y baja la complejidad de $O(2^{N-1} \cdot N)$ a $O(N \log N)$.
 
   
 
@@ -182,5 +182,5 @@ La ventaja de la fuerza bruta es que no necesita esa demostración: es evidente 
 ## Referencias
 
   
-- [[cableando-por-la-ruta|Enunciado del problema]]
+- Enunciado del problema: [[cableando-por-la-ruta]]
 - Cátedra de Programación Avanzada (2026). [DA: Fuerza Bruta](http://bit.ly/4nDPo9H). Universidad Nacional de La Matanza.

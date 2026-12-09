@@ -1,5 +1,5 @@
 ---
-title: 'OIA 2013 N3P3 - Cambio de mano de una calle - Fuerza Bruta'
+title: 'OIA2013 - Cambio de mano de una calle - Fuerza Bruta'
 tags:
   - oia
   - solucion
@@ -7,15 +7,15 @@ tags:
 
 Solución por fuerza bruta para [[cambio-de-mano-de-una-calle]].
 
-## 1. Técnicas utilizadas
+## Técnicas utilizadas
 
 - **Fuerza bruta (búsqueda exhaustiva):** se prueban todas las candidatas (las `C` calles) y se queda la mejor.
 - **Algoritmo de Dijkstra con cola de prioridad (heap):** calcula el camino mínimo en un grafo dirigido con pesos positivos. Es la subrutina que evalúa cada candidata.
 
-## 2. Idea de la solución
+## Idea de la solución
 
 1. Modelar el barrio como un grafo dirigido y ejecutar Dijkstra desde `S`. La distancia a `T` es la **primera línea** de salida (`orig`).
-2. Para cada calle `i = 1..C`:
+2. Para cada calle $i = 1, \dots, C$:
     - Invertirla, es decir, cambiar `(u → v, d)` por `(v → u, d)`.
     - Volver a ejecutar Dijkstra desde `S` y obtener la distancia a `T`.
     - Si es menor que la mejor distancia hallada hasta ahora, guardar la distancia y el índice `i`.
@@ -25,7 +25,7 @@ Solución por fuerza bruta para [[cambio-de-mano-de-una-calle]].
 
 Como el enunciado acepta cualquier solución cuando hay empates, alcanza con guardar la primera mejor calle encontrada. Si una inversión deja a `T` inalcanzable, la distancia es ∞ y nunca resulta elegida.
 
-## 3. Código (Python)
+## Código (Python)
 
 ```python
 import heapq, sys
@@ -88,9 +88,9 @@ main()
 
 > El enunciado menciona tanto `cambio.in` como `invertir.in`. En el código se lee de la entrada estándar para no depender del nombre.
 
-## 4. Traza de ejemplo
+## Traza de ejemplo
 
-**Entrada:** `E = 8`, `S = 2`, `T = 7`, `C = 13`
+**Entrada:** $E = 8$, $S = 2$, $T = 7$, $C = 13$
 
 |#|Calle (u → v, d)|#|Calle (u → v, d)|
 |---|---|---|---|
@@ -142,23 +142,23 @@ El mínimo es **11**, obtenido al invertir la calle **6**. Como 11 < 19, hay mej
 
 Coincide con la salida esperada del enunciado.
 
-## 5. Complejidad
+## Complejidad
 
-- **Tiempo:** cada Dijkstra con heap cuesta `O((E + C) log E)`. Se ejecuta `C + 1` veces, y reconstruir la lista de adyacencia en cada intento cuesta `O(E + C)` más. En total es **`O(C · (E + C) · log E)`**.
-    - Con los límites máximos (`C = 250.000`, `E = 80.000`) son del orden de 10¹² operaciones, **inviable**. Solo sirve para instancias chicas (`C` del orden de unos pocos miles).
-- **Espacio:** **`O(E + C)`**, por la lista de adyacencia, el [[array|arreglo]] de distancias y el heap. Solo hay una estructura activa a la vez.
+- **Tiempo:** cada Dijkstra con heap cuesta $O((E + C) \log E)$. Se ejecuta $C + 1$ veces, y reconstruir la lista de adyacencia en cada intento cuesta $O(E + C)$ más. En total es $O(C \cdot (E + C) \cdot \log E)$.
+    - Con los límites máximos ($C = 250\,000$, $E = 80\,000$) son del orden de $10^{12}$ operaciones, **inviable**. Solo sirve para instancias chicas (`C` del orden de unos pocos miles).
+- **Espacio:** $O(E + C)$, por la lista de adyacencia, el arreglo ([[array]]) de distancias y el heap. Solo hay una estructura activa a la vez.
 
-## 6. Cuándo usar esta técnica
+## Cuándo usar esta técnica
 
 - **Contexto favorable:**
     - Instancias pequeñas, o como **solución de referencia** para validar otra más eficiente con casos aleatorios.
     - Es muy fácil de implementar y de razonar. Es correcta por construcción, porque prueba todas las posibilidades.
 - **Limitaciones:** el costo es lineal en `C` veces un Dijkstra completo, así que con los límites del enunciado agotaría el tiempo y no obtendría el puntaje completo.
-- **Comparación con la solución óptima ([[cambio-de-mano-de-una-calle-programacion-dinamica]]):** se corre Dijkstra desde `S` sobre el grafo original y otro Dijkstra desde `T` sobre el grafo con todos los arcos invertidos. Así se obtienen `dS[x]` y `dT[x]` para todo nodo. Para cada calle `(u → v, d)`, el costo tras invertirla es `dS[v] + d + dT[u]`, y se toma el mínimo. Eso da **`O((E + C) log E)`** en total, ejecutando solo 2 Dijkstra en lugar de `C + 1`.
+- **Comparación con la solución óptima ([[cambio-de-mano-de-una-calle-programacion-dinamica]]):** se corre Dijkstra desde `S` sobre el grafo original y otro Dijkstra desde `T` sobre el grafo con todos los arcos invertidos. Así se obtienen `dS[x]` y `dT[x]` para todo nodo. Para cada calle `(u → v, d)`, el costo tras invertirla es `dS[v] + d + dT[u]`, y se toma el mínimo. Eso da $O((E + C) \log E)$ en total, ejecutando solo 2 Dijkstra en lugar de $C + 1$.
     - Esas distancias podrían usar la propia calle que se invierte, pero en ese caso el total nunca es menor que `orig`, así que no genera falsas mejoras.
     - La fuerza bruta es más simple y segura. La solución óptima es la única que escala a los límites del enunciado.
 
-## 7. Referencias
+## Referencias
 
 - [[cambio-de-mano-de-una-calle-programacion-dinamica]]
 - Enunciado: _Certamen Nacional OIA 2013, Nivel 3, Problema 3 "invertir"_ (Olimpíada Argentina de Informática), colaboración de Guillermo García.

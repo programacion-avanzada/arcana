@@ -1,5 +1,5 @@
 ---
-title: 'OIA 2013 N3P3 - Cambio de mano de una calle - Programación Dinámica'
+title: 'OIA2013 - Cambio de mano de una calle - Programación Dinámica'
 tags:
   - oia
   - solucion
@@ -8,7 +8,7 @@ tags:
 Solución optimizada para [[cambio-de-mano-de-una-calle]].
 
 ## Técnicas utilizadas
-- **Programación dinámica (tabulación):** se resuelven y guardan en dos [[array|tablas]] ($d_S$ y $d_T$) los subproblemas de camino mínimo desde $S$ y hacia $T$, para reutilizarlos sin recalcular y evaluar cada calle invertida en $O(1)$.
+- **Programación dinámica (tabulación):** se resuelven y guardan en dos tablas ([[array]]), $d_S$ y $d_T$, los subproblemas de camino mínimo desde $S$ y hacia $T$, para reutilizarlos sin recalcular y evaluar cada calle invertida en $O(1)$.
 - **Algoritmo de Dijkstra:** aporta el orden de evaluación por distancia creciente para llenar las tablas de PD aun en presencia de ciclos (válido porque todos los pesos son positivos).
 - **Grafo dirigido y ponderado:** representado con listas de adyacencia.
 - **Grafo transpuesto ($G^T$):** el mismo grafo con todas las calles invertidas, que permite calcular distancias *hacia* $T$ saliendo desde $T$.
@@ -99,7 +99,7 @@ main()
 > Lee de la entrada estándar para no depender del nombre del archivo (`cambio.in` / `invertir.in`). Se asume que $T$ es alcanzable desde $S$ originalmente (como garantiza la consigna) y se reutiliza Dijkstra sin poda temprana en `t`, ya que se necesitan llenar las tablas para todas las esquinas.
 
 ## Traza de ejemplo
-Teniendo en cuenta los siguientes parámetros de entrada: 
+Teniendo en cuenta los siguientes parámetros de entrada:
 - $E = 9$
 - $S = 1$
 - $T = 9$
@@ -148,7 +148,7 @@ Pero, en el formato de tabla, se puede entender mejor cómo se conectan los dato
 | 15 | 5 → 8 | 6 |
 | 16 | 7 → 6 | 2 |
 
-**Dijkstra desde $S = 1$ en $G$.** Orden en que se fijan las esquinas: 
+**Dijkstra desde $S = 1$ en $G$.** Orden en que se fijan las esquinas:
 - 1: 0
 - 6: 8
 - 2: 11
@@ -159,7 +159,7 @@ Pero, en el formato de tabla, se puede entender mejor cómo se conectan los dato
 - 5: 40
 - 8: 46
 
-**Dijkstra desde $T = 9$ en $G^T$.** En este caso, los resultados se ven de esta manera: 
+**Dijkstra desde $T = 9$ en $G^T$.** En este caso, los resultados se ven de esta manera:
 - 9: 0
 - 3: 6
 - 7: 7

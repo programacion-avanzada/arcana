@@ -1,20 +1,18 @@
 ---
-title: 'Cubo de Luces'
+title: 'OIA2020 - Cubo de luces'
 tags:
-  - cubo-de-luces
+  - oia
   - bestia
-  - fuerza-bruta
-  - backtracking
 ---
 
 ## Nombre y enunciado
 
-Agustina tiene un tablero de n × n donde se cumple que $1\le n\le 1000$, formado por $n^{2}$ cuadraditos unitarios idénticos. Cada cuadradito unitario tiene una luz que puede estar encendida o apagada.
-Se tiene además, por cada rectángulo de 1 × n del tablero (cada fila o columna) un botón que cambia de estado esas n luces del rectángulo (las apagadas se encienden, y las encendidas se apagan). Dada una configuración inicial, tu tarea consiste en indicarle a Agustina la mínima cantidad de pulsaciones de botones que deja todas las luces encendidas. Si no es posible lograrlo, debes indicarlo con −1.
+Agustina tiene un tablero de $n \times n$ donde se cumple que $1\le n\le 1000$, formado por $n^{2}$ cuadraditos unitarios idénticos. Cada cuadradito unitario tiene una luz que puede estar encendida o apagada.
+Se tiene además, por cada rectángulo de $1 \times n$ del tablero (cada fila o columna) un botón que cambia de estado esas n luces del rectángulo (las apagadas se encienden, y las encendidas se apagan). Dada una configuración inicial, tu tarea consiste en indicarle a Agustina la mínima cantidad de pulsaciones de botones que deja todas las luces encendidas. Si no es posible lograrlo, debes indicarlo con −1.
 
 **Problema**: Hallar la mínima cantidad de pulsaciones de botones que deja todas las luces encendidas. Si no es posible lograrlo, debes indicarlo con −1.
 
-[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2021/03/cubo.pdf) (OIA, Nivel 3, Problema 3, Jurisdiccional 2020)
+[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2021/03/cubo.pdf): Certamen Jurisdiccional OIA 2020, Nivel 3, Problema 3.
 
 ### Modificaciones respecto del original
 
@@ -37,7 +35,7 @@ A primera vista, pareciera que el problema se resuelve apretando los botones de 
 
 ## Definición formal
 
-**Entrada:** Un entero n y luego n líneas de n caracteres cada una, con valores 0 o 1, donde 0 representa una luz apagada y 1 representa una luz encendida. Las soluciones reciben el tablero ya cargado en una matriz (un array bidimensional) $matriz$ de n × n, donde $matriz[i][j]$ es el estado de la luz en la fila i y la columna j.
+**Entrada:** Un entero n y luego n líneas de n caracteres cada una, con valores 0 o 1, donde 0 representa una luz apagada y 1 representa una luz encendida. Las soluciones reciben el tablero ya cargado en una matriz (un array bidimensional) $matriz$ de $n \times n$, donde $matriz[i][j]$ es el estado de la luz en la fila i y la columna j.
 
 **Salida:** Un valor entero que representa la mínima cantidad de pulsaciones de botones necesarias para encender todas las luces. Si no es posible lograrlo, se debe retornar −1.
 

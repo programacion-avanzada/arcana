@@ -1,7 +1,7 @@
 ---
-title: 'Cubo de Luces - Backtracking'
+title: 'OIA2020 - Cubo de luces - Backtracking'
 tags:
-  - cubo-de-luces
+  - oia
   - solucion
 ---
 
@@ -11,18 +11,18 @@ Backtracking: se decide de a un botón por vez si se pulsa o no, y cada rama se 
 
 ## Idea de la solución
 
-Como en [[cubo-de-luces-fuerza-bruta|la solución por fuerza bruta]] del [[cubo-de-luces|Cubo de Luces]], alcanza con decidir para cada botón si se pulsa (1) o no (0). Llamamos $f[i]$ a la decisión sobre la fila i y $c[j]$ a la decisión sobre la columna j.
+Como en la solución por fuerza bruta ([[cubo-de-luces-fuerza-bruta]]) del [[cubo-de-luces]], alcanza con decidir para cada botón si se pulsa (1) o no (0). Llamamos $f[i]$ a la decisión sobre la fila i y $c[j]$ a la decisión sobre la columna j.
 
 La clave es que la luz $(i, j)$ termina encendida si y solo si $matriz[i][j] \oplus f[i] \oplus c[j] = 1$. Entonces, **apenas se deciden $f[i]$ y $c[j]$ ya sabemos cómo queda la luz $(i, j)$**. Si queda apagada, ninguna decisión posterior la arregla y la rama se descarta.
 
-![](cubo-de-luces-pulsaciones.svg)
+![Pulsar la fila i y la columna j deja apagada la luz (i, j), así que la rama no es factible](cubo-de-luces-pulsaciones.svg)
 
 ### Operaciones del esquema
 
 - **Solución:** los $2n$ botones están decididos.
 - **Extender:** el próximo botón, en un orden fijo, se pulsa (1) o no (0).
 - **Factible:** las luces que quedan decididas con esa elección terminan encendidas.
-- **Registrar:** agregar la decisión al final del [[array|arreglo]] decisiones.
+- **Registrar:** agregar la decisión al final del arreglo ([[array]]) decisiones.
 - **Borrar:** sacar la última decisión.
 
 A diferencia del esquema general, al encontrar una solución no se corta la búsqueda. El problema pide la mínima cantidad de pulsaciones, así que se recorren todas las ramas factibles y se guarda la mejor. Si ninguna llega a ser solución, se devuelve -1.
@@ -75,7 +75,7 @@ def minimo_pulsaciones_botones(n, matriz):
 
 ### Caso del ejemplo
 
-Matriz inicial de $4 \times 4$, la del [[cubo-de-luces|ejemplo concreto]]:
+Matriz inicial de $4 \times 4$, la del ejemplo concreto ([[cubo-de-luces]]):
 
 ```
 0 1 1 0
@@ -179,7 +179,7 @@ El total es $O(n^2)$, que no se puede mejorar porque hay que mirar las $n^2$ luc
 ### Espacial
 $O(n^2)$
 
-El tablero ocupa $O(n^2)$. El arreglo decisiones y la [[stack|pila]] de recursión, de profundidad $2n$, ocupan $O(n)$. No se copia el tablero.
+El tablero ocupa $O(n^2)$. El arreglo decisiones y la pila ([[stack]]) de recursión, de profundidad $2n$, ocupan $O(n)$. No se copia el tablero.
 
 ## Cuándo usar esta técnica
 

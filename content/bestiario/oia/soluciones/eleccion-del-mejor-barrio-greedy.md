@@ -1,5 +1,5 @@
 ---
-title: 'Elección del mejor barrio - Greedy'
+title: 'OIA2008 - Elección del mejor barrio - Greedy'
 tags:
   - oia
   - solucion
@@ -82,7 +82,7 @@ Una esquina puede entrar varias veces al heap (una por cada vecina que la alcanz
 
 ## Traza de ejemplo
 
-Usamos la instancia del [[eleccion-del-mejor-barrio#Ejemplo acotado|ejemplo acotado]]: cuadrícula de 5 × 4, A = (1, 1) con v = 0, B = (4, 4) con v = 2, y cuadras cortadas entre (3, 2)–(4, 2) y entre (3, 4)–(4, 4).
+Usamos la instancia del ejemplo acotado ([[eleccion-del-mejor-barrio#Ejemplo acotado]]): cuadrícula de $5 \times 4$, A = (1, 1) con v = 0, B = (4, 4) con v = 2, y cuadras cortadas entre (3, 2)–(4, 2) y entre (3, 4)–(4, 4).
 
 Heap inicial: `(−2, (4, 4))` y `(0, (1, 1))`.
 
@@ -95,10 +95,10 @@ Heap inicial: `(−2, (4, 4))` y `(0, (1, 1))`.
 | 5 | (3, 3) con 0 | Se fija | (2, 3), (3, 4) y (3, 2) con 1 |
 | 6 | (4, 2) con 0 | Se fija | (5, 2) y (4, 1) con 1. (3, 2) no, la cuadra está cortada. |
 | 7 | (5, 3) con 0 | Se fija | (5, 2) con 1, otra vez |
-| — | (5, 3) con 0 | Copia repetida: se descarta | — |
+| N/A | (5, 3) con 0 | Copia repetida: se descarta | N/A |
 | 8–14 | Las esquinas con 1 | Se fijan (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 1) y (5, 2) | Sus vecinas libres, con 2 |
 | 15–19 | Las esquinas con 2 | Se fijan (1, 3), (2, 2), (2, 4), (3, 1) y (5, 1) | (1, 4) con 3, dos veces |
-| 20 | (1, 4) con 3 | Se fija la última esquina | — |
+| 20 | (1, 4) con 3 | Se fija la última esquina | N/A |
 
 Entre los pasos 8 y 20 también salen y se descartan las copias repetidas de (5, 2), (1, 3), (2, 2), (2, 4), (3, 1), (5, 1) y (1, 4).
 
@@ -134,9 +134,9 @@ Con las cotas del problema son unas $4 \cdot 10^6$ operaciones sobre el heap, ca
 
 **Tiempos medidos.** Con este código en Python 3.12, sobre ciudades generadas al azar (intensidades entre 0 y 1000 y cuadras cortadas al azar):
 
-- 100 × 100 con K = 100: 0,03 s.
-- 100 × 100 con K = 1000: 0,04 s. Multiplicar K por diez casi no cambia el tiempo, porque el recorrido de la ciudad se hace una sola vez.
-- 1000 × 1000 con K = 100.000 (las cotas máximas): 7,1 s.
+- $100 \times 100$ con $K = 100$: 0,03 s.
+- $100 \times 100$ con $K = 1000$: 0,04 s. Multiplicar K por diez casi no cambia el tiempo, porque el recorrido de la ciudad se hace una sola vez.
+- $1000 \times 1000$ con $K = 100\,000$ (las cotas máximas): 7,1 s.
 
 Los valores exactos dependen de la máquina, pero la proporción entre ellos no.
 
@@ -164,7 +164,7 @@ El heap puede llegar a tener $K + 4 \cdot M \cdot N$ elementos por las copias re
 
 ## Comparación con la solución por fuerza bruta
 
-La [[eleccion-del-mejor-barrio-fuerza-bruta|solución por fuerza bruta]] hace un BFS completo desde cada tumultuosa y se queda con el mínimo en cada esquina: $O(K \cdot M \cdot N)$. La greedy hace un único recorrido en el que cada esquina se fija una sola vez.
+La solución por fuerza bruta ([[eleccion-del-mejor-barrio-fuerza-bruta]]) hace un BFS completo desde cada tumultuosa y se queda con el mínimo en cada esquina: $O(K \cdot M \cdot N)$. La greedy hace un único recorrido en el que cada esquina se fija una sola vez.
 
 | | Fuerza bruta | Greedy (Dijkstra multi-origen) |
 |:--|:--|:--|

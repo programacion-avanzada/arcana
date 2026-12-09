@@ -1,5 +1,5 @@
 ---
-title: Lanzamiento de aceitunas
+title: 'OIA2018 - Lanzamiento de aceitunas'
 tags:
   - oia
   - bestia
@@ -11,7 +11,9 @@ En un partido de lanzamiento de aceitunas, dos jugadores tiran desde lados opues
 
 Con el partido terminado, podemos elegir qué franja de la cancha se usa para calcular el resultado. La región válida es un **aro** centrado en el origen, delimitado por una circunferencia interior de radio $R_1$ y otra exterior de radio $R_2$. Una aceituna cuenta si cae dentro del aro delimitado por los dos radios, incluidos ambos bordes.
 
-El objetivo es elegir $R_1$ y $R_2$ para maximizar la diferencia entre los tiros válidos del Oli y los tiros válidos del rival. Esta variante adapta el problema de cancha circular del [enunciado original del Jurisdiccional OIA 2018](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/04/olivares2.pdf).
+El objetivo es elegir $R_1$ y $R_2$ para maximizar la diferencia entre los tiros válidos del Oli y los tiros válidos del rival. Esta variante adapta el problema de cancha circular del enunciado original.
+
+[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/04/olivares2.pdf): Certamen Jurisdiccional OIA 2018, Nivel 3, Problema 2.
 
 Para entender mejor cómo se cuentan los tiros, mové los bordes y observá cómo cambia el resultado. <a href="static/aceitunas-aro/#enunciado" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
 
@@ -101,13 +103,13 @@ R_1 \le \sqrt{x^2+y^2} \le R_2
 R_1^2 \le x^2+y^2 \le R_2^2.
 $$
 
-Llamamos `distCuad` a $x^2+y^2$ y lo usamos como clave de un [[map|mapa]] `difs`. El aporte de un tiro es $+1$ si lo hizo el Oli y $-1$ si lo hizo el rival. Sumamos ese aporte al valor de su clave. El valor final de cada clave es el **aporte neto** de su circunferencia. Una distancia al cuadrado puede llegar a $8\cdot 10^{18}$. Python la representa exactamente con enteros y, en un lenguaje con enteros de tamaño fijo, las operaciones requieren al menos 64 bits con signo.
+Llamamos `distCuad` a $x^2+y^2$ y lo usamos como clave de un mapa ([[map]]) `difs`. El aporte de un tiro es $+1$ si lo hizo el Oli y $-1$ si lo hizo el rival. Sumamos ese aporte al valor de su clave. El valor final de cada clave es el **aporte neto** de su circunferencia. Una distancia al cuadrado puede llegar a $8\cdot 10^{18}$. Python la representa exactamente con enteros y, en un lenguaje con enteros de tamaño fijo, las operaciones requieren al menos 64 bits con signo.
 
 ### Del mapa a un vector de aportes
 
-Ordenamos las claves del mapa de menor a mayor en el [[array|vector]] `radiosCuad`. Ese orden importa porque, si el aro incluye dos radios, también incluye todos los que están entre ellos. Una vez ordenados, todos los grupos que entran al aro ocupan un bloque consecutivo.
+Ordenamos las claves del mapa de menor a mayor en el vector ([[array]]) `radiosCuad`. Ese orden importa porque, si el aro incluye dos radios, también incluye todos los que están entre ellos. Una vez ordenados, todos los grupos que entran al aro ocupan un bloque consecutivo.
 
-Hay $M$ claves distintas entre $N$ tiros, con $1 \le M \le N$. El `dict` de Python implementa el mapa con una [[hash table|tabla hash]]. Agrupar cuesta $O(N)$ esperado y ordenar las claves cuesta $O(M\log M)$. Leer los valores en ese orden cuesta $O(M)$, con $O(M)$ de espacio auxiliar para el mapa y los vectores.
+Hay $M$ claves distintas entre $N$ tiros, con $1 \le M \le N$. El `dict` de Python implementa el mapa con una tabla hash ([[hash table]]). Agrupar cuesta $O(N)$ esperado y ordenar las claves cuesta $O(M\log M)$. Leer los valores en ese orden cuesta $O(M)$, con $O(M)$ de espacio auxiliar para el mapa y los vectores.
 
 Al leer los valores del mapa según `radiosCuad` queda el vector `aportes` de aportes netos. Las claves se usan después para recuperar los bordes del aro. Para elegir el rango, alcanza con mirar `aportes`. ¿Qué bloque consecutivo tiene la mayor suma? Es el problema clásico de la **suma máxima de un subarreglo**, con la posibilidad de elegir el bloque vacío.
 
@@ -127,8 +129,8 @@ Entre los rangos de puntaje máximo positivo, elegimos el que tenga **el menor �
 
 ## Soluciones disponibles
 
-- [[lanzamiento-de-aceitunas-fuerza-bruta|Fuerza bruta con suma acumulada]]
-- [[lanzamiento-de-aceitunas-greedy|Greedy con el algoritmo de Kadane]]
+- [[lanzamiento-de-aceitunas-fuerza-bruta]]: con suma acumulada
+- [[lanzamiento-de-aceitunas-greedy]]: con el algoritmo de Kadane
 
 ## Visualizaciones
 

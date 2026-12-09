@@ -13,7 +13,7 @@ alias:
 
 Supongamos ocho computadoras desconectadas. Al conectar 0 con 1 y 1 con 2, 0 y 2 quedan comunicadas a través de 1. ¿Cómo saber si dos computadoras están conectadas a medida que se agregan enlaces?
 
-Este problema se conoce como **conectividad incremental**. Union-Find mantiene las componentes conexas y responde si dos elementos están conectados sin recorrer el [[graph|grafo]] cada vez.
+Este problema se conoce como **conectividad incremental**. Union-Find mantiene las componentes conexas y responde si dos elementos están conectados sin recorrer el grafo ([[graph]]) cada vez.
 
 ### Definición / propiedades
 
@@ -23,7 +23,7 @@ Cada subconjunto tiene un **representante** elegido entre sus elementos. Dos ele
 
 ### Representación
 
-Para elementos numerados de $0$ a $n-1$, un [[array|arreglo]] permite utilizar el índice de cada uno como posición.
+Para elementos numerados de $0$ a $n-1$, un arreglo ([[array]]) permite utilizar el índice de cada uno como posición.
 
 - **Representación directa.** Cada posición guarda el identificador del conjunto.
 - **Bosque de árboles.** Cada posición guarda el índice del padre. Cada árbol corresponde a un conjunto y su raíz es el representante.
@@ -231,10 +231,10 @@ Union-Find mantiene las componentes del bosque de aristas aceptadas, no las del 
 
 #### Aplicación en ejercicios
 
-En [[creando-un-emporio|Creando un emporio]], las dos soluciones usan Union-Find con fines distintos:
+En [[creando-un-emporio]], las dos soluciones usan Union-Find con fines distintos:
 
-- [[creando-un-emporio-fuerza-bruta|Fuerza bruta]]: verifica si cada subconjunto de rutas deja conectado el grafo.
-- [[creando-un-emporio-greedy|Greedy]]: adapta Kruskal y acepta rutas rentables aunque formen ciclos; Union-Find detecta el ciclo, pero la decisión depende del problema.
+- [[creando-un-emporio-fuerza-bruta]]: verifica si cada subconjunto de rutas deja conectado el grafo.
+- [[creando-un-emporio-greedy]]: adapta Kruskal y acepta rutas rentables aunque formen ciclos; Union-Find detecta el ciclo, pero la decisión depende del problema.
 
 ### Cuándo NO usarlo
 
@@ -244,7 +244,7 @@ En [[creando-un-emporio|Creando un emporio]], las dos soluciones usan Union-Find
 
 ### Comparaciones
 
-- **vs [[graph|grafo]] con listas de adyacencia + DFS/BFS:** conviene en grafos estáticos; halla las componentes en $O(V+E)$ y responde consultas posteriores en $O(1)$.
+- **vs grafo ([[graph]]) con listas de adyacencia + DFS/BFS:** conviene en grafos estáticos; halla las componentes en $O(V+E)$ y responde consultas posteriores en $O(1)$.
 - **Union-Find:** conviene cuando se agregan conexiones y se intercalan consultas de conectividad.
 
 ### Ventajas / desventajas
@@ -266,16 +266,16 @@ Como alternativa a la compresión completa, *path halving* hace que cada nodo vi
 
 ### Relación con otras estructuras
 
-Al apoyarse en un [[array|arreglo]], requiere índices consecutivos; si no lo están, una [[hash table|tabla hash]] puede mapearlos a enteros. A diferencia de un [[binary-search-tree|árbol binario de búsqueda]], sus árboles no mantienen orden entre claves.
+Al apoyarse en un arreglo ([[array]]), requiere índices consecutivos; si no lo están, una tabla hash ([[hash table]]) puede mapearlos a enteros. A diferencia de un árbol binario de búsqueda ([[binary-search-tree]]), sus árboles no mantienen orden entre claves.
 
 ### Notas avanzadas
 
-Cada representante puede guardar datos del conjunto, como su tamaño. *DSU with rollback* registra cambios en una [[stack|pila]] para deshacer uniones, omitiendo habitualmente la compresión de caminos.
+Cada representante puede guardar datos del conjunto, como su tamaño. *DSU with rollback* registra cambios en una pila ([[stack]]) para deshacer uniones, omitiendo habitualmente la compresión de caminos.
 
 ## 6. Referencias y recursos
 
-- [[SED2011]]: §1.5, Case Study: Union-Find; §4.3, Minimum Spanning Trees.
-- [[COR2011]] — §§21.1, 21.3–21.4 y 23.2.
+- [[SED2011]] - Chapter 1.5 y 4.3.
+- [[COR2011]] - Chapter 21.1, 21.3–21.4 y 23.2.
 - Programación Avanzada, UNLaM. GR: Árboles Abarcadores, diapositivas 17–23.
 - [Disjoint Set Union - CP-Algorithms](https://cp-algorithms.com/data_structures/disjoint_set_union.html).
 - [Minimum Spanning Trees - Princeton University](https://algs4.cs.princeton.edu/43mst/).

@@ -1,5 +1,5 @@
 ---
-title: Cableando por la ruta - Greedy
+title: 'OIA2017 - Cableando por la ruta - Greedy'
 tags:
   - oia
   - solucion
@@ -25,7 +25,7 @@ En este problema se cumplen las dos, como se podrá ver en la siguiente sección
 
 Para tomar cada decisión de forma eficiente se usa un **montículo de máximos**, que implementa una cola de prioridad: permite obtener el elemento más grande en $O(1)$ y extraerlo en $O(\log N)$.
 
- 
+
 
   
 
@@ -61,7 +61,7 @@ La **elección voraz** consiste en dejar siempre sin cable el tramo más largo q
 
   
 
-1.  **Ordenar los pueblitos:** se arma un max-heap con la [[dynamic array|lista]] de kilómetros en $O(N)$. Después se extrae la raíz $N$ veces, y los kilómetros quedan de mayor a menor. Esto se conoce como **heapsort**.
+1.  **Ordenar los pueblitos:** se arma un max-heap con la lista ([[dynamic array]]) de kilómetros en $O(N)$. Después se extrae la raíz $N$ veces, y los kilómetros quedan de mayor a menor. Esto se conoce como **heapsort**.
 
 2.  **Calcular los tramos:** se calcula la diferencia entre cada pueblito y el siguiente en ese orden, y con esas $N - 1$ distancias se arma un segundo max-heap.
 
@@ -127,7 +127,7 @@ Quedan dos componentes conexos, $\{2, 5\}$ y $\{15, 22\}$. Cada uno pone su cent
 
   
 
-Resultado: **10**, el mismo que obtiene [[cableando-por-la-ruta-fuerza-bruta|la solución por fuerza bruta]] revisando las 8 combinaciones.
+Resultado: **10**, el mismo que obtiene la solución por fuerza bruta ([[cableando-por-la-ruta-fuerza-bruta]]) revisando las 8 combinaciones.
 
   
 
@@ -191,7 +191,7 @@ $O(N)$. Se usan tres listas de tamaño $N$: el heap de pueblitos (que se va vaci
 
   
 
-Frente a [[cableando-por-la-ruta-fuerza-bruta|la solución por fuerza bruta]], la greedy no explora combinaciones. En lugar de probar las $2^{N-1}$ formas de cablear, toma $C - 1$ decisiones (qué tramos quedan sin cable) usando el montículo. Eso baja la complejidad de exponencial a $O(N \log N)$, que es muchísimo más rápido para el tamaño real del problema.
+Frente a la solución por fuerza bruta ([[cableando-por-la-ruta-fuerza-bruta]]), la greedy no explora combinaciones. En lugar de probar las $2^{N-1}$ formas de cablear, toma $C - 1$ decisiones (qué tramos quedan sin cable) usando el montículo. Eso baja la complejidad de exponencial a $O(N \log N)$, que es muchísimo más rápido para el tamaño real del problema.
 
   
 
@@ -203,10 +203,10 @@ A cambio, su correctitud no es evidente y necesita justificación. La fuerza bru
 
   
 
-- [[cableando-por-la-ruta|Enunciado original]]
+- Enunciado original: [[cableando-por-la-ruta]]
 
 - Cátedra de Programación Avanzada (2026). [DA: Algoritmos Ávidos](http://bit.ly/3PNCKYL). Universidad Nacional de La Matanza.
 
 - Cátedra de Programación Avanzada (2026). [TDA: Montículos - Cola de Prioridad](http://bit.ly/48BWhln). Universidad Nacional de La Matanza.
 
-- Python Software Foundation. [heapq — Heap queue algorithm](https://docs.python.org/3/library/heapq.html).
+- Python Software Foundation. [heapq - Heap queue algorithm](https://docs.python.org/3/library/heapq.html).

@@ -3,6 +3,7 @@ title: La Ronda de Seraph
 tags:
   - grafos
   - desafio
+  - resuelto
 ---
 ### Dificultad: ★★★☆☆
 Seraph custodia el acceso a la mansión del Merovingio, y antes de que Zion se anime a pedirle un favor necesita confirmar algo: que puede recorrer cada pasillo de la mansión exactamente una vez, sin dejar ninguno sin revisar y sin pasar dos veces por el mismo. Volver a cruzar un pasillo ya recorrido es, para cualquiera que esté mirando, la señal más clara de que alguien está buscando algo.
@@ -27,7 +28,7 @@ El plano de la mansión es un grafo no dirigido $G=(V,E)$, donde cada vértice e
 3. Construir a mano una ronda válida: la secuencia completa de habitaciones que recorre cada pasillo exactamente una vez.
 4. Determinar la complejidad de verificar la condición de Euler (contar los grados de todos los vértices) en función de $V$ y $E$. Explicar además por qué saber que la ronda existe no alcanza por sí solo para construirla: ¿qué información adicional hubo que usar en el punto 3 que no se necesitó en el punto 2?
 
-[[la-ronda-de-seraph.htm|Ver la resolución paso a paso]]
+Ver la resolución paso a paso ([[la-ronda-de-seraph.htm]])
 
 ---
 

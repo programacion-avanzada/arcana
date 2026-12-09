@@ -85,7 +85,7 @@ Un nodo nuevo `N` se inserta siempre de color **rojo**. Así la altura negra no 
 
 *Casos 2 y 3 (aquí con `P` como hijo izquierdo, el otro caso es simétrico). La rotación en `P` pasa del triángulo a la línea (el subárbol T2 cambia de padre). La rotación en `G` termina la reparación (T3 cambia de padre). La raíz del subárbol queda negra, igual que `G` antes, por lo que la altura negra se conserva.*
 
-Esto explica las cotas de la inserción. El caso 1 solo recolorea, y puede repetirse subiendo por el árbol hasta la raíz: son a lo sumo O(log n) recoloreos. Los casos 2 y 3 terminan la reparación, y entre ambos hacen como máximo **dos rotaciones** (una en `P` y otra en `G`). Al final, `reparar_insercion` pinta la raíz de negro por si el caso 1 llegó hasta ella.
+Esto explica las cotas de la inserción. El caso 1 solo recolorea, y puede repetirse subiendo por el árbol hasta la raíz: son a lo sumo $O(\log n)$ recoloreos. Los casos 2 y 3 terminan la reparación, y entre ambos hacen como máximo **dos rotaciones** (una en `P` y otra en `G`). Al final, `reparar_insercion` pinta la raíz de negro por si el caso 1 llegó hasta ella.
 
 En el código, cada caso aparece en `reparar_insercion`: `tio.color == 'rojo'` es el caso 1, el `if` interno, que reasigna `nuevo_nodo` al padre y rota en él, es el caso 2 y las últimas tres líneas del `else` son el caso 3. Con el ejemplo de la sección siguiente, al insertar 30 ocurre el caso 3 y al insertar 15 el caso 1. El caso 2 aparece, por ejemplo, al insertar 7 en un árbol con `[20, 10, 30, 5]`.
 

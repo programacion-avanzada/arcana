@@ -1,5 +1,8 @@
 ---
-title: "Armando Móviles"
+title: 'OIA2011 - Armando móviles'
+tags:
+  - oia
+  - bestia
 ---
 
 ## Nombre y enunciado
@@ -15,7 +18,7 @@ Para que un móvil quede bien armado debe cumplir dos requisitos:
 
 **Problema:** Dados los semilargos de las varillas (en orden) y los pesos de los colgantes disponibles, determinar cuál es el móvil válido con la mayor cantidad posible de colgantes e informar esa cantidad junto con el peso total de los colgantes utilizados (o indicar que no se puede construir ninguno). Si hubiera más de una alternativa con la misma cantidad máxima de colgantes, cualquiera de ellas es válida.
 
-*Certamen Nacional OIA 2011 — Nivel 3, Problema 2 (`moviles`).*
+[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a11n3p2.pdf): Certamen Nacional OIA 2011, Nivel 3, Problema 2.
 
 ---
 

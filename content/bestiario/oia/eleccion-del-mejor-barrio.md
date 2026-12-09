@@ -1,5 +1,5 @@
 ---
-title: 'Elección del mejor barrio'
+title: 'OIA2008 - Elección del mejor barrio'
 tags:
   - oia
   - bestia
@@ -9,9 +9,9 @@ tags:
 
 Una persona se muda a otra ciudad y quiere comprar una vivienda en un barrio tranquilo. Sabe que hospitales, iglesias, supermercados y otras actividades multitudinarias mueven mucha gente en sus cercanías, así que quiere ubicarse lo más lejos posible de todas ellas.
 
-La ciudad tiene forma de cuadrícula de **M × N esquinas**. Se registró la esquina más cercana a cada actividad multitudinaria: son las **esquinas tumultuosas**.
+La ciudad tiene forma de cuadrícula de **$M \times N$ esquinas**. Se registró la esquina más cercana a cada actividad multitudinaria: son las **esquinas tumultuosas**.
 
-[Enunciado base original (PDF oficial OIA)](https://www.oia.unsam.edu.ar/_media/prob/c3a08n3p1.pdf)
+[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a08n3p1.pdf): Certamen Nacional OIA 2008, Nivel 3, Problema 1. Contribución de Hugo Ryckeboer.
 
 **Modificaciones respecto del enunciado original:**
 
@@ -20,8 +20,6 @@ La ciudad tiene forma de cuadrícula de **M × N esquinas**. Se registró la esq
 - La **molestia** que una esquina tumultuosa provoca sobre una esquina cualquiera es la distancia en cuadras entre ambas (caminando solo por cuadras habilitadas) **menos** su intensidad `v`.
 
 **Problema:** encontrar las esquinas que **maximizan la menor molestia**. Es decir, para cada esquina importa la tumultuosa que más la molesta, y se buscan las esquinas donde esa peor molestia es lo más grande posible.
-
-Enunciado original: OIA, Certamen Nacional 2008, Nivel 3, Problema 1 (`barrio`). Contribución de Hugo Ryckeboer.
 
 ---
 
@@ -102,7 +100,7 @@ Salida esperada:
 
 ### Ejemplo del enunciado
 
-Resolvemos a mano el ejemplo oficial del enunciado: una ciudad de 10 × 8 esquinas con tres esquinas tumultuosas y cuatro cuadras cortadas.
+Resolvemos a mano el ejemplo oficial del enunciado: una ciudad de $10 \times 8$ esquinas con tres esquinas tumultuosas y cuatro cuadras cortadas.
 
 - **A** = (8, 5) con intensidad 2.
 - **B** = (1, 7) con intensidad 0.
@@ -139,7 +137,7 @@ Salida:
 
 ### Ejemplo acotado
 
-Para resolver a mano usamos una instancia más chica: una cuadrícula de 5 × 4, con dos esquinas tumultuosas y dos cuadras cortadas.
+Para resolver a mano usamos una instancia más chica: una cuadrícula de $5 \times 4$, con dos esquinas tumultuosas y dos cuadras cortadas.
 
 ```
 5 4 2

@@ -51,7 +51,7 @@ La respuesta es $\max_i f(i)$: la mejor racha termina en *algún* día.
 
 | $i$ | $a_i$ | $f(i-1) + a_i$ | $f(i)$ | Decisión | Mejor global |
 |---|---|---|---|---|---|
-| 0 | 3 | — | 3 | inicio | 3 |
+| 0 | 3 | N/A | 3 | inicio | 3 |
 | 1 | −4 | −1 | −1 | extender | 3 |
 | 2 | 5 | 4 | **5** | **reiniciar** (lo de ayer es negativo) | 5 |
 | 3 | −2 | 3 | 3 | extender | 5 |
@@ -66,7 +66,7 @@ Resultado: **8**, con la racha `[5, -2, -1, 6]` (días 2 a 5). Para recuperar la
 
 | $i$ | $a_i$ | $f(i-1) + a_i$ | $f(i)$ | Decisión | Mejor global |
 |---|---|---|---|---|---|
-| 0 | −3 | — | −3 | inicio | −3 |
+| 0 | −3 | N/A | −3 | inicio | −3 |
 | 1 | −1 | −4 | −1 | **reiniciar** (−1 > −4) | **−1** |
 | 2 | −4 | −5 | −4 | **reiniciar** (−4 > −5) | −1 |
 

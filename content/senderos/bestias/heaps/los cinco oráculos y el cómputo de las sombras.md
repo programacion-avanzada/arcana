@@ -188,7 +188,7 @@ este método de ordenamiento sería de n elementos, porque tendríamos que const
 todos los elementos en total.
 
 ### 5. Traza de ejecución
-![Ejecución](Cinco Oraculos.png)
+![Ejecución](los-cinco-oraculos-ejecucion.png)
 
 ### Respuesta a la reflexión
 

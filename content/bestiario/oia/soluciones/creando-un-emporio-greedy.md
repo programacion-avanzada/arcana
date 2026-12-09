@@ -9,7 +9,7 @@ Volver al enunciado: [[creando-un-emporio]]
 
 ## Técnicas utilizadas
 
-Algoritmo [[greedy]] basado en el [[algoritmo de Kruskal]] para [[árbol generador mínimo]]: se procesan las rutas de mejor a peor y se toma cada una si conviene en ese momento, sin volver atrás. Para saber rápido si dos puntos ya están conectados se usa un [[union-find]] (conjuntos disjuntos) con compresión de caminos, guardado en un [[array]] `padre`. Las rutas elegidas se van agregando a un [[dynamic array]].
+Algoritmo greedy basado en el algoritmo de Kruskal para árbol generador mínimo: se procesan las rutas de mejor a peor y se toma cada una si conviene en ese momento, sin volver atrás. Para saber rápido si dos puntos ya están conectados se usa un [[union-find]] (conjuntos disjuntos) con compresión de caminos, guardado en un [[array]] `padre`. Las rutas elegidas se van agregando a un [[dynamic array]].
 
 ## Idea de la solución
 
@@ -51,13 +51,13 @@ def emporio(P, a, b, t, d, m):
 
 ## Traza de ejemplo
 
-Con la instancia del [[creando-un-emporio|enunciado]]. Ganancias netas: $g = [2, 3, 3, 1, -1, -2, 4]$.
+Con la instancia del enunciado ([[creando-un-emporio]]). Ganancias netas: $g = [2, 3, 3, 1, -1, -2, 4]$.
 
 Orden de mayor a menor ganancia: 6, 1, 2, 0, 3, 4, 5.
 
 | Paso | Ruta | Une | $g$ | ¿Componentes distintas? | Decisión | Ganancia acumulada | Componentes |
 |:---:|:---:|:---:|:---:|:---:|---|:---:|---|
-| 0 | — | — | — | — | — | 0 | {0} {1} {2} {3} {4} {5} |
+| 0 | N/A | N/A | N/A | N/A | N/A | 0 | {0} {1} {2} {3} {4} {5} |
 | 1 | 6 | 3 – 5 | +4 | sí | ✓ tomar | 4 | {0} {1} {2} {3,5} {4} |
 | 2 | 1 | 2 – 0 | +3 | sí | ✓ tomar | 7 | {0,2} {1} {3,5} {4} |
 | 3 | 2 | 2 – 1 | +3 | sí | ✓ tomar | 10 | {0,1,2} {3,5} {4} |
@@ -91,12 +91,12 @@ $O(P + R)$: el union-find ocupa $O(P)$; las ganancias, el orden de las rutas y l
 - Las entradas son grandes ($R$ de cientos de miles) y se necesita algo cercano a lineal.
 
 ### Limitaciones
-- Su correctitud depende de una demostración. Si el problema cambia un poco (por ejemplo, "exactamente $k$ paseos" o "cada punto con a lo sumo dos rutas"), el greedy deja de ser válido y habría que pasar a [[backtracking]], [[branch and bound]] o [[programación dinámica]].
+- Su correctitud depende de una demostración. Si el problema cambia un poco (por ejemplo, "exactamente $k$ paseos" o "cada punto con a lo sumo dos rutas"), el greedy deja de ser válido y habría que pasar a backtracking, branch and bound o programación dinámica.
 - Ojo con el desbordamiento: $t_i \cdot d_i$ puede ser $10^{12}$ y la suma total $\sim 5 \cdot 10^{17}$, así que en C/C++ hace falta `long long`.
 
 ## Comparación con la solución de fuerza bruta
 
-La [[creando-un-emporio-fuerza-bruta|fuerza bruta]] prueba los $2^R$ subconjuntos y solo resuelve $R \le 15$. El greedy toma una única decisión por ruta y corre en $O(R \log R)$: con $R = 15$ la diferencia no se nota, pero con $R = 1.000$ la fuerza bruta necesitaría $2^{1000}$ iteraciones mientras el greedy hace unas pocas miles de operaciones.
+La fuerza bruta ([[creando-un-emporio-fuerza-bruta]]) prueba los $2^R$ subconjuntos y solo resuelve $R \le 15$. El greedy toma una única decisión por ruta y corre en $O(R \log R)$: con $R = 15$ la diferencia no se nota, pero con $R = 1.000$ la fuerza bruta necesitaría $2^{1000}$ iteraciones mientras el greedy hace unas pocas miles de operaciones.
 
 A cambio, la fuerza bruta es correcta "por construcción" y no necesita demostración. Por eso se usaron juntas: se compararon ambas soluciones sobre 300 grafos aleatorios chicos y dieron siempre la misma ganancia, lo que respalda la correctitud del greedy.
 

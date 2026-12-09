@@ -1,6 +1,7 @@
 ---
-title: Multicast - Fuerza Bruta
+title: 'OIA2002 - Multicast - Fuerza Bruta'
 tags:
+  - oia
   - solucion
 ---
 ## Técnicas utilizadas
@@ -13,7 +14,7 @@ tags:
 
 El enunciado dice que los mensajes siempre viajan por el camino de menor costo. Entonces no alcanza con que un conjunto de enlaces "conecte" el origen con los destinos: tiene que permitir llegar a cada destino con su distancia mínima real.
 
-Modelamos la red como un [[grimorio/data-structures/graph|grafo]] no dirigido con pesos en las aristas.
+Modelamos la red como un grafo ([[graph]]) no dirigido con pesos en las aristas.
 1. Calculamos una sola vez `dist_G[v]`: la distancia mínima desde `O` a cada nodo usando todos los enlaces. Si algún destino es inalcanzable, la respuesta es “*no hay solucion*.”.
 2. Probamos los $2^M$ subconjuntos de enlaces. Cada subconjunto se codifica con una máscara de bits: el bit `i` encendido significa "el enlace `i` está activo".
 3. Para cada subconjunto calculamos `dist_S`, las distancias usando solo los enlaces activos. El subconjunto es válido si `dist_S[d] == dist_G[d]` para todo destino `d`.
@@ -43,7 +44,7 @@ def fuerza_bruta(N, aristas, O, destinos):
     return mejor
 ```
 
-- `distancias(N, aristas, O)` es un Dijkstra estándar que devuelve un [[grimorio/data-structures/array|arreglo]] con la distancia mínima desde `O` a cada nodo (`INF` si no se alcanza).
+- `distancias(N, aristas, O)` es un Dijkstra estándar que devuelve un arreglo ([[array]]) con la distancia mínima desde `O` a cada nodo (`INF` si no se alcanza).
 
 ---
 ## Traza de ejemplo
@@ -114,5 +115,5 @@ La solución greedy la supera en cualquier entrada realista. La fuerza bruta sol
 ---
 ## Referencias
 
-- [[https://www.oia.unsam.edu.ar/_media/prob/c3a02n3p3.pdf|Enunciado original: OIA 2002, Nivel 3, Problema 3]]
+- [Enunciado original: OIA 2002, Nivel 3, Problema 3](https://www.oia.unsam.edu.ar/_media/prob/c3a02n3p3.pdf)
 - Cormen, Leiserson, Rivest y Stein. _Introduction to Algorithms_, capítulo de caminos mínimos de fuente única (Dijkstra).

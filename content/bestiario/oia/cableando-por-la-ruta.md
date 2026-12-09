@@ -1,5 +1,5 @@
 ---
-title: Cableando por la ruta
+title: 'OIA2017 - Cableando por la ruta'
 tags:
   - oia
   - bestia
@@ -15,7 +15,7 @@ No es necesario que cada pueblo tenga su propio cable directo e ininterrumpido h
 
 **Problema:** dadas las ubicaciones de los $N$ pueblitos y la cantidad $C$ de megacentrales, calcular la mínima longitud total de cable (en kilómetros) necesaria para que todos los pueblitos tengan internet.
 
-[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/04/cableando.pdf) (Certamen Provincial OIA 2017, Nivel 3, Problema 1; contribución de Agustín Santiago Gutiérrez. Adaptado para cumplir con las modificaciones del enunciado del parcial)
+[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/04/cableando.pdf): Certamen Provincial OIA 2017, Nivel 3, Problema 1. Contribución de Agustín Santiago Gutiérrez. Adaptado para cumplir con las modificaciones del enunciado del parcial.
 
 ---
 
@@ -92,5 +92,5 @@ El paso siguiente es notar que el costo siempre es *«todos los tramos menos los
 
 ## Soluciones disponibles
 
-- [[cableando-por-la-ruta-fuerza-bruta|Fuerza bruta]]
-- [[cableando-por-la-ruta-greedy|Greedy]]
+- [[cableando-por-la-ruta-fuerza-bruta]]
+- [[cableando-por-la-ruta-greedy]]

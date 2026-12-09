@@ -1,6 +1,7 @@
 ---
-title: Multicast - Greedy
+title: 'OIA2002 - Multicast - Greedy'
 tags:
+  - oia
   - solucion
 ---
 ## Técnicas utilizadas
@@ -13,7 +14,7 @@ tags:
 
 Como el ruteo del enunciado manda cada mensaje por el camino de menor costo, el mensaje multicast recorre el SPT: viaja junto mientras los caminos coinciden y se divide donde se separan. El costo es la suma de las aristas del SPT que llevan a algún destino, cada una contada una sola vez.
 
-1. Corremos Dijkstra desde `O` y guardamos tres [[grimorio/data-structures/array|arreglos]]: `dist`, `padre` y `ultima` (costo de la arista `padre[v] → v`).
+1. Corremos Dijkstra desde `O` y guardamos tres arreglos ([[array]]): `dist`, `padre` y `ultima` (costo de la arista `padre[v] → v`).
 2. Desempate: si llegamos a un nodo todavía no fijado con la misma distancia que ya tenía, nos quedamos con el predecesor cuya última arista es más barata. Así, dentro de los caminos mínimos, preferimos los que comparten tramos largos.
 3. Para cada destino subimos por `padre` hasta el origen, sumando `ultima[v]` y marcando `v`. Si llegamos a un nodo ya marcado cortamos: el resto del camino ya está pago.
 
@@ -58,7 +59,7 @@ def multicast(N, ady, O, destinos):
     return total
 ```
 
-- `ady` es la lista de adyacencia del [[grimorio/data-structures/graph|grafo]]: `ady[u]` contiene pares `(v, c)`. La cola de prioridad es un heap binario (`heapq`).
+- `ady` es la lista de adyacencia del grafo ([[graph]]): `ady[u]` contiene pares `(v, c)`. La cola de prioridad es un heap binario (`heapq`).
 - El chequeo `fijo[v]` no es decorativo. Con enlaces de costo 0, el desempate podría apuntar el `padre` de un nodo ya fijado hacia uno posterior y armar un ciclo.
 
 ---
@@ -134,6 +135,6 @@ La fuerza bruta solo supera a esta solución en redes muy chicas con caminos mí
 ---
 ## Referencias
 
-- [[https://www.oia.unsam.edu.ar/_media/prob/c3a02n3p3.pdf|Enunciado original: OIA 2002, Nivel 3, Problema 3]]
-- [[https://en.wikipedia.org/wiki/Steiner_tree_problem|Árbol de Steiner]]
-- [[https://codeforces.com/blog/entry/91601|Algoritmo de Dreyfus-Wagner]]
+- [Enunciado original: OIA 2002, Nivel 3, Problema 3](https://www.oia.unsam.edu.ar/_media/prob/c3a02n3p3.pdf)
+- [Árbol de Steiner](https://en.wikipedia.org/wiki/Steiner_tree_problem)
+- [Algoritmo de Dreyfus-Wagner](https://codeforces.com/blog/entry/91601)

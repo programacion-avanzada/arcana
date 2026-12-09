@@ -1,5 +1,5 @@
 ---
-title: 'OIA 2006 - Movimientos de un Alfil'
+title: 'OIA2006 - Movimientos de un Alfil'
 tags:
   - oia
   - bestia
@@ -11,7 +11,7 @@ En un tablero de ajedrez de $n \times n$ casillas, un alfil puede desplazarse de
 
 **Problema:** Determinar si es posible que el alfil llegue desde una casilla inicial $(x, y)$ hasta una casilla destino $(u, v)$ sin atravesar obstáculos y, en caso afirmativo, calcular la menor cantidad de movimientos necesarios.
 
-Enunciado original: Olimpíada Informática Argentina, Certamen Nacional 2006, Nivel 3, Problema 2 ("Movimientos de un Alfil").
+[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a06n3p2.pdf): Certamen Nacional OIA 2006, Nivel 3, Problema 2.
 
 ---
 
@@ -72,7 +72,7 @@ Aunque `(4, 2)` y `(2, 4)` están en la misma diagonal, el obstáculo en `(3, 3)
 
 Conviene pensar el tablero como un [[graph]]: cada casilla libre es un vértice y hay una arista entre dos casillas si el alfil pasa de una a la otra en un solo movimiento. Como todos los movimientos "cuestan" lo mismo, la respuesta es el camino con menos aristas entre el inicio y el destino.
 
-El primer chequeo inmediato surge de las reglas del ajedrez: un alfil siempre se mantiene en casillas del mismo color. Si la casilla inicial $(x, y)$ y el destino $(u, v)$ tienen distinto color —es decir, $(x + y) \bmod 2 \neq (u + v) \bmod 2$—, es imposible llegar y se puede responder `NO` en $O(1)$. Por la misma razón, todas las casillas del color contrario al del alfil quedan automáticamente descartadas del análisis.
+El primer chequeo inmediato surge de las reglas del ajedrez: un alfil siempre se mantiene en casillas del mismo color. Si la casilla inicial $(x, y)$ y el destino $(u, v)$ tienen distinto color (es decir, $(x + y) \bmod 2 \neq (u + v) \bmod 2$), es imposible llegar y se puede responder `NO` en $O(1)$. Por la misma razón, todas las casillas del color contrario al del alfil quedan automáticamente descartadas del análisis.
 
 Una primera aproximación directa es aplicar **fuerza bruta**, probando todos los caminos simples posibles desde el inicio hasta el destino. Sin embargo, este enfoque se queda corto rápidamente: en un solo movimiento, el alfil puede caer en muchas casillas diferentes a lo largo de sus cuatro diagonales, lo que abre una cantidad enorme de caminos en cada paso y vuelve inviable explorar el espacio completo cuando el tablero es grande.
 
@@ -82,5 +82,5 @@ Para escalar a tableros grandes ($n \le 1000$), resulta necesario descartar rama
 
 ## Soluciones disponibles
 
-- [[alfil-fuerza-bruta]]: prueba todos los caminos posibles. Exponencial; sirve para tableros de hasta 6×6.
+- [[alfil-fuerza-bruta]]: prueba todos los caminos posibles. Exponencial; sirve para tableros de hasta $6 \times 6$.
 - [[alfil-branch-and-bound]]: explora primero los estados con menor cota y poda los que no pueden mejorar. Polinomial, $O(n^3)$; con $n = 1000$ responde en segundos cuando hay solución, pero si el destino es inalcanzable puede tardar varios minutos.

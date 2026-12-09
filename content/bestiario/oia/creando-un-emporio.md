@@ -20,17 +20,17 @@ Una ruta sin paseo no genera ni costo ni ganancia.
 
 **Problema:** elegir el conjunto de rutas donde instalar paseos de modo que el pueblo quede conectado y la ganancia diaria total sea máxima. Hay que devolver la ganancia y las rutas elegidas. La ganancia puede ser negativa si no hay forma de conectar el pueblo sin perder dinero.
 
-[Problema original – Certamen Nacional OIA 2018, Nivel 3, Problema 2 (`emporio`)](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/03/solucionario-2018.pdf) (en el solucionario oficial, pág. 79). Contribución de Agustín Santiago Gutiérrez.
+[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2019/02/emporio.pdf): Certamen Nacional OIA 2018, Nivel 3, Problema 2. Contribución de Agustín Santiago Gutiérrez. La solución oficial está en el [solucionario 2018](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/03/solucionario-2018.pdf), pág. 79.
 
 ---
 
 ## Intuición
 
-Si se reemplaza cada ruta por su **ganancia neta** $g_i = t_i \cdot d_i - m_i$, el pueblo se convierte en un [[grafo]] ponderado y el problema pasa a ser: elegir un subconjunto de aristas que conecte todos los vértices y maximice la suma de pesos.
+Si se reemplaza cada ruta por su **ganancia neta** $g_i = t_i \cdot d_i - m_i$, el pueblo se convierte en un grafo ([[graph]]) ponderado y el problema pasa a ser: elegir un subconjunto de aristas que conecte todos los vértices y maximice la suma de pesos.
 
 Se parece mucho al **árbol generador** (mínimo o máximo), pero con una diferencia importante: **no hace falta que el resultado sea un árbol**. Toda ruta con ganancia positiva conviene agregarla aunque forme un ciclo, porque solo suma. Las rutas con ganancia negativa, en cambio, se agregan únicamente si son imprescindibles para conectar el pueblo, y en ese caso conviene elegir las que menos pierden.
 
-Lo interesante es que una pequeña variante del [[algoritmo de Kruskal]] resuelve exactamente esto. Las subtareas del enunciado van guiando hacia esa idea:
+Lo interesante es que una pequeña variante del algoritmo de Kruskal resuelve exactamente esto. Las subtareas del enunciado van guiando hacia esa idea:
 
 | Subtarea | Restricción | Qué queda del problema |
 |---|---|---|

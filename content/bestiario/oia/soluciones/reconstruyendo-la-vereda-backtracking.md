@@ -1,6 +1,11 @@
-# Reconstruyendo la vereda - Backtracking
+---
+title: 'OIA2017 - Reconstruyendo la vereda - Backtracking'
+tags:
+  - oia
+  - solucion
+---
 
-<- Volver a la [descripción del problema](../reconstruyendo-la-vereda.md)
+Volver a [[reconstruyendo-la-vereda]].
 
 ## Técnicas utilizadas
 
@@ -15,7 +20,7 @@ Se rellena el hueco de izquierda a derecha. En cada posición se prueba cada col
 
 Si al llegar al final del hueco la última baldosa coincide con el vecino derecho, ese camino también falla y se vuelve atrás. Si en alguna posición ningún color es posible, se deshace la última decisión y se prueba la siguiente opción.
 
-La diferencia con la [fuerza bruta](reconstruyendo-la-vereda-fuerza-bruta.md) es que nunca se generan cadenas completas que ya tenían un error en el prefijo.
+La diferencia con [[reconstruyendo-la-vereda-fuerza-bruta]] es que nunca se generan cadenas completas que ya tenían un error en el prefijo.
 
 ![Ejemplo](reconstruyendo-la-vereda-backtracking.svg)
 
@@ -56,7 +61,7 @@ Entrada: `2 2 2` y `BGRRRRRRBNGB`. Hueco de largo 6, vecino izquierdo `G`, vecin
 | 3 | `BGB` | 0,1,2 | se acepta |
 | 4 | `BGBG` | 0,0,2 | se acepta |
 | 5 | `BGBGN` | 0,0,1 | se acepta |
-| 6 | — | 0,0,1 | solo queda `N`, igual al anterior: **sin opciones, se vuelve atrás** |
+| 6 | N/A | 0,0,1 | solo queda `N`, igual al anterior: **sin opciones, se vuelve atrás** |
 | 7 | `BGBN` | 0,1,1 | se deshacen `N` y `G`, se prueba `N` en la posición 4 |
 | 8 | `BGBNG` | 0,0,1 | se acepta |
 | 9 | `BGBNGN` | 0,0,0 | hueco completo; `N` ≠ vecino derecho `B`: **éxito** |
@@ -65,11 +70,11 @@ Resultado: `BG` + `BGBNGN` + `BNGB` = `BGBGBNGNBNGB`. Hubo un único callejón s
 
 ## Complejidad
 
-- **Tiempo:** `O(2^k)` en el peor caso, ya que en cada posición hay a lo sumo 2 colores distintos del anterior, así que el árbol de búsqueda tiene a lo sumo `2^k` hojas, con trabajo constante por nodo. Es una cota superior, con la poda se suele explorar mucho menos. Sigue siendo exponencial, porque no se garantiza evitar los callejones sin salida.
-- **Espacio:** `O(k)` por la profundidad de la recursión y la lista `relleno`. Con `k` grande, además, la recursión de Python excede su límite por defecto (1000), así que no es apta para las entradas más grandes.
+- **Tiempo:** $O(2^k)$ en el peor caso, ya que en cada posición hay a lo sumo 2 colores distintos del anterior, así que el árbol de búsqueda tiene a lo sumo $2^k$ hojas, con trabajo constante por nodo. Es una cota superior, con la poda se suele explorar mucho menos. Sigue siendo exponencial, porque no se garantiza evitar los callejones sin salida.
+- **Espacio:** $O(k)$ por la profundidad de la recursión y la lista `relleno`. Con `k` grande, además, la recursión de Python excede su límite por defecto (1000), así que no es apta para las entradas más grandes.
 
 ## Cuándo usar esta técnica
 
 - **Favorable:** cuando hay restricciones locales que permiten descartar prefijos temprano, y como solución general y segura si no se encuentra una regla greedy. Es fácil de adaptar si cambian las restricciones.
 - **Limitaciones:** peor caso exponencial y recursión profunda, no escala a 2.000.000 de baldosas.
-- **Comparación:** supera a la [fuerza bruta](reconstruyendo-la-vereda-fuerza-bruta.md) porque poda prefijos inválidos en vez de enumerar todo (`O(2^k)` frente a `O(k · 3^k)`). Pierde frente al [greedy](reconstruyendo-la-vereda-greedy.md), que resuelve en `O(n)` sin explorar alternativas, aunque el backtracking aporta una corrección más fácil de justificar.
+- **Comparación:** supera a [[reconstruyendo-la-vereda-fuerza-bruta]] porque poda prefijos inválidos en vez de enumerar todo ($O(2^k)$ frente a $O(k \cdot 3^k)$). Pierde frente a [[reconstruyendo-la-vereda-greedy]], que resuelve en $O(n)$ sin explorar alternativas, aunque el backtracking aporta una corrección más fácil de justificar.

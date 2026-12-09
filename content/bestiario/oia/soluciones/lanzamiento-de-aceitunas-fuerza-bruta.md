@@ -1,11 +1,11 @@
 ---
-title: Lanzamiento de aceitunas - Fuerza bruta
+title: 'OIA2018 - Lanzamiento de aceitunas - Fuerza Bruta'
 tags:
   - oia
   - solucion
 ---
 
-[[lanzamiento-de-aceitunas|Volver al enunciado]]
+Volver a [[lanzamiento-de-aceitunas]].
 
 ## Técnicas utilizadas
 
@@ -15,7 +15,7 @@ Usamos **fuerza bruta** para evaluar cada intervalo de distancias. Para cada ini
 
 Mové un borde del aro y observá cómo entran o salen juntos todos los tiros que comparten un radio. Al ordenar las distancias, los dos bordes delimitan un bloque de grupos consecutivos. <a id="visualizacion-aro" href="static/aceitunas-aro/#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
 
-Registramos el aporte neto de cada radio en el [[map|mapa]] `difs`, con `distCuad` como clave. En Python usamos un `dict`, implementado con una [[hash table|tabla hash]]. Ordenamos las claves en el [[array|vector]] `radiosCuad` para que cada aro que cuenta tiros corresponda a un intervalo de índices consecutivos.
+Registramos el aporte neto de cada radio en el mapa ([[map]]) `difs`, con `distCuad` como clave. En Python usamos un `dict`, implementado con una tabla hash ([[hash table]]). Ordenamos las claves en el vector ([[array]]) `radiosCuad` para que cada aro que cuenta tiros corresponda a un intervalo de índices consecutivos.
 
 ### Recorrer los rangos por inicio
 
@@ -85,7 +85,7 @@ Entrá en **Simulación** y usá **Siguiente paso** para ejecutar una instrucci�
 |     6 | `2, 1`                                                     |                       2 | `[1, 3]`        |
 |     7 | `-1`                                                       |                       2 | `[1, 3]`        |
 
-Con `ini = 1`, arrancamos con cero y sumamos los aportes 1, 0 y 1 para `fin = 1`, `2` y `3`. El rango `[1, 3]` alcanza una suma de 2. Para elegir el menor radio interior, tomamos el primer entero a la derecha del cuadrado anterior, `radiosCuad[0] + 1 = 6`. Ese borde excluye el grupo de clave 5 y conserva el de clave 37. El borde exterior es `radiosCuad[3] = 90`. [[lanzamiento-de-aceitunas#Elegir y reconstruir el aro|Reconstrucción de los radios]]
+Con `ini = 1`, arrancamos con cero y sumamos los aportes 1, 0 y 1 para `fin = 1`, `2` y `3`. El rango `[1, 3]` alcanza una suma de 2. Para elegir el menor radio interior, tomamos el primer entero a la derecha del cuadrado anterior, `radiosCuad[0] + 1 = 6`. Ese borde excluye el grupo de clave 5 y conserva el de clave 37. El borde exterior es `radiosCuad[3] = 90`. Reconstrucción de los radios ([[lanzamiento-de-aceitunas#Elegir y reconstruir el aro]])
 
 ## Complejidad
 
@@ -95,7 +95,7 @@ Con `ini = 1`, arrancamos con cero y sumamos los aportes 1, 0 y 1 para `fin = 1`
 
 ## Cuándo usar esta técnica
 
-La enumeración permite inspeccionar todos los candidatos y sirve para validar otra implementación con instancias chicas. También resulta viable con muchos tiros si caen en pocas circunferencias. Cuando cada tiro tiene una distancia distinta, $100\,000$ grupos generan más de cinco mil millones de intervalos. Si la fuerza bruta excede el límite de tiempo, podemos usar [[lanzamiento-de-aceitunas-greedy|Kadane]], cuya solución completa toma $O(N\log N)$ en tiempo esperado, incluido el ordenamiento.
+La enumeración permite inspeccionar todos los candidatos y sirve para validar otra implementación con instancias chicas. También resulta viable con muchos tiros si caen en pocas circunferencias. Cuando cada tiro tiene una distancia distinta, $100\,000$ grupos generan más de cinco mil millones de intervalos. Si la fuerza bruta excede el límite de tiempo, podemos usar Kadane ([[lanzamiento-de-aceitunas-greedy]]), cuya solución completa toma $O(N\log N)$ en tiempo esperado, incluido el ordenamiento.
 
 ## Visualizaciones
 

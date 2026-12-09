@@ -1,5 +1,5 @@
 ---
-title: 'Elección del mejor barrio - Fuerza Bruta'
+title: 'OIA2008 - Elección del mejor barrio - Fuerza Bruta'
 tags:
   - oia
   - solucion
@@ -73,7 +73,7 @@ if __name__ == "__main__":
 
 ## Traza de ejemplo
 
-Usamos la instancia del [[eleccion-del-mejor-barrio#Ejemplo acotado|ejemplo acotado]]: cuadrícula de 5 × 4, A = (1, 1) con v = 0, B = (4, 4) con v = 2, y cuadras cortadas entre (3, 2)–(4, 2) y entre (3, 4)–(4, 4).
+Usamos la instancia del ejemplo acotado ([[eleccion-del-mejor-barrio#Ejemplo acotado]]): cuadrícula de $5 \times 4$, A = (1, 1) con v = 0, B = (4, 4) con v = 2, y cuadras cortadas entre (3, 2)–(4, 2) y entre (3, 4)–(4, 4).
 
 **Primera iteración: BFS desde A.** Ningún corte alarga un camino desde A, así que las distancias coinciden con la distancia Manhattan. Como `molestia` está vacío, queda igual a `d − 0`:
 
@@ -123,9 +123,9 @@ Con las cotas del problema son $10^5 \cdot 10^6 = 10^{11}$ operaciones: **inviab
 
 **Tiempos medidos.** Con este código en Python 3.12, sobre ciudades generadas al azar (intensidades entre 0 y 1000 y cuadras cortadas al azar):
 
-- 100 × 100 con K = 100: 2,3 s.
-- 100 × 100 con K = 1000: 23,8 s. Diez veces más tumultuosas, diez veces más tiempo, como predice $O(K \cdot M \cdot N)$.
-- 1000 × 1000: cada BFS tarda unos 3 s, así que con K = 100.000 serían unos 3,5 días.
+- $100 \times 100$ con $K = 100$: 2,3 s.
+- $100 \times 100$ con $K = 1000$: 23,8 s. Diez veces más tumultuosas, diez veces más tiempo, como predice $O(K \cdot M \cdot N)$.
+- $1000 \times 1000$: cada BFS tarda unos 3 s, así que con $K = 100\,000$ serían unos 3,5 días.
 
 Los valores exactos dependen de la máquina, pero la proporción entre ellos no.
 
@@ -150,7 +150,7 @@ El diccionario `molestia` y el `dist` del BFS en curso tienen a lo sumo una entr
 
 ## Comparación con la solución greedy
 
-La [[eleccion-del-mejor-barrio-greedy|solución greedy]] (Dijkstra con varios orígenes) evita repetir el recorrido: pone todas las tumultuosas en una cola de prioridad desde el principio, cada una con valor inicial $-v$, y fija cada esquina una sola vez. Su costo es $O((M \cdot N + K) \log(M \cdot N + K))$, independiente de cuántas tumultuosas haya más allá de insertarlas.
+La solución greedy ([[eleccion-del-mejor-barrio-greedy]]), un Dijkstra con varios orígenes, evita repetir el recorrido: pone todas las tumultuosas en una cola de prioridad desde el principio, cada una con valor inicial $-v$, y fija cada esquina una sola vez. Su costo es $O((M \cdot N + K) \log(M \cdot N + K))$, independiente de cuántas tumultuosas haya más allá de insertarlas.
 
 | | Fuerza bruta | Greedy (Dijkstra multi-origen) |
 |:--|:--|:--|

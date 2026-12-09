@@ -1,6 +1,11 @@
-# Reconstruyendo la vereda - Fuerza bruta
+---
+title: 'OIA2017 - Reconstruyendo la vereda - Fuerza Bruta'
+tags:
+  - oia
+  - solucion
+---
 
-<- Volver a la [descripción del problema](../reconstruyendo-la-vereda.md)
+Volver a [[reconstruyendo-la-vereda]].
 
 ## Técnicas utilizadas
 
@@ -8,7 +13,7 @@
 
 ## Idea de la solución
 
-Si el hueco tiene largo `k`, cada candidato es una cadena de `k` letras sobre `{B, G, N}`. Se recorren todas (`3^k`) y para cada una se verifica:
+Si el hueco tiene largo `k`, cada candidato es una cadena de `k` letras sobre `{B, G, N}`. Se recorren todas ($3^k$) y para cada una se verifica:
 
 1. que tenga exactamente `B`, `G` y `N` letras de cada color.
 2. que, al pegarla en el hueco, no queden dos letras contiguas iguales (incluyendo los vecinos de los bordes).
@@ -39,9 +44,9 @@ def vereda(B, G, N, baldosas):
 
 ## Traza de ejemplo
 
-Entrada: `2 2 2` y `BGRRRRRRBNGB`. Hueco: posiciones 2 a 7, `k = 6`, `i = 2`, `j = 8`.
+Entrada: `2 2 2` y `BGRRRRRRBNGB`. Hueco: posiciones 2 a 7, $k = 6$, $i = 2$, $j = 8$.
 
-- Se generan las `3^6 = 729` cadenas en orden lexicográfico (`B < G < N`).
+- Se generan las $3^6 = 729$ cadenas en orden lexicográfico (`B < G < N`).
 - Solo `6!/(2!·2!·2!) = 90` tienen los conteos correctos; las demás se descartan en el primer `if`.
 - Entre esas 90, `BBGGNN` (y todas las que empiezan con `BB`) falla por `BB`; `BGBGNN` falla por `NN`.
 - `BGBNGN` es la primera que pasa: queda `BGBGBNGNBNGB`, sin repetidos contiguos. Se devuelve.
@@ -50,14 +55,14 @@ Entrada: `2 2 2` y `BGRRRRRRBNGB`. Hueco: posiciones 2 a 7, `k = 6`, `i = 2`, `j
 
 ## Complejidad
 
-- **Tiempo:** `O(k · 3^k)`. Hay `3^k` candidatos y verificar cada uno cuesta `O(k)`. Con `k` hasta 2.000.000 es inviable. En la práctica sirve para `k` de hasta unos 15.
-- **Espacio:** `O(k)` adicional, porque `product` genera los candidatos de a uno y solo se guarda el actual (más el resultado final, de largo `n`).
+- **Tiempo:** $O(k \cdot 3^k)$. Hay $3^k$ candidatos y verificar cada uno cuesta $O(k)$. Con `k` hasta 2.000.000 es inviable. En la práctica sirve para `k` de hasta unos 15.
+- **Espacio:** $O(k)$ adicional, porque `product` genera los candidatos de a uno y solo se guarda el actual (más el resultado final, de largo `n`).
 
 ## Cuándo usar esta técnica
 
 - **Favorable:** tramos muy chicos, o como **verificador** para comprobar otra solución sobre muchas entradas pequeñas. Es difícil que tenga errores, así que sirve de referencia.
 - **Limitaciones:** el crecimiento exponencial la descarta para las entradas grandes.
-- **Comparación:** el [backtracking](reconstruyendo-la-vereda-backtracking.md) poda prefijos inválidos y baja a `O(2^k)` en el peor caso. La [solución greedy](reconstruyendo-la-vereda-greedy.md) resuelve el mismo problema en `O(k)`. Fuerza bruta solo gana en simplicidad y en que su corrección es evidente.
+- **Comparación:** [[reconstruyendo-la-vereda-backtracking]] poda prefijos inválidos y baja a $O(2^k)$ en el peor caso. [[reconstruyendo-la-vereda-greedy]] resuelve el mismo problema en $O(k)$. Fuerza bruta solo gana en simplicidad y en que su corrección es evidente.
 
 ## Referencias
 

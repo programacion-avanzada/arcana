@@ -57,7 +57,7 @@ Por ser completo, el árbol se guarda en un [[array]] recorriéndolo por niveles
 
 Si el `20` bajara por el `15` en lugar del `7`, el `15` quedaría como padre del `7` y se rompería la propiedad.
 
-[[heap.htm|Ver la animación paso a paso]]
+Ver la animación paso a paso ([[heap.htm]])
 
 ### Complejidad
 

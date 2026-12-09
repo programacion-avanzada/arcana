@@ -3,12 +3,14 @@ title: El Destierro del Horror Mayor
 tags:
   - heaps
   - desafio
+  - resuelto
 ---
-**Dificultad:** ★★☆☆☆
+
+### Dificultad: ★★☆☆☆
 
 Cuando se acerca el amanecer, la Orden debe enfrentar a la amenaza más peligrosa registrada hasta el momento y desterrarla, para que la Torre pueda respirar un día más. Pero el Registro no puede quedar vacío en su cima: algo debe ocupar ese lugar, y ese algo tiene que abrirse paso hacia abajo hasta encontrar su verdadero sitio.
 
-**Enunciado**
+### Enunciado
 
 1. Describir en palabras el algoritmo de extracción del máximo (`extract-max`): qué se hace con el último elemento del arreglo y cómo se restaura la propiedad de montículo mediante descenso (*sift-down* / *heapify-down*).
 2. Trazar a mano `extract-max` sobre el montículo `[30, 21, 15, 4, 8, 12, 9]`, mostrando el arreglo completo después de cada paso del descenso.
@@ -59,11 +61,11 @@ Un montículo binario con $n$ elementos es un árbol binario casi completo, por 
 
 $$h = \lfloor \log_2 n \rfloor$$
 
-- Análisis del descenso (peor caso — O(log n)): extraer la raíz y subir el último elemento toma tiempo constante $O(1)$. Luego, durante `sift-down`, en cada nivel del árbol se realizan a lo sumo $2$ comparaciones (para hallar el mayor de los hijos y compararlo con el nodo) y $1$ intercambio, lo cual cuesta $O(1)$ por nivel. En el peor caso, el elemento que subió a la raíz debe descender desde el nivel $0$ hasta una hoja en el nivel más profundo, recorriendo como máximo $h$ aristas. Por lo tanto, la cantidad de pasos está acotada por la altura del árbol:
+- Análisis del descenso (peor caso, $O(\log n)$): extraer la raíz y subir el último elemento toma tiempo constante $O(1)$. Luego, durante `sift-down`, en cada nivel del árbol se realizan a lo sumo $2$ comparaciones (para hallar el mayor de los hijos y compararlo con el nodo) y $1$ intercambio, lo cual cuesta $O(1)$ por nivel. En el peor caso, el elemento que subió a la raíz debe descender desde el nivel $0$ hasta una hoja en el nivel más profundo, recorriendo como máximo $h$ aristas. Por lo tanto, la cantidad de pasos está acotada por la altura del árbol:
 
   $$T(n) = O(h) = O(\log n)$$
 
-- Mejor caso — $O(1)$: si el elemento movido a la raíz ya es mayor o igual que sus dos hijos directos, el descenso termina tras la primera comparación sin hacer intercambios.
+- Mejor caso ($O(1)$): si el elemento movido a la raíz ya es mayor o igual que sus dos hijos directos, el descenso termina tras la primera comparación sin hacer intercambios.
 
 ### 4. Tabla de complejidad de operaciones
 
@@ -78,23 +80,23 @@ Considerando una colección de $n$ elementos y asumiendo en el segundo caso un a
 ### Justificación de cada celda
 
 - Arreglo sin ordenar:
-  - Encontrar el máximo — $O(n)$: al no haber ningún criterio de orden, es obligatorio inspeccionar los $n$ elementos para asegurar cuál es el mayor.
-  - Insertar — $O(1)$ amortizado: basta con agregar el nuevo elemento al final del arreglo dinámico.
-  - Extraer el máximo — $O(n)$: requiere $O(n)$ para buscar la posición del máximo; luego se puede eliminar en $O(1)$ sobrescribiéndolo con el último elemento (o en $O(n)$ si se desplazan los restantes), dominando el costo lineal $O(n)$ de la búsqueda.
+  - Encontrar el máximo ($O(n)$): al no haber ningún criterio de orden, es obligatorio inspeccionar los $n$ elementos para asegurar cuál es el mayor.
+  - Insertar ($O(1)$ amortizado): basta con agregar el nuevo elemento al final del arreglo dinámico.
+  - Extraer el máximo ($O(n)$): requiere $O(n)$ para buscar la posición del máximo; luego se puede eliminar en $O(1)$ sobrescribiéndolo con el último elemento (o en $O(n)$ si se desplazan los restantes), dominando el costo lineal $O(n)$ de la búsqueda.
 - Arreglo ordenado (ascendente):
-  - Encontrar el máximo — $O(1)$: el elemento mayor siempre está en la última posición (`arreglo[n - 1]`).
-  - Insertar — $O(n)$: aunque se puede encontrar su posición con búsqueda binaria en $O(\log n)$, es necesario desplazar en el peor caso hasta $n$ elementos hacia la derecha para abrir espacio y mantener el orden.
-  - Extraer el máximo — $O(1)$: como el máximo está al final del arreglo, alcanza con devolverlo y decrementar el tamaño lógico sin desplazar elementos. (Nota: si estuviera ordenado de forma descendente con el máximo en el índice $0$, consultar sería $O(1)$ pero extraer costaría $O(n)$ por el corrimiento).
+  - Encontrar el máximo ($O(1)$): el elemento mayor siempre está en la última posición (`arreglo[n - 1]`).
+  - Insertar ($O(n)$): aunque se puede encontrar su posición con búsqueda binaria en $O(\log n)$, es necesario desplazar en el peor caso hasta $n$ elementos hacia la derecha para abrir espacio y mantener el orden.
+  - Extraer el máximo ($O(1)$): como el máximo está al final del arreglo, alcanza con devolverlo y decrementar el tamaño lógico sin desplazar elementos. (Nota: si estuviera ordenado de forma descendente con el máximo en el índice $0$, consultar sería $O(1)$ pero extraer costaría $O(n)$ por el corrimiento).
 - Montículo (`max-heap`):
-  - Encontrar el máximo — $O(1)$: la propiedad de montículo garantiza que el máximo siempre está en la raíz (`arreglo[0]`).
-  - Insertar — $O(\log n)$: se inserta al final en $O(1)$ y se restaura el orden subiendo por los ancestros (`sift-up`) a lo sumo $h = \lfloor \log_2 n \rfloor$ niveles.
-  - Extraer el máximo — $O(\log n)$: se reemplaza la raíz con el último elemento en $O(1)$ y se restaura el orden bajando (`sift-down`) a lo sumo $h = \lfloor \log_2 n \rfloor$ niveles.
+  - Encontrar el máximo ($O(1)$): la propiedad de montículo garantiza que el máximo siempre está en la raíz (`arreglo[0]`).
+  - Insertar ($O(\log n)$): se inserta al final en $O(1)$ y se restaura el orden subiendo por los ancestros (`sift-up`) a lo sumo $h = \lfloor \log_2 n \rfloor$ niveles.
+  - Extraer el máximo ($O(\log n)$): se reemplaza la raíz con el último elemento en $O(1)$ y se restaura el orden bajando (`sift-down`) a lo sumo $h = \lfloor \log_2 n \rfloor$ niveles.
 
 ### 5. Reflexión: encontrar la amenaza más peligrosa una sola vez
 
 No, el montículo no sería la mejor estructura si solo se necesita encontrar el máximo una única vez sin insertar ni extraer después.
 
-- Por qué: construir un montículo desde cero (heapify / build-max-heap) toma tiempo $O(n)$ (y si se insertara uno por uno, O(n log n)). Para obtener el máximo una sola vez, bastaría con hacer un único recorrido lineal sobre los datos sin ordenar en tiempo $O(n)$ y con espacio adicional $O(1)$, ahorrándose el trabajo de estructurar todo el montículo.
+- Por qué: construir un montículo desde cero (heapify / build-max-heap) toma tiempo $O(n)$ (y si se insertara uno por uno, $O(n \log n)$). Para obtener el máximo una sola vez, bastaría con hacer un único recorrido lineal sobre los datos sin ordenar en tiempo $O(n)$ y con espacio adicional $O(1)$, ahorrándose el trabajo de estructurar todo el montículo.
 - Cuándo sí conviene el montículo: cuando hay múltiples consultas/extracciones mezcladas con inserciones a lo largo del tiempo, donde mantener un arreglo totalmente ordenado es demasiado caro al insertar y un arreglo sin ordenar es demasiado caro al extraer.
 
 </details>

@@ -9,7 +9,7 @@ Volver al enunciado: [[creando-un-emporio]]
 
 ## Técnicas utilizadas
 
-Búsqueda por [[fuerza bruta]]: se enumeran **todos** los subconjuntos posibles de rutas (representados como máscaras de bits) y para cada uno se verifica si cumple la condición (dejar el pueblo conectado) y cuánto gana. Para verificar la conectividad se usa un [[union-find]] (conjuntos disjuntos), guardado en un [[array]] `padre`; las rutas del subconjunto se acumulan en un [[dynamic array]].
+Búsqueda por fuerza bruta: se enumeran **todos** los subconjuntos posibles de rutas (representados como máscaras de bits) y para cada uno se verifica si cumple la condición (dejar el pueblo conectado) y cuánto gana. Para verificar la conectividad se usa un [[union-find]] (conjuntos disjuntos), guardado en un [[array]] `padre`; las rutas del subconjunto se acumulan en un [[dynamic array]].
 
 ## Idea de la solución
 
@@ -55,16 +55,16 @@ def emporio(P, a, b, t, d, m):
 
 ## Traza de ejemplo
 
-Con la instancia del [[creando-un-emporio|enunciado]] hay $2^7 = 128$ máscaras. Ganancias netas: $g = [2, 3, 3, 1, -1, -2, 4]$.
+Con la instancia del enunciado ([[creando-un-emporio]]) hay $2^7 = 128$ máscaras. Ganancias netas: $g = [2, 3, 3, 1, -1, -2, 4]$.
 
 Algunas máscaras representativas (el bit de la derecha es la ruta 0):
 
 | Máscara | Rutas elegidas | Ganancia | Componentes | ¿Válida? | Mejor hasta ahora |
 |---|---|:---:|:---:|:---:|:---:|
-| `0000000` | — | 0 | 6 | ✗ | — |
-| `0000111` | 0, 1, 2 | 8 | 4 | ✗ | — |
-| `0001111` | 0, 1, 2, 3 | 9 | 3 | ✗ | — |
-| `1001111` | 0, 1, 2, 3, 6 | 13 | 2 | ✗ (faltan los triángulos unidos) | — |
+| `0000000` | N/A | 0 | 6 | ✗ | N/A |
+| `0000111` | 0, 1, 2 | 8 | 4 | ✗ | N/A |
+| `0001111` | 0, 1, 2, 3 | 9 | 3 | ✗ | N/A |
+| `1001111` | 0, 1, 2, 3, 6 | 13 | 2 | ✗ (faltan los triángulos unidos) | N/A |
 | ... | ... | ... | ... | ... | ... |
 | `0101011` | 0, 1, 3, 5 | 4 | 2 | ✗ (5 queda aislado) | ... |
 | `1101011` | 0, 1, 3, 5, 6 | 8 | 1 | ✓ | 8 |
@@ -98,7 +98,7 @@ $O(P + R)$: el union-find ocupa $O(P)$ y el arreglo de ganancias y la lista de r
 
 ## Comparación con la solución greedy
 
-La [[creando-un-emporio-greedy|solución greedy]] aprovecha dos propiedades que la fuerza bruta ignora: que las rutas con ganancia positiva siempre conviene tomarlas, y que para conectar lo que falta alcanza con elegir, de mayor a menor ganancia, las rutas que unen componentes distintas. Eso baja la complejidad de $O(2^R \cdot (R+P))$ a $O(R \log R)$ y resuelve todas las subtareas.
+La solución greedy ([[creando-un-emporio-greedy]]) aprovecha dos propiedades que la fuerza bruta ignora: que las rutas con ganancia positiva siempre conviene tomarlas, y que para conectar lo que falta alcanza con elegir, de mayor a menor ganancia, las rutas que unen componentes distintas. Eso baja la complejidad de $O(2^R \cdot (R+P))$ a $O(R \log R)$ y resuelve todas las subtareas.
 
 La fuerza bruta no necesita ninguna demostración de correctitud: explora todo. El greedy sí la necesita (un argumento de intercambio), y por eso la fuerza bruta es valiosa como verificador.
 

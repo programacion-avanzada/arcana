@@ -1,5 +1,5 @@
 ---
-title: "LeetCode1739 - Building Boxes - División y conquista"
+title: "LeetCode1739 - Building Boxes - División y Conquista"
 tags:
   - leetcode
   - solucion

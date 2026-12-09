@@ -1,5 +1,5 @@
 ---
-title: 'OIA - Vuelo amoroso - Programación Dinámica'
+title: 'OIA2009 - Vuelo amoroso - Programación Dinámica'
 tags:
   - oia
   - solucion
@@ -13,7 +13,7 @@ Solución por programación dinámica (bottom-up) para [[vuelo-amoroso]].
 
 ## Idea de la solución
 
-El árbol de la [[vuelo-amoroso-fuerza-bruta|fuerza bruta]] muestra que muchos vuelos distintos llegan a la misma altura en la misma medición. A partir de ahí todos tienen exactamente las mismas opciones futuras, así que solo importa el que llegó con **menor distancia acumulada**. El estado del problema queda definido por dos datos:
+El árbol de la fuerza bruta ([[vuelo-amoroso-fuerza-bruta]]) muestra que muchos vuelos distintos llegan a la misma altura en la misma medición. A partir de ahí todos tienen exactamente las mismas opciones futuras, así que solo importa el que llegó con **menor distancia acumulada**. El estado del problema queda definido por dos datos:
 
 - $t$: cuántas mediciones ya pasaron.
 - $h$: a qué altura está el pajarito en ese momento.
@@ -31,7 +31,7 @@ Al terminar, la respuesta es la mejor celda de la última medición. Para obtene
 | 3. Caso base       | ¿Qué se responde sin recursión?                           | `dist[0][0] = 0` (los dos salen del piso); el resto de la medición 0 vale ∞; los vecinos no factibles (h < 0 o h > 300) valen ∞ |
 | 4. Orden           | ¿De qué depende cada valor? → memo o tabla                | cada medición depende solo de la anterior: se llena la tabla medición por medición, de t = 1 a t = n |
 | 5. Respuesta       | ¿Qué celda resuelve el original? (+ reconstruir)          | el mínimo de `dist[n][h]` entre todas las alturas, y el recorrido hacia atrás desde esa celda |
-| 6. Complejidad     | (# subproblemas) × (costo de decidir)                     | (n+1) × 301 × O(1) = **O(n · H)**, con H = 301 alturas |
+| 6. Complejidad     | (# subproblemas) × (costo de decidir)                     | $(n+1) \times 301 \times O(1) = O(n \cdot H)$, con $H = 301$ alturas |
 
 ### Recurrencia
 
@@ -122,7 +122,7 @@ t = 4 (a = 6)   dist[4][0] = |0-6| + dist[3][1]                  = 6 + 5       =
                 dist[4][4] = |4-6| + min(dist[3][3], dist[3][5]) = 2 + min(3, ∞) = 5
 ```
 
-Comparado con el [[vuelo-amoroso-fuerza-bruta#Traza de ejemplo|árbol de la fuerza bruta]]: el estado (3, 1) aparecía dos veces, con 5 y 7, y la tabla guarda solo el 5. El estado (4, 2) aparecía tres veces, con 7, 9 y 11, y la tabla guarda solo el 7. Cada estado se calcula una única vez.
+Comparado con el árbol de la fuerza bruta ([[vuelo-amoroso-fuerza-bruta#Traza de ejemplo]]): el estado (3, 1) aparecía dos veces, con 5 y 7, y la tabla guarda solo el 5. El estado (4, 2) aparecía tres veces, con 7, 9 y 11, y la tabla guarda solo el 7. Cada estado se calcula una única vez.
 
 La tabla completa, con el recorrido óptimo resaltado (se muestran solo las alturas 0 a 13: con 13 mediciones el pajarito no puede subir más, así que el resto de las filas queda en ∞):
 
@@ -193,7 +193,7 @@ $O(n \cdot H)$ para la tabla completa, que hace falta para reconstruir el recorr
 
 La fuerza bruta solo gana en memoria cuando se pide el recorrido: $O(n)$ contra $O(n \cdot H)$. Pero esa ventaja no sirve de nada, porque su tiempo exponencial la deja fuera de juego mucho antes de que la memoria de la PD sea un problema. La PD gana en cualquier instancia que no sea trivial, porque convierte un problema exponencial en uno lineal en $n$. La fuerza bruta queda como herramienta de verificación: en instancias chicas, ambas soluciones tienen que dar la misma distancia.
 
-## Comparación con [[vuelo-amoroso-greedy|greedy]]
+## Comparación con [[vuelo-amoroso-greedy]]
 
 La solución greedy también es lineal en $n$ y usa menos memoria ($O(1)$ si no guarda el recorrido), pero decide mirando solo la medición actual y no garantiza el óptimo: en el ejemplo da 25 en lugar de 23. La programación dinámica, en cambio, considera para cada estado las dos formas de llegar y se queda con la mejor, sin decidir antes de tiempo. Como en este problema todo el vuelo de la pájara se conoce de antemano y la PD entra holgada en tiempo, es la técnica adecuada. Greedy solo tendría sentido si las mediciones llegaran de a una.
 

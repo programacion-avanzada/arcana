@@ -1,6 +1,7 @@
 ---
-title: Multicast
+title: 'OIA2002 - Multicast'
 tags:
+  - oia
   - bestia
 ---
 ## Nombre y enunciado
@@ -13,7 +14,7 @@ Los mensajes normales tienen un origen y un destino, y se los denomina unicast. 
 
 **Problema**: Dada una red de computadoras conectadas entre sí mediante enlaces, determinar el menor costo posible para enviar un mensaje desde una computadora origen hacia un conjunto determinado de computadoras destino.
 
-[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a02n3p3.pdf)
+[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a02n3p3.pdf): Certamen Nacional OIA 2002, Nivel 3, Problema 3.
 
 ---
 ## Intuición
@@ -74,7 +75,7 @@ De esta forma, el costo total = 6 + 2 + 1 = 9.
 ---
 ## Por dónde empezar
 
-Una primera aproximación razonable es **fuerza bruta**: modelar la red como un [[grimorio/data-structures/graph|grafo]] con pesos y probar todos los $2^M$ subconjuntos posibles de enlaces. Luego, usando solo las aristas activas de ese subconjunto, calcular las distancias desde el origen `O` y quedarse con el subconjunto más barato que permita llegar a cada destino **con su distancia mínima real** (la calculada con todos los enlaces). No alcanza con que los destinos sean alcanzables: eso permitiría caminos más largos que el ruteo no usaría.
+Una primera aproximación razonable es **fuerza bruta**: modelar la red como un grafo ([[graph]]) con pesos y probar todos los $2^M$ subconjuntos posibles de enlaces. Luego, usando solo las aristas activas de ese subconjunto, calcular las distancias desde el origen `O` y quedarse con el subconjunto más barato que permita llegar a cada destino **con su distancia mínima real** (la calculada con todos los enlaces). No alcanza con que los destinos sean alcanzables: eso permitiría caminos más largos que el ruteo no usaría.
 
 El siguiente paso es usar el algoritmo de Dijkstra desde el origen, guardando no solo la distancia sino también el predecesor de cada nodo. Los predecesores forman un árbol de caminos mínimos (SPT); el costo del multicast es la suma de las aristas de ese árbol que llevan a algún destino, contando cada enlace una sola vez. Además, hay que decidir qué hacer con los empates: si un nodo se alcanza con la misma distancia por dos caminos, el predecesor elegido cambia el resultado. En la solución **greedy** desempatamos por la última arista más barata, y analizamos cuándo eso no alcanza.
 

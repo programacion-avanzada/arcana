@@ -1,4 +1,9 @@
-# Reconstruyendo la vereda (único tramo)
+---
+title: 'OIA2017 - Reconstruyendo la vereda (único tramo)'
+tags:
+  - oia
+  - bestia
+---
 
 ## Nombre y enunciado
 
@@ -8,7 +13,7 @@ Para tender cables subterráneos hubo que remover varias baldosas, que se amonto
 
 **Modificación**: Se garantiza que todas las baldosas perdidas son consecutivas, es decir, forman un único tramo de la vereda. El resto del enunciado no cambia.
 
-[Enunciado original](https://www.oia.unsam.edu.ar/wp-content/uploads/2017/03/vereda.pdf) (Certamen Nacional de la Olimpíada Argentina de Informática 2017, Nivel 3, Problema 3 ("Reconstruyendo la vereda")).
+[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2017/03/vereda.pdf): Certamen Nacional OIA 2017, Nivel 3, Problema 3.
 ## Intuición
 
 A primera vista parece un problema de acomodar letras como se pueda, pero hay dos fuentes de dificultad:
@@ -66,6 +71,6 @@ Se puede chequear a mano: ninguna pareja contigua es igual, `G|B` y `N|B` en los
 
 ## Soluciones disponibles
 
-- [Solución por fuerza bruta](./soluciones/reconstruyendo-la-vereda-fuerza-bruta.md)
-- [Solución con backtracking](./soluciones/reconstruyendo-la-vereda-backtracking.md)
-- [Solución greedy (óptima)](./soluciones/reconstruyendo-la-vereda-greedy.md)
+- [[reconstruyendo-la-vereda-fuerza-bruta]]
+- [[reconstruyendo-la-vereda-backtracking]]
+- [[reconstruyendo-la-vereda-greedy]] (óptima)

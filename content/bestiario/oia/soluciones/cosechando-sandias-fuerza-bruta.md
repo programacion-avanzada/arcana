@@ -17,7 +17,7 @@ Solución por fuerza bruta para [[cosechando-sandias]].
 
 Una cosecha queda determinada por una decisión binaria para cada sandía. Eso forma un árbol binario de profundidad $N$. En el nivel $i$ se decide sobre la sandía $i$, la rama izquierda la cosecha y la derecha la deja. Cada una de las $2^N$ hojas es un subconjunto distinto de sandías.
 
-La función `Explorar(i)` construye ese árbol. Mantiene en `elegidas`, un [[dynamic array|arreglo dinámico]] usado como pila (se agrega y se quita al final), los índices de las sandías cosechadas en el camino actual desde la raíz. Al llegar a una hoja ($i > N$) ya se decidió sobre todas las sandías, y recién entonces se verifica que el candidato cumpla dos condiciones.
+La función `Explorar(i)` construye ese árbol. Mantiene en `elegidas`, un arreglo dinámico ([[dynamic array]]) usado como pila (se agrega y se quita al final), los índices de las sandías cosechadas en el camino actual desde la raíz. Al llegar a una hoja ($i > N$) ya se decidió sobre todas las sandías, y recién entonces se verifica que el candidato cumpla dos condiciones.
 
 1. La suma de pesos no supera $T$.
 2. Cada par de sandías elegidas consecutivas está a $D$ metros o más.
@@ -126,7 +126,7 @@ Con $N = 30$ ya son más de $10^9$ hojas, y con el máximo del enunciado ($N = 5
 
 $O(N)$ auxiliar.
 
-- La recursión tiene profundidad $N + 1$, así que la [[stack#Pila implícita en recursión|pila de llamadas]] guarda a lo sumo $N + 1$ marcos de tamaño constante.
+- La recursión tiene profundidad $N + 1$, así que la pila de llamadas ([[stack#Pila implícita en recursión]]) guarda a lo sumo $N + 1$ marcos de tamaño constante.
 - `elegidas` y `mejorConjunto` tienen a lo sumo $N$ elementos cada uno.
 
 A diferencia de otras implementaciones de fuerza bruta, no se almacenan todos los candidatos. Cada hoja se evalúa y se descarta en el momento.
@@ -146,7 +146,7 @@ A diferencia de otras implementaciones de fuerza bruta, no se almacenan todos lo
 
 ### Comparación con programación dinámica
 
-La [[cosechando-sandias-programacion-dinamica|solución por programación dinámica]] usa la misma decisión (cosechar o dejar la sandía $i$), pero en lugar de recorrer cada camino del árbol por separado, agrupa todos los caminos que llegan al mismo estado, "¿cuál es el mayor peso con las primeras $i$ sandías y capacidad $t$?". Hay solo $(N + 1)(T + 1)$ estados de ese tipo, y cada uno se resuelve una vez en tiempo constante, con un costo total de $O(N \cdot T)$.
+La solución por programación dinámica ([[cosechando-sandias-programacion-dinamica]]) usa la misma decisión (cosechar o dejar la sandía $i$), pero en lugar de recorrer cada camino del árbol por separado, agrupa todos los caminos que llegan al mismo estado, "¿cuál es el mayor peso con las primeras $i$ sandías y capacidad $t$?". Hay solo $(N + 1)(T + 1)$ estados de ese tipo, y cada uno se resuelve una vez en tiempo constante, con un costo total de $O(N \cdot T)$.
 
 | Criterio | Fuerza bruta | Programación dinámica |
 |----------|--------------|-----------------------|

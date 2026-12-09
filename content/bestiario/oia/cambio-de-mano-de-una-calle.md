@@ -1,3 +1,10 @@
+---
+title: 'OIA2013 - Cambio de mano de una calle'
+tags:
+  - oia
+  - bestia
+---
+
 ## Nombre y enunciado
 
 Un colectivo escolar recoge alumnos de un barrio lejano y viaja todas las mañanas hasta una escuela, eligiendo siempre el recorrido más corto posible. La ciudad se representa como un mapa de esquinas conectadas por calles de una sola mano con una distancia determinada.
@@ -10,7 +17,7 @@ Con el objetivo de reducir el tiempo de viaje matutino, el intendente ofrece cam
 2. La distancia mínima posible tras invertir el sentido de una única calle.
 3. El número identificador de la calle que conviene invertir para lograr dicha reducción (o indicar si no existe mejora posible).
 
-[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a13n3p3.pdf)
+[Problema original](https://www.oia.unsam.edu.ar/_media/prob/c3a13n3p3.pdf): Certamen Nacional OIA 2013, Nivel 3, Problema 3.
 
 ## Intuición
 El problema se puede interpretar a partir del caso de prueba dibujándolo para entender los caminos que se tienen en cuenta. Se considera que al invertir una calle, solo se puede reducir la distancia si el camino más corto luego de esa operación, pasa por esa calle invertida. Cualquier camino que no la use ya existía antes del cambio, así que no puede ser más corto que el recorrido original. Entonces, si la calle original es $u \to v$ y la invertimos a $v \to u$, el camino mejorado tiene 3 tramos:
@@ -37,7 +44,7 @@ Sea $G = (V, A)$ un grafo dirigido y ponderado, con $V = \{1, \dots, E\}$ las es
 - $d_G(x, y)$ es la longitud del camino más corto de $x$ a $y$ en $G$.
 - Para cada $i \in \{1, \dots, C\}$, el grafo $G_i$ es $G$ con la calle $a_i$ reemplazada por $(v_i, u_i, w_i)$.
 
-**Entrada:** 
+**Entrada:**
 - Se recibe el número de esquinas, el número de esquina donde parte el colectivo, y con el número de la esquina donde se ubica la escuela.
 - Hay C líneas _(correspondientes a la cantidad de calles)_ que describen el número de esquina de salida de la calle, la correspondiente a la llegada y la asignación de distancia entre ambas.
 

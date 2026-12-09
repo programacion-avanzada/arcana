@@ -1,5 +1,5 @@
 ---
-title: 'OIA 2006 - Movimientos de un Alfil - Fuerza Bruta'
+title: 'OIA2006 - Movimientos de un Alfil - Fuerza Bruta'
 tags:
   - oia
   - solucion
@@ -62,7 +62,7 @@ def fuerza_bruta(tablero, origen, destino):
 
 ## Traza de ejemplo
 
-Sobre el tablero de 4×4 de la descripción: inicio `(4, 2)`, destino `(2, 4)` y obstáculo en `(3, 3)`.
+Sobre el tablero de $4 \times 4$ de la descripción: inicio `(4, 2)`, destino `(2, 4)` y obstáculo en `(3, 3)`.
 
 ![Tablero de 4x4 con el recorrido óptimo del alfil](alfil-ejemplo.svg)
 
@@ -110,11 +110,11 @@ Lo que se mide al correrlo, de esquina a esquina en un tablero **sin obstáculos
 
 | Tablero | Llamadas recursivas |
 |---|---:|
-| 3×3 | 8 |
-| 4×4 | 110 |
-| 5×5 | 27.408 |
-| 6×6 | 27.341.862 (unos 40 s) |
-| 7×7 | no terminó en 9 minutos |
+| $3 \times 3$ | 8 |
+| $4 \times 4$ | 110 |
+| $5 \times 5$ | 27.408 |
+| $6 \times 6$ | 27.341.862 (unos 40 s) |
+| $7 \times 7$ | no terminó en 9 minutos |
 
 Paradójicamente, el tablero vacío es el peor caso: todo camino simple de un tablero con obstáculos también existe en el tablero vacío, así que sacar obstáculos solo agrega caminos para enumerar, aunque la respuesta sea siempre 1 o 2.
 
@@ -128,12 +128,12 @@ $O(L)$, que es $O(n^2)$: la profundidad máxima de la recursión (la pila de lla
 
 ### Favorable cuando
 
-- El tablero es muy chico (hasta 5×5; con 6×6 ya tarda unos 40 segundos) y se quiere una respuesta que sea **trivialmente correcta**, por ejemplo para verificar otra solución: así se probó la de [[alfil-branch-and-bound]] contra esta en miles de tableros aleatorios.
+- El tablero es muy chico (hasta $5 \times 5$; con $6 \times 6$ ya tarda unos 40 segundos) y se quiere una respuesta que sea **trivialmente correcta**, por ejemplo para verificar otra solución: así se probó la de [[alfil-branch-and-bound]] contra esta en miles de tableros aleatorios.
 - Se necesitan **todos** los caminos (por ejemplo, contarlos o listarlos), no solo el mínimo.
 
 ### Limitaciones
 
-- Inviable desde 7×7: el enunciado permite $n \le 1000$.
+- Inviable desde $7 \times 7$: el enunciado permite $n \le 1000$.
 - Hace muchísimo trabajo repetido: llega a la misma casilla por caminos distintos y vuelve a explorar todo lo que sigue desde ahí, aunque ya haya llegado antes con menos movimientos.
 - No aprovecha que se busca un **mínimo**: sigue explorando caminos que ya son más largos que la mejor solución conocida.
 
@@ -146,7 +146,7 @@ $O(L)$, que es $O(n^2)$: la profundidad máxima de la recursión (la pila de lla
 | Orden de exploración | En profundidad, en el orden en que aparecen los vecinos | Primero los estados más prometedores (menor cota) |
 | Caminos más largos que el mejor | Los explora igual | Los poda con la cota inferior |
 | Llegar a una casilla ya visitada con más movimientos | La explora de nuevo | La descarta (poda por dominancia) |
-| Ejemplo 4×4 | 10 llamadas, encuentra 4 antes que 3 | 3 casillas expandidas; el primer camino que encuentra ya es el óptimo |
+| Ejemplo $4 \times 4$ | 10 llamadas, encuentra 4 antes que 3 | 3 casillas expandidas; el primer camino que encuentra ya es el óptimo |
 | Peor caso | Exponencial | Polinomial: $O(n^3)$ |
 
 Agregarle a esta solución una sola línea, `if movidas >= mejor: return`, ya la convierte en un *backtracking* con poda. Branch and Bound va más allá: además de cortar, elige **qué** explorar primero.

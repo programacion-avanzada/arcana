@@ -1,8 +1,8 @@
 ---
-title: 'Nuevas Autopistas - OIA 2018'
+title: 'OIA2018 - Nuevas Autopistas'
 tags:
   - oia
-  - solucion
+  - bestia
 ---
 
 ## Enunciado
@@ -15,34 +15,36 @@ El ministro de transporte eligió tres presupuestos objetivos ($F_1, F_2, F_3$) 
 
 En caso afirmativo, además de indicar que es posible, se debe informar cuántas y cuáles autopistas **no** se construirán.
 
+[Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/04/nautopistas.pdf): Certamen Jurisdiccional OIA 2018, Nivel 3, Problema 4.
+
 ## Intuición
 
-A primera vista podría parecer un problema de *Subset Sum* (encontrar un subconjunto de autopistas que sume $F$), el cual es computacionalmente costoso en el caso general, combinado además con una restricción global de conectividad sobre grafos. Sin embargo, el problema se vuelve sumamente rico —y resoluble de forma eficiente— al observar la relación entre la cantidad de ciudades y de autopistas:
+A primera vista podría parecer un problema de *Subset Sum* (encontrar un subconjunto de autopistas que sume $F$), el cual es computacionalmente costoso en el caso general, combinado además con una restricción global de conectividad sobre grafos. Sin embargo, el problema se vuelve sumamente rico (y resoluble de forma eficiente) al observar la relación entre la cantidad de ciudades y de autopistas:
 
-* Para mantener conectadas $N$ ciudades se necesitan como mínimo $N - 1$ autopistas (un árbol generador). Como disponemos de $N + 1$ autopistas en total, a lo sumo podemos descartar $0$, $1$ o $2$ autopistas. Cualquier eliminación de $3$ o más autopistas desconectará inevitablemente el país.
-* No cualquier autopista es descartable, aquellas autopistas que actúan como *puentes* (único nexo hacia una ciudad o región) no pueden eliminarse nunca.
-* Dos autopistas pueden pertenecer a ciclos (y por ende ser eliminables por separado), pero si ambas forman parte exactamente del mismo tramo sin rutas alternativas, quitarlas juntas partirá el grafo en dos componentes desconectados.
+- Para mantener conectadas $N$ ciudades se necesitan como mínimo $N - 1$ autopistas (un árbol generador). Como disponemos de $N + 1$ autopistas en total, a lo sumo podemos descartar $0$, $1$ o $2$ autopistas. Cualquier eliminación de $3$ o más autopistas desconectará inevitablemente el país.
+- No cualquier autopista es descartable, aquellas autopistas que actúan como *puentes* (único nexo hacia una ciudad o región) no pueden eliminarse nunca.
+- Dos autopistas pueden pertenecer a ciclos (y por ende ser eliminables por separado), pero si ambas forman parte exactamente del mismo tramo sin rutas alternativas, quitarlas juntas partirá el grafo en dos componentes desconectados.
 
 ## Definición formal
 
 ### Entrada
-* Una primera línea con un entero $N$: la cantidad de ciudades, numeradas de $1$ a $N$.
-* $N + 1$ líneas siguientes, cada una con tres enteros $A, B, C$, que representan una autopista bidireccional entre las ciudades $A$ y $B$ ($A \neq B$) con costo de construcción $C$. Con la totalidad de las $N + 1$ autopistas el grafo es conexo.
-* Una última línea con tres enteros $F_1, F_2, F_3$: los tres costos totales deseados por el ministro (consultas independientes sobre el mismo grafo inicial).
+- Una primera línea con un entero $N$: la cantidad de ciudades, numeradas de $1$ a $N$.
+- $N + 1$ líneas siguientes, cada una con tres enteros $A, B, C$, que representan una autopista bidireccional entre las ciudades $A$ y $B$ ($A \neq B$) con costo de construcción $C$. Con la totalidad de las $N + 1$ autopistas el grafo es conexo.
+- Una última línea con tres enteros $F_1, F_2, F_3$: los tres costos totales deseados por el ministro (consultas independientes sobre el mismo grafo inicial).
 
 ### Restricciones
-* $3 \le N \le 2.000$
-* $1 \le A, B \le N$ (con $A \neq B$)
-* $1 \le C \le 100.000$
-* $2 \le F_1, F_2, F_3 \le 100.000.000$
+- $3 \le N \le 2.000$
+- $1 \le A, B \le N$ (con $A \neq B$)
+- $1 \le C \le 100.000$
+- $2 \le F_1, F_2, F_3 \le 100.000.000$
 
 ### Salida
 Para cada valor $F \in \{F_1, F_2, F_3\}$, en orden:
-* Imprimir una línea con `SI` si existe un subconjunto de autopistas que mantenga todas las ciudades conectadas y cuyos costos sumen exactamente $F$, o `NO` en caso contrario.
-* Si se imprimió `SI`:
-  * Imprimir una línea con un entero $K$ ($0 \le K \le 2$) indicando la cantidad de autopistas que **no** serán construidas.
-  * Imprimir $K$ líneas (ninguna si $K = 0$), cada una con dos enteros `A B` separados por un espacio, identificando los extremos de cada autopista descartada (es indistinto imprimir `A B` o `B A`). Si existen múltiples combinaciones válidas, cualquiera de ellas es aceptada.
- 
+- Imprimir una línea con `SI` si existe un subconjunto de autopistas que mantenga todas las ciudades conectadas y cuyos costos sumen exactamente $F$, o `NO` en caso contrario.
+- Si se imprimió `SI`:
+  - Imprimir una línea con un entero $K$ ($0 \le K \le 2$) indicando la cantidad de autopistas que **no** serán construidas.
+  - Imprimir $K$ líneas (ninguna si $K = 0$), cada una con dos enteros `A B` separados por un espacio, identificando los extremos de cada autopista descartada (es indistinto imprimir `A B` o `B A`). Si existen múltiples combinaciones válidas, cualquiera de ellas es aceptada.
+
 
 ## Ejemplo concreto
 
@@ -67,22 +69,22 @@ Para cada valor $F \in \{F_1, F_2, F_3\}$, en orden:
 $$S = 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28$$
 
 Analizamos la estructura de la red de $6$ ciudades:
-* La autopista `(3, 6)` de costo $6$ es el único acceso a la ciudad $6$ (es un puente), por lo que jamás puede eliminarse.
-* Entre las ciudades $2$ y $4$ convergen tres rutas alternativas sin aristas en común:
-  * **Ruta 1:** la autopista directa `(4, 2)` (costo $4$).
-  * **Ruta 2:** el paso por la ciudad $3$, formado por `(2, 3)` (costo $2$) y `(3, 4)` (costo $3$).
-  * **Ruta 3:** el arco exterior por las ciudades $1$ y $5$, formado por `(1, 2)` (costo $1$), `(1, 5)` (costo $7$) y `(4, 5)` (costo $5$).
-* Para no desconectar estas ciudades, podemos quitar $1$ autopista de cualquiera de las tres rutas, o bien $2$ autopistas **siempre que pertenezcan a rutas distintas**.
+- La autopista `(3, 6)` de costo $6$ es el único acceso a la ciudad $6$ (es un puente), por lo que jamás puede eliminarse.
+- Entre las ciudades $2$ y $4$ convergen tres rutas alternativas sin aristas en común:
+  - **Ruta 1:** la autopista directa `(4, 2)` (costo $4$).
+  - **Ruta 2:** el paso por la ciudad $3$, formado por `(2, 3)` (costo $2$) y `(3, 4)` (costo $3$).
+  - **Ruta 3:** el arco exterior por las ciudades $1$ y $5$, formado por `(1, 2)` (costo $1$), `(1, 5)` (costo $7$) y `(4, 5)` (costo $5$).
+- Para no desconectar estas ciudades, podemos quitar $1$ autopista de cualquiera de las tres rutas, o bien $2$ autopistas **siempre que pertenezcan a rutas distintas**.
 
 Evaluamos cada presupuesto $F$ buscando descartar autopistas que sumen el excedente $D = S - F = 28 - F$:
 
 1. **Para $F_1 = 21$:** necesitamos recortar $D = 28 - 21 = 7$.
-   * La autopista `(1, 5)` cuesta exactamente $7$ y pertenece a la Ruta 3 (no es puente). Al quitarla ($K = 1$), las $6$ autopistas restantes conectan todas las ciudades y suman $21$. *(Nota: también sería válido quitar $K = 2$ autopistas de rutas distintas que sumen $7$, como `(2, 3)` de costo $2$ y `(4, 5)` de costo $5$).*
+   - La autopista `(1, 5)` cuesta exactamente $7$ y pertenece a la Ruta 3 (no es puente). Al quitarla ($K = 1$), las $6$ autopistas restantes conectan todas las ciudades y suman $21$. *(Nota: también sería válido quitar $K = 2$ autopistas de rutas distintas que sumen $7$, como `(2, 3)` de costo $2$ y `(4, 5)` de costo $5$).*
 2. **Para $F_2 = 22$:** necesitamos recortar $D = 28 - 22 = 6$.
-   * Con $K = 1$: la única autopista de costo $6$ es `(3, 6)`, pero es puente y aislaría a la ciudad $6$. No sirve.
-   * Con $K = 2$: buscamos dos autopistas de rutas distintas que sumen $6$. Elegimos `(2, 3)` (costo $2$, Ruta 2) y `(4, 2)` (costo $4$, Ruta 1). Suman $2 + 4 = 6$ y las $5$ autopistas restantes forman un árbol que conecta las $6$ ciudades con costo $22$.
+   - Con $K = 1$: la única autopista de costo $6$ es `(3, 6)`, pero es puente y aislaría a la ciudad $6$. No sirve.
+   - Con $K = 2$: buscamos dos autopistas de rutas distintas que sumen $6$. Elegimos `(2, 3)` (costo $2$, Ruta 2) y `(4, 2)` (costo $4$, Ruta 1). Suman $2 + 4 = 6$ y las $5$ autopistas restantes forman un árbol que conecta las $6$ ciudades con costo $22$.
 3. **Para $F_3 = 30$:** necesitamos recortar $D = 28 - 30 = -2$.
-   * Como todos los costos son positivos y el máximo alcanzable construyendo todo es $28$, es imposible llegar a $30$.
+   - Como todos los costos son positivos y el máximo alcanzable construyendo todo es $28$, es imposible llegar a $30$.
 
 ### Salida correspondiente
 ```text

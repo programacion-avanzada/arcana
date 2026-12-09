@@ -1,11 +1,11 @@
 ---
-title: Lanzamiento de aceitunas - Greedy con Kadane
+title: 'OIA2018 - Lanzamiento de aceitunas - Greedy (Kadane)'
 tags:
   - oia
   - solucion
 ---
 
-[[lanzamiento-de-aceitunas|Volver al enunciado]]
+Volver a [[lanzamiento-de-aceitunas]].
 
 ## Técnicas utilizadas
 
@@ -17,7 +17,7 @@ Con el ejemplo cargado, dejá fijo el borde exterior y aumentá el radio interio
 
 ### Extender el rango o empezar de nuevo
 
-Armamos el [[array|vector]] `aportes` con los valores de `difs` en el orden de `radiosCuad`. Lo recorremos del radio más chico al más grande. Antes de procesar cada nuevo radio, `suma` guarda el puntaje del mejor rango que termina en el radio anterior e `inicio` guarda dónde empieza.
+Armamos el vector ([[array]]) `aportes` con los valores de `difs` en el orden de `radiosCuad`. Lo recorremos del radio más chico al más grande. Antes de procesar cada nuevo radio, `suma` guarda el puntaje del mejor rango que termina en el radio anterior e `inicio` guarda dónde empieza.
 
 Para encontrar el mejor rango que termina en `fin`, comparamos dos opciones.
 
@@ -105,7 +105,7 @@ En `fin = 1`, empezar con el aporte 1 da más que extender el rango anterior, qu
 
 ## Cuándo usar esta técnica
 
-Kadane es adecuado cuando hay que maximizar una suma aditiva en un intervalo consecutivo sin restricciones adicionales de ancho, como en este problema. El paso lineal permite trabajar con los $100\,000$ tiros de la consigna incluso cuando todas las distancias difieren. La [[lanzamiento-de-aceitunas-fuerza-bruta|fuerza bruta]] da una comprobación directa en casos chicos y es más fácil de adaptar si hay cambios.
+Kadane es adecuado cuando hay que maximizar una suma aditiva en un intervalo consecutivo sin restricciones adicionales de ancho, como en este problema. El paso lineal permite trabajar con los $100\,000$ tiros de la consigna incluso cuando todas las distancias difieren. La fuerza bruta ([[lanzamiento-de-aceitunas-fuerza-bruta]]) da una comprobación directa en casos chicos y es más fácil de adaptar si hay cambios.
 
 ## Visualizaciones
 

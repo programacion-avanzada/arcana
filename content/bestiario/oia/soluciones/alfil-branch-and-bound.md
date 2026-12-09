@@ -1,5 +1,5 @@
 ---
-title: 'OIA 2006 - Movimientos de un Alfil - Branch and Bound'
+title: 'OIA2006 - Movimientos de un Alfil - Branch and Bound'
 tags:
   - oia
   - solucion
@@ -85,7 +85,7 @@ def branch_and_bound(tablero, origen, destino):
 
 ## Traza de ejemplo
 
-Sobre el tablero de 4×4 de la descripción: inicio `(4, 2)`, destino `(2, 4)` y obstáculo en `(3, 3)`.
+Sobre el tablero de $4 \times 4$ de la descripción: inicio `(4, 2)`, destino `(2, 4)` y obstáculo en `(3, 3)`.
 
 ![Tablero de 4x4 con el recorrido óptimo del alfil](alfil-ejemplo.svg)
 
@@ -115,7 +115,7 @@ $O(n^3)$ en el peor caso:
 - Expandir una casilla cuesta $O(n)$, porque desliza en cuatro diagonales de largo hasta $n$. Con $O(n^2)$ casillas, eso da $O(n^3)$.
 - Cada casilla entra al *heap* **una sola vez** (ver abajo). Entonces hay $O(n^2)$ inserciones y extracciones de $O(\log n)$ cada una: $O(n^2 \log n)$, que queda dominado por $O(n^3)$.
 
-**Por qué cada casilla entra una sola vez al heap.** Para que una casilla entre dos veces, tendría que mejorar su $g$. Eso pide un padre $p_2$ con $g$ menor que el del padre anterior $p_1$, pero extraído después que él. El *heap* saca en orden no decreciente de $g + h$, y toda casilla que se expande tiene $h \in \{1, 2\}$ (el destino no se expande). Entonces eso solo es posible si $g(p_2) = g(p_1) - 1$ y los dos tienen la misma cota. Pero el padre de $p_2$ tiene una cota menor que $p_2$ (si fuera igual, su $h$ valdría 3), así que salió antes que $p_1$: $p_2$ ya estaba en el *heap* cuando salió $p_1$. Y con cotas iguales el *heap* desempata por $g$, porque la tupla es $(g + h, g, \text{casilla})$, así que habría salido $p_2$ primero. Contradicción. En 1500 tableros aleatorios de hasta 40×40, ninguna casilla entró más de una vez.
+**Por qué cada casilla entra una sola vez al heap.** Para que una casilla entre dos veces, tendría que mejorar su $g$. Eso pide un padre $p_2$ con $g$ menor que el del padre anterior $p_1$, pero extraído después que él. El *heap* saca en orden no decreciente de $g + h$, y toda casilla que se expande tiene $h \in \{1, 2\}$ (el destino no se expande). Entonces eso solo es posible si $g(p_2) = g(p_1) - 1$ y los dos tienen la misma cota. Pero el padre de $p_2$ tiene una cota menor que $p_2$ (si fuera igual, su $h$ valdría 3), así que salió antes que $p_1$: $p_2$ ya estaba en el *heap* cuando salió $p_1$. Y con cotas iguales el *heap* desempata por $g$, porque la tupla es $(g + h, g, \text{casilla})$, así que habría salido $p_2$ primero. Contradicción. En 1500 tableros aleatorios de hasta $40 \times 40$, ninguna casilla entró más de una vez.
 
 ### Espacial
 
@@ -123,9 +123,9 @@ $O(n^2)$: `mejor_g` guarda un valor por casilla y el *heap* tiene a lo sumo una 
 
 ### Mediciones
 
-Implementación en Python de este archivo, comparada con un BFS con barrido (ver abajo), en tableros de 1000×1000:
+Implementación en Python de este archivo, comparada con un BFS con barrido (ver abajo), en tableros de $1000 \times 1000$:
 
-| Tablero de 1000×1000 | Respuesta | Branch and Bound | BFS con barrido |
+| Tablero de $1000 \times 1000$ | Respuesta | Branch and Bound | BFS con barrido |
 |---|---|---:|---:|
 | Sin obstáculos | SI, 2 | 0,01 s | 0,19 s |
 | 30 % de obstáculos al azar | SI, 309 | 1,7 s | 1,1 s |
@@ -148,7 +148,7 @@ Con la estrategia FIFO (el BFS del parcial) se puede bajar a $O(n^2)$. Al desliz
 ### Limitaciones
 
 - La cota es **débil**: solo puede valer 0, 1 o 2. En tableros con muchos obstáculos, donde el camino real tiene decenas o cientos de movimientos, casi todos los estados empatan y la búsqueda se comporta como un BFS con el costo extra del *heap*.
-- Si la respuesta es `NO` pero las casillas son del mismo color, no hay nada que podar: recorre todo lo alcanzable antes de concluir. En un tablero de 1000×1000 eso tardó 12 minutos.
+- Si la respuesta es `NO` pero las casillas son del mismo color, no hay nada que podar: recorre todo lo alcanzable antes de concluir. En un tablero de $1000 \times 1000$ eso tardó 12 minutos.
 - Para este problema en particular, un BFS con barrido ($O(n^2)$, sin *heap*) es asintóticamente mejor. Branch and Bound gana cuando la cota es informativa, y acá lo es poco.
 
 ## Comparación con la solución por fuerza bruta
@@ -158,13 +158,13 @@ Con la estrategia FIFO (el BFS del parcial) se puede bajar a $O(n^2)$. Al desliz
 | Qué explora | Todos los caminos simples | Cada casilla, una vez, en orden de cota |
 | Peor caso temporal | Exponencial, $O(n \cdot b^{L})$ | Polinomial, $O(n^3)$ |
 | Espacio | $O(n^2)$ (pila de recursión) | $O(n^2)$ |
-| Ejemplo 4×4 | 10 llamadas | 3 expansiones |
-| Tablero vacío de 6×6 | Unos 40 s (27 millones de llamadas) | Instantáneo |
-| Tablero vacío de 7×7 | No terminó en 9 minutos | Instantáneo |
-| 1000×1000 con 30 % de obstáculos | Impensable | 1,7 s |
+| Ejemplo $4 \times 4$ | 10 llamadas | 3 expansiones |
+| Tablero vacío de $6 \times 6$ | Unos 40 s (27 millones de llamadas) | Instantáneo |
+| Tablero vacío de $7 \times 7$ | No terminó en 9 minutos | Instantáneo |
+| $1000 \times 1000$ con 30 % de obstáculos | Impensable | 1,7 s |
 | Correctitud | Evidente: prueba todo | Depende de que la cota sea válida |
 
-La fuerza bruta solo conviene como verificación en tableros mínimos: es tan simple que es difícil que esté mal, y por eso se usó para probar esta solución en 3000 tableros aleatorios de hasta 5×5, con resultados idénticos. Para cualquier tablero real, Branch and Bound es la elección: transforma un problema exponencial en uno polinomial gracias a las dos podas.
+La fuerza bruta solo conviene como verificación en tableros mínimos: es tan simple que es difícil que esté mal, y por eso se usó para probar esta solución en 3000 tableros aleatorios de hasta $5 \times 5$, con resultados idénticos. Para cualquier tablero real, Branch and Bound es la elección: transforma un problema exponencial en uno polinomial gracias a las dos podas.
 
 ## Referencias
 
