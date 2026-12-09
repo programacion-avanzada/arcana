@@ -3,6 +3,7 @@ title: El Sendero de la Memoria
 tags:
   - hub
   - sendero
+  - programacion-dinamica
 ---
 
 Este sendero reúne dos problemas que se resuelven con programación dinámica: en lugar de recalcular lo mismo una y otra vez, cada resultado se calcula una sola vez, se anota y se reutiliza. En los dos casos el punto de partida es una solución directa que repite trabajo, y el desafío es encontrar el subproblema que permite no repetirlo.

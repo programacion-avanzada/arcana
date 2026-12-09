@@ -3,6 +3,7 @@ title: El Camino más corto a Mordor
 tags:
   - hub
   - sendero
+  - dijkstra
 ---
 
 Frodo lleva el Anillo desde la Comarca, y cada tramo del camino tiene un costo que no siempre se mide en kilómetros: a veces es tiempo, a veces es peligro, y cerca del final hasta la voluntad de quien lo lleva empieza a pesar en contra. Este sendero recorre tres problemas distintos sobre la misma pregunta de fondo: ¿cuál es el camino que menos cuesta, cuando "costo" puede significar varias cosas a la vez, y qué pasa cuando esa cuenta deja de tener sentido?

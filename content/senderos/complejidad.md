@@ -3,6 +3,7 @@ title: Complejidad Computacional
 tags:
   - hub
   - sendero
+  - complejidad
 ---
 
 ## Objetivo

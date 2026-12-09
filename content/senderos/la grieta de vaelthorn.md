@@ -2,6 +2,7 @@
 tags:
   - hub
   - sendero
+  - recursividad
 title: La Grieta de Vaelthorn
 ---
 **Temática:** Recursividad · Relaciones de Recurrencia · Teorema Maestro

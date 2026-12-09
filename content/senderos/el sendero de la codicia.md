@@ -3,6 +3,7 @@ title: El Sendero de la Codicia
 tags:
   - hub
   - sendero
+  - greedy
 ---
 
 Se dice que la codicia no es solo una debilidad de dragones y hombres: bien entendida, también puede ser una estrategia. Este sendero recorre tres problemas donde la mejor decisión en cada paso (la más inmediata, la más voraz) resulta ser también la mejor decisión posible para el problema completo. No hace falta mirar atrás ni reconsiderar lo ya elegido: alcanza con, en cada instante, tomar lo mejor que el momento ofrece.

@@ -3,6 +3,7 @@ title: El Martillo y la Trampa
 tags:
   - hub
   - sendero
+  - dyc
 ---
 
 En los dominios del Imperio Algorítmico, los grandes problemas nunca se resuelven de frente. Los maestros de la Orden enseñan la misma verdad desde hace siglos: *"divide el problema en subproblemas más pequeños, resuélvelos por separado, y combina las soluciones"*.

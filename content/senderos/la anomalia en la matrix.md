@@ -2,6 +2,7 @@
 tags:
   - hub
   - sendero
+  - grafos
 title: La Anomalía en la Matrix
 ---
 
