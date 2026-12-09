@@ -240,3 +240,4 @@ El heap conviene cuando inserciones y extracciones se **intercalan**. Un [[binar
 - Floyd, R. W. (1964). *Algorithm 245: Treesort 3*. CACM 7(12).
 - [Documentación de `heapq`](https://docs.python.org/3/library/heapq.html).
 - [VisuAlgo - Binary Heap](https://visualgo.net/en/heap).
+- [SortingAlgo - Montículo mínimo, paso a paso (en español)](https://sortingalgo.com/es/learn/binary-heap).
