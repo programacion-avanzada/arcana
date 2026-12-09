@@ -228,3 +228,4 @@ Artículos
 Visualizaciones y Demostraciones
 - VisuAlgo (visualgo.net/en/bst)
 - Data Structure Visualizer (dsa-visualizer-delta.vercel.app/visualizer/binary-tree)
+- [SortingAlgo - Árbol binario de búsqueda (en español)](https://sortingalgo.com/es/learn/binary-search-tree)
