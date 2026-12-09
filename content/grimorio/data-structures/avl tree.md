@@ -323,3 +323,4 @@ Un árbol AVL suele ser adecuado cuando en el problema se menciona:
 - **EnjoyAlgorithms** - *AVL Tree Data Structure*: [https://www.enjoyalgorithms.com/blog/avl-tree-data-structure](https://www.enjoyalgorithms.com/blog/avl-tree-data-structure)
 - **DataCamp** - *AVL Tree*: [https://www.datacamp.com/tutorial/avl-tree](https://www.datacamp.com/tutorial/avl-tree)
 - **Larsen, K. S. (2000)** - *AVL Trees with Relaxed Balance*. Journal of Computer and System Sciences, 61(3), 508-522. [https://doi.org/10.1006/jcss.2000.1705](https://doi.org/10.1006/jcss.2000.1705)
+- **SortingAlgo** - *Árbol AVL paso a paso*: [https://sortingalgo.com/es/learn/avl-tree](https://sortingalgo.com/es/learn/avl-tree)
