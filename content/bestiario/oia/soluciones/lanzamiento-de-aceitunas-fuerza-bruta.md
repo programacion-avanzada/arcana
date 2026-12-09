@@ -13,7 +13,7 @@ Usamos **fuerza bruta** para evaluar cada intervalo de distancias. Para cada ini
 
 ## Idea de la solución
 
-Mové un borde del aro y observá cómo entran o salen juntos todos los tiros que comparten un radio. Al ordenar las distancias, los dos bordes delimitan un bloque de grupos consecutivos. <a id="visualizacion-aro" href="static/aceitunas-aro/#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
+Mové un borde del aro y observá cómo entran o salen juntos todos los tiros que comparten un radio. Al ordenar las distancias, los dos bordes delimitan un bloque de grupos consecutivos. <a id="visualizacion-aro" href="attachments/visualizaciones/bestiario/aceitunas-aro/aceitunas-aro.htm#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
 
 Registramos el aporte neto de cada radio en el mapa ([[map]]) `difs`, con `distCuad` como clave. En Python usamos un `dict`, implementado con una tabla hash ([[hash table]]). Ordenamos las claves en el vector ([[array]]) `radiosCuad` para que cada aro que cuenta tiros corresponda a un intervalo de índices consecutivos.
 
@@ -72,7 +72,7 @@ else:
 
 Los aportes de los ocho grupos del enunciado son `[-1, 1, 0, 1, -1, -1, 2, -1]`. Cada fila fija `ini` y muestra cómo cambia la suma al avanzar `fin`.
 
-Entrá en **Simulación** y usá **Siguiente paso** para ejecutar una instrucción por vez. Con `ini = 1`, observá cómo la suma pasa de 1 a 2 al agregar el aporte de `fin = 3` y cómo se guarda el nuevo rango. <a id="visualizacion-reducciones" href="static/aceitunas-reducciones/#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de fuerza bruta</a>
+Entrá en **Simulación** y usá **Siguiente paso** para ejecutar una instrucción por vez. Con `ini = 1`, observá cómo la suma pasa de 1 a 2 al agregar el aporte de `fin = 3` y cómo se guarda el nuevo rango. <a id="visualizacion-reducciones" href="attachments/visualizaciones/bestiario/aceitunas-reducciones/aceitunas-reducciones.htm#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de fuerza bruta</a>
 
 | `ini` | Puntajes de `[ini, fin]` desde `fin = ini` hasta `fin = 7` | Mejor puntaje acumulado | Mejor intervalo |
 | ----: | ---------------------------------------------------------- | ----------------------: | --------------- |
@@ -99,9 +99,9 @@ La enumeración permite inspeccionar todos los candidatos y sirve para validar o
 
 ## Visualizaciones
 
-- <a href="static/aceitunas-aro/#fuerza-bruta-visualizaciones" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
-- <a href="static/aceitunas-reducciones/#fuerza-bruta-visualizaciones" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de fuerza bruta</a>
-- <a href="static/aceitunas-comparacion/#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Comparar Kadane y fuerza bruta en simultáneo</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-aro/aceitunas-aro.htm#fuerza-bruta-visualizaciones" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-reducciones/aceitunas-reducciones.htm#fuerza-bruta-visualizaciones" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de fuerza bruta</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-comparacion/aceitunas-comparacion.htm#fuerza-bruta" data-router-ignore="true" data-no-popover="true">Comparar Kadane y fuerza bruta en simultáneo</a>
 
 ## Referencias
 

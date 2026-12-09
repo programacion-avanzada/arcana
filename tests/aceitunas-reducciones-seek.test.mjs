@@ -4,7 +4,7 @@ import test from "node:test"
 import vm from "node:vm"
 
 const html = fs.readFileSync(
-  new URL("../quartz/static/aceitunas-reducciones/index.html", import.meta.url),
+  new URL("../content/attachments/visualizaciones/bestiario/aceitunas-reducciones/aceitunas-reducciones.htm", import.meta.url),
   "utf8",
 )
 const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1]

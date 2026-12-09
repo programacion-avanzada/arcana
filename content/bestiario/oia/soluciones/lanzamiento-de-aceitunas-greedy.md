@@ -13,7 +13,7 @@ Aplicamos el **algoritmo de Kadane**. En cada posición elegimos entre empezar u
 
 ## Idea de la solución
 
-Con el ejemplo cargado, dejá fijo el borde exterior y aumentá el radio interior hasta excluir el tiro más cercano al centro. Observá cómo descartar ese aporte negativo mejora el puntaje. <a id="visualizacion-aro" href="static/aceitunas-aro/#kadane" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
+Con el ejemplo cargado, dejá fijo el borde exterior y aumentá el radio interior hasta excluir el tiro más cercano al centro. Observá cómo descartar ese aporte negativo mejora el puntaje. <a id="visualizacion-aro" href="attachments/visualizaciones/bestiario/aceitunas-aro/aceitunas-aro.htm#kadane" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
 
 ### Extender el rango o empezar de nuevo
 
@@ -82,7 +82,7 @@ else:
 
 Usamos `aportes = [-1, 1, 0, 1, -1, -1, 2, -1]`, con índices desde cero.
 
-Entrá en **Simulación** y usá **Siguiente paso**. En `fin = 6`, observá que empezar con el aporte 2 y extender la suma anterior de 0 dan el mismo puntaje. La traza conserva el inicio 1. <a id="visualizacion-reducciones" href="static/aceitunas-reducciones/#kadane" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de Kadane</a>
+Entrá en **Simulación** y usá **Siguiente paso**. En `fin = 6`, observá que empezar con el aporte 2 y extender la suma anterior de 0 dan el mismo puntaje. La traza conserva el inicio 1. <a id="visualizacion-reducciones" href="attachments/visualizaciones/bestiario/aceitunas-reducciones/aceitunas-reducciones.htm#kadane" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de Kadane</a>
 
 | `fin` | Aporte | Inicio del intervalo corriente | Suma corriente | Mejor intervalo |
 | ----: | -----: | -----------------------------: | -------------: | --------------- |
@@ -109,9 +109,9 @@ Kadane es adecuado cuando hay que maximizar una suma aditiva en un intervalo con
 
 ## Visualizaciones
 
-- <a href="static/aceitunas-aro/#kadane-visualizaciones" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
-- <a href="static/aceitunas-reducciones/#kadane-visualizaciones" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de Kadane</a>
-- <a href="static/aceitunas-comparacion/#kadane" data-router-ignore="true" data-no-popover="true">Comparar Kadane y fuerza bruta en simultáneo</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-aro/aceitunas-aro.htm#kadane-visualizaciones" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-reducciones/aceitunas-reducciones.htm#kadane-visualizaciones" data-router-ignore="true" data-no-popover="true">Ver la reducción y la traza de Kadane</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-comparacion/aceitunas-comparacion.htm#kadane" data-router-ignore="true" data-no-popover="true">Comparar Kadane y fuerza bruta en simultáneo</a>
 
 ## Referencias
 

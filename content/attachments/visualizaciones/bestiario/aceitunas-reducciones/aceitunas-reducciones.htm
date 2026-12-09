@@ -681,7 +681,7 @@
       <div class="page-context">
         <a
           id="article-link"
-          href="../../bestiario/oia/soluciones/lanzamiento-de-aceitunas-fuerza-bruta#visualizacion-reducciones"
+          href="../../../../bestiario/oia/soluciones/lanzamiento-de-aceitunas-fuerza-bruta#visualizacion-reducciones"
           >Volver a la resolución</a
         >
         <span class="context-label">Geometría · Reducciones · Máxima suma</span>
@@ -696,6 +696,7 @@
         </div>
         <button id="jump-simulation" type="button" class="primary">Simular algoritmos</button>
       </header>
+      <p class="aporte-estudiantes" style="margin: 0.25rem 0 1rem; font-size: 0.85em; opacity: 0.75;">Visualización aportada por estudiantes de Programación Avanzada.</p>
       <div class="layout">
         <aside class="input-sidebar stack">
           <details class="panel input-panel" id="input-panel" open>
@@ -1169,8 +1170,8 @@
       const back = byId("article-link")
       back.href =
         location.protocol === "file:"
-          ? "../../../content/" + articlePath + ".md"
-          : "../../" + articlePath + "#" + section
+          ? "../../../../" + articlePath + ".md"
+          : "../../../../" + articlePath + "#" + section
       if (fromProblem) back.textContent = "Volver al enunciado"
       if (fromKadane) algorithm.value = "kadane"
       if (matchMedia("(max-width: 850px)").matches) byId("input-panel").open = false

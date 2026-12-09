@@ -437,11 +437,11 @@ $("theme-toggle").addEventListener("click", () => {
 const entry = location.hash.slice(1)
 if (entry.startsWith("kadane")) {
   $("article-link").href =
-    "../../bestiario/oia/soluciones/lanzamiento-de-aceitunas-greedy#visualizaciones"
+    "../../../../bestiario/oia/soluciones/lanzamiento-de-aceitunas-greedy#visualizaciones"
   $("article-link").textContent = "Volver a la resolución de Kadane"
 } else if (entry.startsWith("fuerza-bruta")) {
   $("article-link").href =
-    "../../bestiario/oia/soluciones/lanzamiento-de-aceitunas-fuerza-bruta#visualizaciones"
+    "../../../../bestiario/oia/soluciones/lanzamiento-de-aceitunas-fuerza-bruta#visualizaciones"
   $("article-link").textContent = "Volver a la resolución de fuerza bruta"
 }
 window.addEventListener("pagehide", stop)

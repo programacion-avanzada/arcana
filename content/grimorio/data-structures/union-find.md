@@ -146,7 +146,7 @@ class QuickUnion:
 
 **Weighted quick-union (unión por rango)**
 
-<a href="../../attachments/visualizaciones/union-find-por-rango.htm" data-router-ignore="true" data-no-popover="true">Ver la unión por rango paso a paso</a>
+Ver la unión por rango paso a paso ([[union-find-por-rango.htm]])
 
 ```python
 class UnionPorRango(QuickUnion):

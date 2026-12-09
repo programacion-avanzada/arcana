@@ -15,7 +15,7 @@ El objetivo es elegir $R_1$ y $R_2$ para maximizar la diferencia entre los tiros
 
 [Problema original](https://www.oia.unsam.edu.ar/wp-content/uploads/2020/04/olivares2.pdf): Certamen Jurisdiccional OIA 2018, Nivel 3, Problema 2.
 
-Para entender mejor cómo se cuentan los tiros, mové los bordes y observá cómo cambia el resultado. <a href="static/aceitunas-aro/#enunciado" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
+Para entender mejor cómo se cuentan los tiros, mové los bordes y observá cómo cambia el resultado. <a href="attachments/visualizaciones/bestiario/aceitunas-aro/aceitunas-aro.htm#enunciado" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
 
 ## Intuición
 
@@ -134,9 +134,9 @@ Entre los rangos de puntaje máximo positivo, elegimos el que tenga **el menor �
 
 ## Visualizaciones
 
-- <a href="static/aceitunas-aro/#enunciado" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
-- <a href="static/aceitunas-reducciones/#enunciado" data-router-ignore="true" data-no-popover="true">Ver el agrupamiento y simular ambos algoritmos</a>
-- <a href="static/aceitunas-comparacion/#enunciado" data-router-ignore="true" data-no-popover="true">Comparar Kadane y fuerza bruta en simultáneo</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-aro/aceitunas-aro.htm#enunciado" data-router-ignore="true" data-no-popover="true">Explorar el aro y calcular su puntaje</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-reducciones/aceitunas-reducciones.htm#enunciado" data-router-ignore="true" data-no-popover="true">Ver el agrupamiento y simular ambos algoritmos</a>
+- <a href="attachments/visualizaciones/bestiario/aceitunas-comparacion/aceitunas-comparacion.htm#enunciado" data-router-ignore="true" data-no-popover="true">Comparar Kadane y fuerza bruta en simultáneo</a>
 
 ## Probá tu solución en Codeforces
 

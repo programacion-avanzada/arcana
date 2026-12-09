@@ -32,11 +32,11 @@ Acá se usa min-heap, como `heapq` de Python. Consecuencias:
 
 ### Representación
 
-Por ser completo, el árbol se guarda en un [[array]] recorriéndolo por niveles. Con la raíz en `0`, los hijos de `i` están en `2i + 1` y `2i + 2`, y su padre en `(i - 1) // 2`.
+Por ser completo, el árbol se guarda en un [[array]] recorriéndolo por niveles. Con la raíz en $0$, los hijos de $i$ están en $2i + 1$ y $2i + 2$, y su padre en `(i - 1) // 2`.
 
 ![Montículo de mínimo como árbol y como vector](heap-arbol-vector.svg)
 
-> **Nota:** las diapositivas ponen la raíz en `1`: hijos en `2i` y `2i + 1`, padre en `⌊i/2⌋`. No mezclar convenciones.
+> **Nota:** las diapositivas ponen la raíz en $1$: hijos en $2i$ y $2i + 1$, padre en $\lfloor i/2 \rfloor$. No mezclar convenciones.
 
 ## 2. Operaciones y complejidad
 
@@ -87,7 +87,7 @@ Cada operación respeta primero la **forma** (solo se agrega o quita en la últi
 
 ### Invariantes
 
-- Posiciones `0 .. n-1` ocupadas sin huecos.
+- Posiciones $0$ a $n-1$ ocupadas sin huecos.
 - Para todo `i > 0`: `datos[(i - 1) // 2] <= datos[i]`.
 - Durante `_flotar` o `_hundir`, el orden solo puede estar roto donde se repara.
 

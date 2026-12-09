@@ -7,7 +7,7 @@ import {
   OIA_COORDINATES,
   parseValues,
   ringOutput,
-} from "../quartz/static/aceitunas-comparacion/race-engine.js"
+} from "../content/attachments/visualizaciones/bestiario/aceitunas-comparacion/race-engine.js"
 
 test("OIA: both algorithms agree and finish on different shared ticks", () => {
   const { values, keys } = groupCoordinates(OIA_COORDINATES)

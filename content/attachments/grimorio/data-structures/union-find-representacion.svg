@@ -1,14 +1,13 @@
-<svg width="820" height="315" viewBox="0 0 820 315" xmlns="http://www.w3.org/2000/svg">
+<svg role="img" aria-label="Grafo con 0-1 y 1-2, bosque de padres y arreglos grupo y padre" width="820" height="315" viewBox="0 0 820 315" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arr-accent" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0,0 L8,3.5 L0,7 Z" class="accent-fill"/>
+      <path d="M0,0 L8,3.5 L0,7 Z" class="accent-arrow-fill"/>
     </marker>
   </defs>
   <style>
     text { font-family: 'Courier New', Courier, monospace; }
     .frame       { fill: #f5f7fa; stroke: #9baec8; stroke-width: 1.6; }
     .query       { fill: #f5f7fa; stroke: #c0742a; stroke-width: 2; }
-    .cell-hi     { fill: #fdf4eb; stroke: #c0742a; stroke-width: 1.8; }
     .val         { font-size: 15px; font-weight: 700; fill: #1a1a2e; text-anchor: middle; }
     .idx         { font-size: 12px; font-weight: 700; fill: #777777; text-anchor: middle; }
     .title       { font-size: 13px; font-weight: 700; fill: #555555; text-anchor: middle; }
@@ -16,13 +15,12 @@
     .sub-label   { font-size: 11px; fill: #777777; text-anchor: end; }
     .note        { font-size: 12px; fill: #777777; text-anchor: middle; }
     .link        { stroke: #9baec8; stroke-width: 1.8; fill: none; }
-    .accent-edge { stroke: #c0742a; stroke-width: 2; fill: none; }
-    .accent-fill { fill: #c0742a; }
-    .sep         { stroke: #d8e0eb; stroke-width: 1.2; stroke-dasharray: 4,4; }
+    .accent-arrow { stroke: #c0742a; stroke-width: 2; fill: none; }
+    .accent-arrow-fill { fill: #c0742a; }
+    .divider     { stroke: #9baec8; stroke-width: 1; stroke-dasharray: 4,4; }
     @media (prefers-color-scheme: dark) {
       .frame       { fill: #1e2330; stroke: #4a6fa5; }
       .query       { fill: #1e2330; stroke: #d4884a; }
-      .cell-hi     { fill: #2c241d; stroke: #d4884a; }
       .val         { fill: #e2e8f0; }
       .idx         { fill: #8899aa; }
       .title       { fill: #aab4c0; }
@@ -30,16 +28,16 @@
       .sub-label   { fill: #8899aa; }
       .note        { fill: #8899aa; }
       .link        { stroke: #4a6fa5; }
-      .accent-edge { stroke: #d4884a; }
-      .accent-fill { fill: #d4884a; }
-      .sep         { stroke: #334155; }
+      .accent-arrow { stroke: #d4884a; }
+      .accent-arrow-fill { fill: #d4884a; }
+      .divider     { stroke: #4a6fa5; }
     }
   </style>
 
   <!-- Panel izquierdo: Grafo original -->
   <text x="205" y="28" class="title">Grafo original (conexiones 0–1 y 1–2)</text>
-  <line x1="77" y1="88" x2="117" y2="88" class="accent-edge"/>
-  <line x1="151" y1="88" x2="191" y2="88" class="accent-edge"/>
+  <line x1="77" y1="88" x2="117" y2="88" class="accent-arrow"/>
+  <line x1="151" y1="88" x2="191" y2="88" class="accent-arrow"/>
   <circle cx="60" cy="88" r="17" class="query"/>
   <text x="60" y="93" class="val">0</text>
   <circle cx="134" cy="88" r="17" class="query"/>
@@ -59,13 +57,13 @@
   <text x="347" y="119" class="val">7</text>
 
   <!-- Separador vertical -->
-  <line x1="412" y1="22" x2="412" y2="140" class="sep"/>
+  <line x1="412" y1="22" x2="412" y2="140" class="divider"/>
 
   <!-- Panel derecho: Bosque de padres -->
   <text x="615" y="28" class="title">Bosque de padres (flechas al padre)</text>
   <!-- Flechas 1 -> 0 y 2 -> 0 -->
-  <line x1="487" y1="106" x2="514" y2="79" class="accent-edge" marker-end="url(#arr-accent)"/>
-  <line x1="567" y1="106" x2="540" y2="79" class="accent-edge" marker-end="url(#arr-accent)"/>
+  <line x1="487" y1="106" x2="514" y2="79" class="accent-arrow" marker-end="url(#arr-accent)"/>
+  <line x1="567" y1="106" x2="540" y2="79" class="accent-arrow" marker-end="url(#arr-accent)"/>
   <circle cx="527" cy="66" r="17" class="query"/>
   <text x="527" y="71" class="val">0</text>
   <circle cx="475" cy="118" r="17" class="query"/>
@@ -85,7 +83,7 @@
   <text x="727" y="119" class="val">7</text>
 
   <!-- Separador horizontal -->
-  <line x1="36" y1="154" x2="784" y2="154" class="sep"/>
+  <line x1="36" y1="154" x2="784" y2="154" class="divider"/>
 
   <!-- Arreglos alineados -->
   <text x="194" y="182" class="idx" style="text-anchor:end">índice</text>
@@ -101,11 +99,11 @@
   <!-- Fila grupo[] -->
   <text x="194" y="210" class="row-label">grupo[]</text>
   <text x="194" y="224" class="sub-label">(representación directa)</text>
-  <rect x="212" y="192" width="60" height="34" rx="6" class="cell-hi"/>
+  <rect x="212" y="192" width="60" height="34" rx="6" class="query"/>
   <text x="242" y="214" class="val">2</text>
-  <rect x="276" y="192" width="60" height="34" rx="6" class="cell-hi"/>
+  <rect x="276" y="192" width="60" height="34" rx="6" class="query"/>
   <text x="306" y="214" class="val">2</text>
-  <rect x="340" y="192" width="60" height="34" rx="6" class="cell-hi"/>
+  <rect x="340" y="192" width="60" height="34" rx="6" class="query"/>
   <text x="370" y="214" class="val">2</text>
   <rect x="404" y="192" width="60" height="34" rx="6" class="frame"/>
   <text x="434" y="214" class="val">3</text>
@@ -121,11 +119,11 @@
   <!-- Fila padre[] -->
   <text x="194" y="256" class="row-label">padre[]</text>
   <text x="194" y="270" class="sub-label">(bosque de árboles)</text>
-  <rect x="212" y="238" width="60" height="34" rx="6" class="cell-hi"/>
+  <rect x="212" y="238" width="60" height="34" rx="6" class="query"/>
   <text x="242" y="260" class="val">0</text>
-  <rect x="276" y="238" width="60" height="34" rx="6" class="cell-hi"/>
+  <rect x="276" y="238" width="60" height="34" rx="6" class="query"/>
   <text x="306" y="260" class="val">0</text>
-  <rect x="340" y="238" width="60" height="34" rx="6" class="cell-hi"/>
+  <rect x="340" y="238" width="60" height="34" rx="6" class="query"/>
   <text x="370" y="260" class="val">0</text>
   <rect x="404" y="238" width="60" height="34" rx="6" class="frame"/>
   <text x="434" y="260" class="val">3</text>
